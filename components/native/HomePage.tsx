@@ -1,0 +1,138 @@
+import Link from "next/link";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import SpeechTool from "./SpeechTool";
+import { uiStringsFor } from "@/lib/ui-strings";
+import siteConfig from "@/lib/site-config.json";
+import { renderCopy, renderBody } from "@/lib/render-copy";
+import type { NativeRouteProps } from "./registry";
+import type { PageSection } from "@/lib/content";
+
+const language = siteConfig.language ?? "en";
+
+/** The home page: the tool first, on the navy stage band, then the approved
+ *  sections in content/home.json's own order, ending back at the tool. */
+export default function HomePage({ content }: NativeRouteProps) {
+  const faq = content.faq ?? [];
+  const closingLabel = content.ctas[0]?.label ?? content.h1;
+  const strings = uiStringsFor(language);
+
+  return (
+    <>
+      <SiteHeader />
+      <a className="skip-link" href="#tool">Skip to the calculator</a>
+      <main id="main">
+        <div className="stage-band">
+          <div className="chrome-width stage-inner">
+            <h1 className="stage-title">{content.h1}</h1>
+            <SpeechTool strings={strings} />
+            <p className="stage-lede">{renderCopy(content.heroText, "hero.")}</p>
+            <div className="stage-ctas">
+              {content.ctas.map((cta) => (
+                <Link
+                  key={cta.href + cta.label}
+                  href={cta.href}
+                  className={cta.primary ? "cta-primary" : "cta-ghost"}
+                >
+                  {cta.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="page-body">
+          {content.sections.map((section, index) => (
+            <Section key={section.id} section={section} faq={faq} closingLabel={closingLabel} tone={index % 2 === 1} />
+          ))}
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
+
+function Section({
+  section,
+  faq,
+  closingLabel,
+  tone,
+}: {
+  section: PageSection;
+  faq: { question: string; answer: string }[];
+  closingLabel: string;
+  tone: boolean;
+}) {
+  const isClosing = section.id === "try-again";
+
+  return (
+    <section id={section.id} className={`home-section${tone ? " home-section-alt" : ""}${isClosing ? " home-section-closing" : ""}`}>
+      <div className="chrome-width home-inner">
+        <h2>{section.title}</h2>
+        <div className="section-body">{renderBody(section.body, "s.")}</div>
+
+        {section.id === "faq" ? (
+          <dl className="faq-list">
+            {faq.map((item) => (
+              <div key={item.question} className="faq-item">
+                <dt>{item.question}</dt>
+                <dd>{renderCopy(item.answer, "f.")}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
+        {section.steps ? (
+          <ol className="section-steps">
+            {section.steps.map((step) => (
+              <li key={step.title}>
+                <h3>{step.title}</h3>
+                <p>{renderCopy(step.body, "st.")}</p>
+              </li>
+            ))}
+          </ol>
+        ) : null}
+
+        {section.items ? (
+          <ul className="section-items">
+            {section.items.map((item) => (
+              <li key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{renderCopy(item.body, "it.")}</p>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        {section.table ? (
+          <div className="ss-scroll section-table-wrap">
+            <table className="section-table">
+              {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+              <thead>
+                <tr>
+                  {section.table.columns.map((col) => (
+                    <th key={col} scope="col">{col}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {section.table.rows.map((row, i) => (
+                  <tr key={i}>
+                    {row.cells.map((cell, j) => (
+                      <td key={j}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+
+        {isClosing ? (
+          <div className="closing">
+            <a className="cta-primary" href="#tool">{closingLabel}</a>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}

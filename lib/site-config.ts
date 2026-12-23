@@ -176,6 +176,12 @@ export type SiteConfig = {
   toolSpecs?: ToolSpec[];
   /** Pricing release authority, separate from required product capabilities. */
   publicSalesAllowed?: boolean;
+  paymentConfig?: {
+    provider?: string;
+    publicStripeKey?: string;
+    hasStripeSecret?: boolean;
+    hasPayPal?: boolean;
+  };
   runtimeRequirements?: {
     requiresCapability: boolean;
     requiredCapabilityOperations: string[];

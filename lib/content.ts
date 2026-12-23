@@ -78,6 +78,11 @@ export type PageContent = {
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];
+  /** BCP-47 tag of the copy in this file; ui-strings keys its chrome text off it. */
+  language?: string;
+  /** When a page's copy carries a checked date (site-truth tables), the page
+   *  shows it once beside that table or under the lede, in a <time>. */
+  lastCheckedAt?: string;
 };
 
 const YOUTUBE_ID = /^[\w-]{11}$/;

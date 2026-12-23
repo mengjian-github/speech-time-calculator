@@ -10,15 +10,104 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  skipLink: "Skip to the calculator",
+  menuOpen: "Menu",
+  menuClose: "Close menu",
+  brandHome: "Speech Time Calculator — home",
+  signIn: "Sign in with Google",
+  signOut: "Sign out",
+  accountLoading: "Checking sign-in…",
+  signedInAs: "Signed in as",
+
+  // tool labels
+  toolTitle: "Speech Time Calculator",
+  toolIntro:
+    "Turn a script or word count, your speaking rate and pause time into a clear mm:ss result — calculated in your browser, nothing uploaded.",
+  labelScript: "Paste your script",
+  hintScript: "One paragraph per line. Line breaks become paragraph timecodes.",
+  placeholderScript: "Paste your script here — a paragraph per line…",
+  labelWordCount: "Or enter a word count",
+  hintWordCount: "Used instead of the pasted text while it is set.",
+  labelWpm: "Speaking rate",
+  wpmUnit: "WPM",
+  labelPause: "Planned pauses",
+  pauseUnit: "seconds",
+  labelMode: "What do you want to work out?",
+  modeDuration: "How long will my speech run?",
+  modeBudget: "How many words fit my slot?",
+  labelTarget: "Target slot length",
+  targetUnit: "seconds",
+  labelSample: "Try a sample",
+  sampleNone: "Choose a sample script",
+  sampleToast: "Wedding toast (about 300 words)",
+  samplePitch: "Award pitch (about 150 words)",
+  sampleCommencement: "Commencement address (about 1,500 words)",
+  btnCalculate: "Calculate speech time",
+  btnCalculateBudget: "Work out the word budget",
+  btnNotReady: "Add a script or a word count first",
+  statusIdle: "Your result appears here once you press Calculate.",
+  statusLocal: "Runs in your browser — nothing is uploaded.",
+
+  // result
+  answerSpeakingTime: "Estimated speaking time",
+  answerWordBudget: "Word budget",
+  formulaLine: "{words} words × 60 ÷ {wpm} WPM + {pause} s pauses = {seconds} s",
+  budgetFormulaLine:
+    "({target} s − {pause} s pauses) × {wpm} WPM ÷ 60 = {words} words",
+  budgetNote: "Rounded down to a whole word so the plan does not overrun on paper.",
+  timecodesHeading: "Paragraph timecodes",
+  timecodesStart: "Starts at",
+  timecodesWords: "Words",
+  timecodesNone:
+    "Paste your script in paragraphs to get a start time for each one.",
+  downloadTxt: "Download TXT",
+  downloadCsv: "Download CSV",
+  downloadCsvHeader: "paragraph,words,starts_at",
+  startOver: "Start over",
+  wordCountLive: "{n} words pasted",
+  usePasted: "Use pasted count ({n})",
+  timecodesPara: "Paragraph",
+  hintWpm: "Conversational pace is about 150 words per minute.",
+  hintPause: "Planned silence in total: breaths, slide changes, applause.",
+  hintTarget: "Your slot length in seconds, e.g. 300 for five minutes.",
+
+  lastUpdated: "Last checked",
+  ctaCalculator: "Open the calculator",
+  contactName: "Your name",
+  contactEmail: "Email",
+  contactSubject: "Subject",
+  contactMessage: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent:
+    "Thank you — your message is stored and we will reply by email.",
+  contactFailed: "Sorry, the message could not be stored. Please try again.",
+  contactRequired: "Please fill in the email and message fields.",
+  contactAsideTitle: "Reach us directly",
+  contactAddressLabel: "Email",
+  contactAddress: "hello@speech-time-calculator.com",
+  contactReplyNote:
+    "Tell us what happened and include the words per minute, pause seconds or target slot you used so we can reproduce your calculation.",
+  contactFormLead:
+    "Prefer a form? This one reaches the same inbox.",
+  contactFormIntro: "Tell us what you were calculating and what came out wrong — the words per minute, pause seconds or target slot you used — so we can reproduce it.",
+  contactHours: "We reply by email, usually within two working days. Billing and privacy requests go to the same address.",
+
+  // footer
+  footerContactLabel: "Get in touch",
+  footerContactValue: "hello@speech-time-calculator.com",
+
+  // errors
+  errorNoInput:
+    "Add your script or a word count — the calculation needs words to time.",
+  errorWpm: "The speaking rate must be a number above zero.",
+  errorPause: "Planned pauses cannot be negative.",
+  errorTarget: "The target slot must be a positive number of seconds.",
+  errorGeneric: "Something went wrong in the browser. Check your input and try again.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

@@ -90,7 +90,7 @@
       }
     },
     {
-      "id": "trust-note",
+      "id": "trust",
       "title": "Checkout and payment methods",
       "body": "Pay securely through Stripe-hosted checkout with card, Apple Pay, Google Pay or Link. Tax, when applicable, is stated by hosted checkout."
     },
