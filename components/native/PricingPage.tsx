@@ -28,7 +28,9 @@ function PlanCards({ section }: { section: PageSection }) {
               <a className="btn btn-primary plan-cta" href="/#tool">
                 Use the free calculator
               </a>
-            ) : null}
+            ) : (
+              <p className="plan-cta plan-cta-soon">Pro is coming soon — nothing to buy today.</p>
+            )}
           </article>
         ))}
       </div>

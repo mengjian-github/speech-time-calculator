@@ -10,20 +10,9 @@
       "primary": false
     },
     {
-      "label": "Choose monthly Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose yearly Pro",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
+      "label": "See what Pro adds",
+      "href": "/pricing/#comparison",
+      "primary": true
     }
   ],
   "sections": [

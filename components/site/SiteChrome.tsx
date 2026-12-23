@@ -1,9 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
 import siteConfig from "@/lib/site-config.json";
 
@@ -31,8 +29,17 @@ export type ChromeConfig = {
  * this site ships with. `usePathname` owns `aria-current`, so no page has to
  * pass a current path.
  */
-export function SiteHeader({ config = siteConfig }: { config?: ChromeConfig }) {
-  const pathname = usePathname() || "/";
+export function SiteHeader({
+  config = siteConfig,
+  currentPath,
+}: {
+  config?: ChromeConfig;
+  /** Optional explicit page path for callers that already know it (e.g. a
+   *  frozen copy page); `usePathname` is the fallback. */
+  currentPath?: string;
+}) {
+  const pathnameHook = usePathname();
+  const pathname = currentPath ?? pathnameHook ?? "/";
   const t = uiStringsFor(config.language ?? "en");
   const nav = config.nav ?? [];
   const home = config.routes?.find((route) => route.role === "home");
@@ -42,7 +49,7 @@ export function SiteHeader({ config = siteConfig }: { config?: ChromeConfig }) {
   return (
     <header className="site-header" data-chrome="header">
       <div className="chrome-width header-row">
-        <Link
+        <a
           href={home?.path ?? "/"}
           className="brand"
           aria-label={t.brandHome ?? `Home — ${brand}`}
@@ -53,28 +60,26 @@ export function SiteHeader({ config = siteConfig }: { config?: ChromeConfig }) {
             <span className="brand-mark" aria-hidden="true">{brand.slice(0, 1)}</span>
           )}
           <span className="brand-name">{brand}</span>
-        </Link>
+        </a>
 
         <nav className="header-nav" aria-label="Main">
           {nav.map((item) => {
             const current =
               item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
                 className="header-link"
                 aria-current={current ? "page" : undefined}
               >
                 {item.label}
-              </Link>
+              </a>
             );
           })}
         </nav>
 
-        <div className="header-account">
-          <AccountArea />
-        </div>
+        <div className="header-account" />
       </div>
     </header>
   );
@@ -85,7 +90,15 @@ export function SiteHeader({ config = siteConfig }: { config?: ChromeConfig }) {
  * group per column, so every published page is reachable — and the smallprint
  * note under them.
  */
-export function SiteFooter({ config = siteConfig }: { config?: ChromeConfig }) {
+export function SiteFooter({
+  config = siteConfig,
+  currentPath,
+}: {
+  config?: ChromeConfig;
+  /** Optional explicit page path, mirroring `SiteHeader`. */
+  currentPath?: string;
+}) {
+  void currentPath;
   const groups = config.footerGroups ?? [];
   const brand = config.brandName ?? "Speech Time Calculator";
 
@@ -98,7 +111,7 @@ export function SiteFooter({ config = siteConfig }: { config?: ChromeConfig }) {
             <ul className="footer-links">
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href}>{link.label}</Link>
+                  <a href={link.href}>{link.label}</a>
                 </li>
               ))}
             </ul>
