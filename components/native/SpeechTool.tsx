@@ -195,18 +195,19 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
     URL.revokeObjectURL(url);
   }
 
-  const state = result.kind === "idle" ? (ready ? "ready" : "empty") : result.kind === "error" ? "error" : "done";
+  const state = result.kind === "idle" ? (ready ? "ready" : "empty") : result.kind === "error" ? "error" : "success";
 
   return (
-    <div
+    <section
       id="tool"
-      className="workbench"
+      className="capability workbench"
       data-capability="speech-time-calculator"
       data-operation="calculate"
+      data-instrument="speech-time-calculator"
       data-state={state}
     >
       <div className="wb-controls">
-        <fieldset className="wb-mode" role="radiogroup" aria-label={t.labelMode}>
+        <fieldset className="wb-mode" data-tool-input="target-mode" role="radiogroup" aria-label={t.labelMode}>
           <legend className="wb-legend">{t.labelMode}</legend>
           <div className="wb-segment">
             <button
@@ -234,6 +235,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
             <textarea
               id="speech-text"
               name="speech-text"
+              data-tool-input="speech-text"
               className="wb-textarea"
               placeholder={t.placeholderScript}
               value={text}
@@ -246,6 +248,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                 <input
                   id="word-count"
                   name="word-count"
+                  data-tool-input="word-count"
                   className="wb-input"
                   type="number"
                   min={0}
@@ -268,6 +271,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                 <input
                   id="wpm"
                   name="wpm"
+                  data-tool-input="wpm"
                   className="wb-input"
                   type="number"
                   min={1}
@@ -281,6 +285,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                 <input
                   id="pause-seconds"
                   name="pause-seconds"
+                  data-tool-input="pause-seconds"
                   className="wb-input"
                   type="number"
                   min={0}
@@ -298,6 +303,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
               <input
                 id="target-seconds"
                 name="target-seconds"
+                data-tool-input="target-seconds"
                 className="wb-input"
                 type="number"
                 min={1}
@@ -311,6 +317,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
               <input
                 id="wpm-budget"
                 name="wpm"
+                data-tool-input="wpm"
                 className="wb-input"
                 type="number"
                 min={1}
@@ -324,6 +331,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
               <input
                 id="pause-budget"
                 name="pause"
+                data-tool-input="pause-seconds"
                 className="wb-input"
                 type="number"
                 min={0}
@@ -335,11 +343,12 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
           </div>
         )}
 
-        <div className="wb-actions">
+        <div className="wb-actions capability-actions">
           <button
             type="button"
-            className="wb-primary"
+            className="wb-primary primary"
             onClick={calculate}
+            data-jtbd-action="calculate"
             aria-disabled={mode === "duration" && !ready ? "true" : undefined}
             data-ready={mode === "duration" && !ready ? "false" : "true"}
           >
@@ -354,6 +363,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
             <select
               id="try-sample"
               name="try-sample"
+              data-tool-input="try-sample"
               className="wb-select"
               value=""
               onChange={(e) => { if (e.target.value) useSample(e.target.value); }}
@@ -368,7 +378,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
         <p className="wb-privacy">{t.statusLocal}</p>
       </div>
 
-      <div className="wb-result" data-tool-output aria-live="polite">
+      <div className="wb-result capability-output" data-tool-output aria-live="polite">
         {result.kind === "idle" && <p className="wb-idle">{t.statusIdle}</p>}
 
         {result.kind === "error" && (
@@ -440,6 +450,6 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }
