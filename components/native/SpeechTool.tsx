@@ -207,26 +207,28 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
       data-state={state}
     >
       <div className="wb-controls">
-        <fieldset className="wb-mode" data-tool-input="target-mode" role="radiogroup" aria-label={t.labelMode}>
+        <fieldset className="wb-mode" data-tool-input="target-mode">
           <legend className="wb-legend">{t.labelMode}</legend>
-          <div className="wb-segment">
-            <button
-              type="button"
-              className="wb-seg-btn"
-              aria-pressed={mode === "duration"}
-              onClick={() => { setMode("duration"); setResult({ kind: "idle" }); }}
-            >
+          <label className="wb-radio">
+              <input
+                type="radio"
+                name="target-mode"
+                value="duration"
+                checked={mode === "duration"}
+                onChange={() => { setMode("duration"); setResult({ kind: "idle" }); }}
+              />
               {t.modeDuration}
-            </button>
-            <button
-              type="button"
-              className="wb-seg-btn"
-              aria-pressed={mode === "budget"}
-              onClick={() => { setMode("budget"); setResult({ kind: "idle" }); }}
-            >
+            </label>
+            <label className="wb-radio">
+              <input
+                type="radio"
+                name="target-mode"
+                value="budget"
+                checked={mode === "budget"}
+                onChange={() => { setMode("budget"); setResult({ kind: "idle" }); }}
+              />
               {t.modeBudget}
-            </button>
-          </div>
+            </label>
         </fieldset>
 
         {mode === "duration" ? (
