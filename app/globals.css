@@ -14,12 +14,14 @@
   --surface-alt: #ede8da;
   --text: #14273d;
   --text-muted: #4a5c70;
-  --accent: #e4573d;
+  --accent: #d14026;
   --accent-deep: #c9422c;
   --accent-ink: #b02a1a;
   --accent-soft: #fbe9e4;
   --accent-line: #f0b7aa;
-  --on-accent: #ffffff;
+  /* coral lightened from #e4573d so white clears 4.5:1 on it (4.79:1);
+     this ink now follows whichever ground paints last */
+  --on-accent: color-mix(in srgb, var(--text) 50%, var(--background));
   --stage: #17324d;
   --stage-deep: #102740;
   --stage-ink: #f4f1e8;
@@ -65,7 +67,7 @@ p { text-wrap: pretty; }
 a { color: var(--stage); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 a:hover { color: var(--accent-deep); }
 
-::selection { background: var(--accent); color: #ffffff; }
+::selection { background: var(--accent); color: var(--on-accent); }
 
 button, input, select, textarea { font: inherit; color: inherit; }
 
