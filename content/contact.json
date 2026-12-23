@@ -1,0 +1,70 @@
+{
+  "title": "Speech Time Calculator – Contact and Support",
+  "description": "Contact Speech Time Calculator through the message form for timing questions, script feedback, billing help, refunds or privacy requests.",
+  "h1": "Contact Speech Time Calculator",
+  "heroText": "Use the message form on this page to reach the person who runs Speech Time Calculator. Choose the closest topic below and include the details that let us reproduce or answer your question.",
+  "ctas": [
+    {
+      "label": "Open Speech Time Calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to include in your message",
+      "body": "A specific input, expected result and browser or device details help us investigate quickly. Do not send passwords or full payment card numbers.",
+      "items": [
+        {
+          "title": "Wrong or unexpected timing result",
+          "body": "Paste a short non-confidential excerpt or word count, the words per minute and pause seconds used, the result you saw, and the result you expected."
+        },
+        {
+          "title": "Feature idea or interface problem",
+          "body": "Describe the task you were trying to finish, such as checking a voice over script, rehearsing with the rehearsal stopwatch, or turning words to time. Mention screen size and browser if something was hard to use."
+        },
+        {
+          "title": "Pro billing, cancellation or refund",
+          "body": "Include the email used at checkout, the charge date and amount, and whether the question concerns a monthly or yearly plan. For a refund request, explain what went wrong; our Refund Policy explains next steps."
+        },
+        {
+          "title": "Privacy or deletion request",
+          "body": "Tell us which data your request concerns and the email linked to your account, if you have one. We may need to verify the request before changing or deleting account records."
+        }
+      ]
+    },
+    {
+      "id": "replies-and-limits",
+      "title": "Replies and what we cannot do",
+      "body": "We reply to the email address you enter in the form, so use an address you check. Message volume affects response times, so keep a local copy of urgent scripts. For plan details see [Speech Time Calculator pricing](/pricing/); for data handling read the [Privacy Policy](/privacy/).",
+      "items": [
+        {
+          "title": "Local-only drafts",
+          "body": "We cannot recover a draft that lived only in your browser's local storage after browser data is cleared or a device is lost."
+        },
+        {
+          "title": "External decisions",
+          "body": "We cannot set a venue's speaking-time rules, interpret a contract for you, or guarantee how fast your bank posts a refund once it has been issued."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact Speech Time Calculator",
+        "author": {
+          "@type": "Organization",
+          "name": "Speech Time Calculator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Speech Time Calculator"
+        }
+      }
+    ]
+  }
+}

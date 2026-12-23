@@ -1,0 +1,67 @@
+{
+  "title": "Speech Time Calculator – Cookies Policy",
+  "description": "How Speech Time Calculator uses essential cookies, browser local storage and payment-related cookies, plus how to control them.",
+  "h1": "Cookies Policy",
+  "heroText": "Speech Time Calculator uses a small number of essential browser technologies to keep accounts and checkout secure. Your speech text and timing calculations are never sent to analytics as tracking data.",
+  "ctas": [
+    {
+      "label": "Read the Privacy Policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "essential-cookies",
+      "title": "Essential cookies",
+      "body": "Essential cookies support sign-in sessions, security checks and the operation of paid-account features. Without them, signing in or completing a protected account action may fail.",
+      "items": [
+        {
+          "title": "Session continuity",
+          "body": "A session cookie lets the site recognize a signed-in browser during a visit instead of asking for credentials on every page."
+        },
+        {
+          "title": "Security and abuse prevention",
+          "body": "Security cookies help protect sign-in and payment flows against forged requests and automated abuse."
+        }
+      ]
+    },
+    {
+      "id": "local-storage-and-checkout",
+      "title": "Local storage and checkout",
+      "body": "Browser local storage is different from a cookie: it can keep scripts and settings on your device without sending them with every web request. Payment provider cookies apply only when you use checkout.",
+      "items": [
+        {
+          "title": "Locally kept scripts",
+          "body": "Saved scripts kept in your browser stay on that device. Removing site data in your browser deletes that local copy, which cannot be restored from the site if it was never synced."
+        },
+        {
+          "title": "Stripe checkout",
+          "body": "When you buy or manage a paid plan, Stripe may set cookies needed for payment security and fraud prevention under Stripe's own privacy terms."
+        }
+      ]
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies and site data",
+      "body": "Most browsers let you block or delete cookies and clear stored site data in privacy settings. Blocking essential cookies can prevent sign-in and subscription management, while clearing local storage removes locally saved scripts. You can read more about personal data in the [Privacy Policy](/privacy/) or ask a question through [Contact Speech Time Calculator](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Cookies Policy",
+        "author": {
+          "@type": "Organization",
+          "name": "Speech Time Calculator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Speech Time Calculator"
+        }
+      }
+    ]
+  }
+}

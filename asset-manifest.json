@@ -1,0 +1,20 @@
+{
+  "available": [
+    "/images/entities/3-minutes.svg",
+    "/images/entities/5-minutes.svg",
+    "/images/entities/10-minutes.svg",
+    "/images/entities/120-wpm.svg",
+    "/images/entities/135-wpm.svg",
+    "/images/entities/150-wpm.svg",
+    "/images/entities/165-wpm.svg",
+    "/images/entities/180-wpm.svg",
+    "/images/entities/where-scripts-are-kept.svg",
+    "/images/entities/draft-comparison.svg",
+    "/images/entities/rehearsal-records.svg",
+    "/images/entities/subscription-commitment.svg",
+    "/images/entities/google-sign-in.svg",
+    "/images/entities/stripe-hosted-checkout.svg",
+    "/images/entities/site-hosting-and-database-infrastructure.svg"
+  ],
+  "missing": []
+}

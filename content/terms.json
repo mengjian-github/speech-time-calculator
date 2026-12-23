@@ -1,0 +1,91 @@
+{
+  "title": "Speech Time Calculator – Terms of Service",
+  "description": "Terms of Service for Speech Time Calculator: acceptable use, speech timing estimates, subscriptions, user scripts, disclaimers and liability limits.",
+  "h1": "Terms of Service",
+  "heroText": "These Terms of Service govern your use of Speech Time Calculator. By using the site or buying a Pro plan, you agree to these terms, which work alongside the Privacy Policy and the refund terms linked below.",
+  "ctas": [
+    {
+      "label": "Read the Privacy Policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-the-service",
+      "title": "Using the service",
+      "body": "Speech Time Calculator provides browser-based estimates of speech length from word counts, words per minute, pause time and related inputs.",
+      "items": [
+        {
+          "title": "Estimates, not guarantees",
+          "body": "Actual delivery time changes with breath, emphasis and audience interaction. Check important timings with a full rehearsal rather than treating an estimate as a fixed schedule."
+        },
+        {
+          "title": "Timing tools and conversion",
+          "body": "You may use the words to time calculations, paragraph timecodes, rehearsal stopwatch and target word count planning for personal, educational or commercial scripts."
+        },
+        {
+          "title": "Acceptable use",
+          "body": "Do not misuse the site, interfere with its operation, attempt unauthorized access, or use accounts or payment features fraudulently or unlawfully."
+        }
+      ]
+    },
+    {
+      "id": "subscriptions-and-billing",
+      "title": "Subscriptions and billing",
+      "body": "Paid Pro subscriptions are optional; the core calculator can be used anonymously. Current plan prices, billing periods and included limits appear on the [Pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "Renewal and cancellation",
+          "body": "A subscription renews for the billing period you choose until you cancel. Cancel before the next renewal date to stop a further charge."
+        },
+        {
+          "title": "Refunds",
+          "body": "Refund requests are handled under the [Refund Policy](/refund/). Cancelling a renewal and requesting money back are separate actions."
+        }
+      ]
+    },
+    {
+      "id": "your-scripts-and-our-content",
+      "title": "Scripts and site content",
+      "body": "You keep ownership of the speech text you enter. You are responsible for having the rights to any script you use and for complying with laws that apply to your work.",
+      "items": [
+        {
+          "title": "Local drafts",
+          "body": "Scripts kept locally in your browser remain your responsibility. Clearing browser data or losing the device can remove local-only drafts, so keep your own copy of important scripts."
+        },
+        {
+          "title": "Site materials",
+          "body": "The site's original text, design and code are protected by applicable intellectual property laws. These terms do not grant permission to republish or resell the service itself."
+        }
+      ]
+    },
+    {
+      "id": "disclaimers-and-liability",
+      "title": "Disclaimers and liability",
+      "body": "The service is provided as available, without a guarantee that every session will be uninterrupted or that a calculated duration will match live delivery. Nothing here excludes rights or liabilities that cannot lawfully be excluded. To the extent the law allows, the site's liability for indirect or consequential loss is excluded, and its total liability relating to a paid subscription is limited to the amount paid for that subscription in the twelve months before the event giving rise to the claim."
+    },
+    {
+      "id": "changes-and-questions",
+      "title": "Changes to these terms",
+      "body": "We may update these terms when the service or applicable requirements change. The version shown on this page applies from its posting date. Questions about these terms can be sent through the [Contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Terms of Service",
+        "author": {
+          "@type": "Organization",
+          "name": "Speech Time Calculator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Speech Time Calculator"
+        }
+      }
+    ]
+  }
+}

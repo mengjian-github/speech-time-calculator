@@ -1,0 +1,147 @@
+{
+  "title": "Privacy Policy – Speech Time Calculator",
+  "description": "How Speech Time Calculator handles browser-processed scripts, account email, saved Pro items, cookies, hosted payments and your privacy requests.",
+  "h1": "Privacy Policy",
+  "heroText": "This Privacy Policy explains what Speech Time Calculator processes when you time a script, create an optional account or buy Pro. Core calculations run in your browser, and script text is not sent to analytics.",
+  "ctas": [
+    {
+      "label": "Ask a privacy question",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "local-scripts",
+      "title": "Scripts and browser storage",
+      "body": "When you paste a draft or enter a word count without using a saving feature, the browser performs the timing arithmetic. Your text is processed to return the result you asked for rather than transmitted as a calculation request.",
+      "items": [
+        {
+          "title": "Local timing inputs",
+          "body": "Script text, word count, chosen words-per-minute setting and pause seconds are used on your device to calculate duration and paragraph markers."
+        },
+        {
+          "title": "Saved browser scripts",
+          "body": "When you choose to keep scripts locally, the browser stores those entries on that device so you can return to them. Scripts you do not save are not retained after the task."
+        },
+        {
+          "title": "Rehearsal and downloads",
+          "body": "Local rehearsal tools use your activity in the current browser session. TXT and CSV files are generated for download to your device rather than kept on a document server."
+        }
+      ]
+    },
+    {
+      "id": "account-data",
+      "title": "Account and saved data",
+      "body": "You can use core timing anonymously. An account is requested only when you use a feature that needs identity, such as syncing Pro scripts or retaining account-based rehearsal history.",
+      "items": [
+        {
+          "title": "Account email",
+          "body": "When you sign in with Google, the site receives your account email for sign-in, purchases, receipts and related notices. The sign-in provider handles authentication under its own privacy terms."
+        },
+        {
+          "title": "Saved scripts and history",
+          "body": "If you use Pro synchronization or rehearsal history, the scripts and stopwatch results you choose to keep are stored for your account so the service can show them back to you. They are retained while needed for those account features or until deletion is handled on request."
+        },
+        {
+          "title": "Service security records",
+          "body": "Operational and security records may record a request, error or entitlement check so the site can remain reliable and protect paid access. Script text is not used for analytics or advertising profiles."
+        }
+      ]
+    },
+    {
+      "id": "payments-processors",
+      "title": "Payments and service providers",
+      "body": "Payment details go to hosted checkout, not to Speech Time Calculator's own form storage. Service providers process only the categories needed for their role in the service.",
+      "table": {
+        "caption": "Processors and the data categories connected to their role",
+        "columns": [
+          "Processor or service",
+          "Data involved",
+          "Purpose and retention"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Google sign-in",
+              "Account email and sign-in confirmation",
+              "Authentication; account email is kept while the account remains open and then deleted on request"
+            ]
+          },
+          {
+            "cells": [
+              "Stripe hosted checkout",
+              "Billing and payment details",
+              "Taking subscription payment and recording payment status; full payment details are held by Stripe, never by this site"
+            ]
+          },
+          {
+            "cells": [
+              "Site hosting and database infrastructure",
+              "Saved account data and necessary operational records",
+              "Delivering pages, protecting accounts and storing Pro items you choose to sync"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cookies-analytics",
+      "title": "Cookies and analytics",
+      "body": "The site uses only the cookies that sign-in and checkout need. It sets no advertising or tracking cookies, and non-essential cookies are not used.",
+      "items": [
+        {
+          "title": "Sign-in and checkout cookies",
+          "body": "These limited cookies keep authentication and checkout sessions working. Consent for non-essential categories is not required because those categories are absent."
+        },
+        {
+          "title": "Aggregate analytics",
+          "body": "Aggregate analytics measure broad site use without identifying you through a tracking cookie and without including script text. Private draft content stays out of measurement events."
+        },
+        {
+          "title": "Your browser controls",
+          "body": "You can clear this site's cookies in your browser to withdraw their stored state. Blocking essential session cookies can prevent sign-in or checkout from completing. See the [Cookie Policy](/cookies/) for cookie details."
+        }
+      ]
+    },
+    {
+      "id": "rights-contact",
+      "title": "Your rights and contact",
+      "body": "Depending on the law where you live, you may request access to, correction of or deletion of personal data associated with your account. You may also ask questions about how a processor handles your information.",
+      "items": [
+        {
+          "title": "How to make a request",
+          "body": "Use the site's [contact form](/contact/) and choose a privacy or deletion request. Include the account email you used and the specific action you want; do not paste passwords or full payment details."
+        },
+        {
+          "title": "What happens next",
+          "body": "The request is checked against the account it concerns before account data is changed or deleted. Deleting an account removes data kept for that account, subject to records the payment provider must retain for its own legal obligations."
+        },
+        {
+          "title": "Policy updates and independence",
+          "body": "Material changes to this policy are posted on this page. Speech Time Calculator is an independent site and is not affiliated with or endorsed by Google, Stripe or any other brand named here. Service terms appear in the [Terms of Service](/terms/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy – Speech Time Calculator",
+    "description": "Privacy Policy for Speech Time Calculator covering local browser processing, account data, payment processing, cookies and visitor rights.",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://speech-time-calculator.com/privacy/"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Speech Time Calculator",
+      "url": "https://speech-time-calculator.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Speech Time Calculator",
+      "url": "https://speech-time-calculator.com/"
+    }
+  }
+}

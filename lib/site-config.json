@@ -1,0 +1,1178 @@
+{
+  "title": "Speech Time Calculator – Words to Minutes, Pauses & Word Budget",
+  "description": "Paste your script or enter a word count to get its speaking time in mm:ss. Add pauses, switch to a word budget, and download paragraph timecodes. Free.",
+  "brandName": "Speech Time Calculator",
+  "domain": "speech-time-calculator.com",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Speech Time Calculator – Words to Minutes, Pauses & Word Budget",
+    "description": "Free Speech Time Calculator for speech time, words to minutes and pause time. Check mm:ss results, compare speaking rates and plan word budgets locally.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Calculator",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "0f84fd104775db8e8616eb50976e59cbdc5cabae386461f7104c27d2340abfce",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:00c9d4d888df28cefd01365e2ea04138c28c54a5a8f0b14451d7619e78cedbd6",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – Speech Time Calculator Pro",
+    "description": "Compare Free and Pro plans for Speech Time Calculator. Pro adds saved scripts, multi-script comparison and rehearsal history from $5/month.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b00044b00912870680927c7542a244142ffe3c7e1549d99ce9faf142459cd03d",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:892465e0c12e340c771637b4321917d5f50af2f3b5cef6b741e181c96faa83a0",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Speech Time Calculator",
+    "description": "How Speech Time Calculator handles browser-processed scripts, account email, saved Pro items, cookies, hosted payments and your privacy requests.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "38f089b5a94661ca9c4d228d583a88fd3f1b463fda9a2c4de6b2c3c9445e93b5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a4157745389b22cc362f59bcd7829902bf9727f23b69076bf57a53007cf13f31",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Speech Time Calculator – Terms of Service",
+    "description": "Terms of Service for Speech Time Calculator: acceptable use, speech timing estimates, subscriptions, user scripts, disclaimers and liability limits.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2b620ba07c7a6042fe98a829ce24aca15182a3afd3ad7b2a3285d7d04a4ced2e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2d0a0eff46cd2ea782b31587d7c90daa855c90f06a8538f24d0a0217f343d093",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Speech Time Calculator – Contact and Support",
+    "description": "Contact Speech Time Calculator through the message form for timing questions, script feedback, billing help, refunds or privacy requests.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f7de8f807d9c7b324558fdef0340a2aa37afb2eccad63649063c39c6c8d308f3",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:471c0964fa34d7b0a09bd897dc75c6cdc322fb2dc5ca674d53008959f5f27c8a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Speech Time Calculator – Cookies Policy",
+    "description": "How Speech Time Calculator uses essential cookies, browser local storage and payment-related cookies, plus how to control them.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Speech Time Calculator – Cookies Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "6ff2d6d14c078343d107a5982c75c0da0c47bcdd1fdfff37862bbb0af1e70e6e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:59cafa62957b8af80267b3aea5ec7a0da2640429d9c5047bb78f86c084449843",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Speech Time Calculator – Refund Policy",
+    "description": "How to cancel a Speech Time Calculator subscription or request a refund for a duplicate, unauthorized or incorrectly billed charge.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Speech Time Calculator – Refund Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "88e0138c98c0ca742078052bba0b60aa6d7123a8c7b01e73e41287356169a543",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a218eee8548ef0278e46e76ec429f29585bc768418724b3e8a127f3dd8903d23",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  }
+],
+  "nav": [
+  {
+    "label": "Calculator",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f7f3ea",
+  "surface": "#ffffff",
+  "text": "#14273d",
+  "accent": "#e4573d",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "word-budget-planning",
+    "pace-comparison",
+    "paragraph-timecodes",
+    "counting-rules",
+    "honest-boundary",
+    "faq",
+    "back-to-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 70,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#f7f3ea",
+    "surface": "#ffffff",
+    "text": "#14273d",
+    "accent": "#e4573d",
+    "secondary": "#17324d",
+    "gradient": {
+      "angle": 195,
+      "from": "#f5e0d5",
+      "to": "#f1c4b6"
+    },
+    "font": "'Golos Text', 'Segoe UI', Arial, sans-serif",
+    "headingFont": "'Golos Text', 'Segoe UI', Arial, sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "cards": "",
+    "faq": "",
+    "table": "",
+    "actions": "",
+    "media": "",
+    "input": "",
+    "primary": "",
+    "secondary": "",
+    "upload": "",
+    "select": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.05,
+      "section": 1.1
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.15,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your speech, to the second.",
+    "lede": "Paste a script or a word count and get its speaking time in mm:ss — pauses and pace included, free."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "tool",
+        "emphasis": "lead",
+        "capability": "speech-time-calculator"
+      },
+      {
+        "type": "stack",
+        "variant": "navy stage band carrying the title, workbench and status lin",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "one compact single-line H1 at the left content edge on the n",
+            "emphasis": "lead"
+          },
+          {
+            "type": "toast",
+            "variant": "live role=status line on the workbench bottom edge; errors t",
+            "label": "Runs in your browser — nothing is uploaded."
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "variant": "one short paragraph answering 'how the time is computed', ri",
+        "source": "how-it-works"
+      },
+      {
+        "type": "prose",
+        "source": "word-budget-planning"
+      },
+      {
+        "type": "dataGrid",
+        "variant": "code-drawn pace comparison: horizontal bars for 100/130/150/",
+        "source": "pace-comparison"
+      },
+      {
+        "type": "media",
+        "variant": "unframed abstract pace-band illustration, full column width,",
+        "source": "pace-comparison"
+      },
+      {
+        "type": "table",
+        "variant": "sample paragraph timecode rows; header under one 2px ink rul",
+        "source": "paragraph-timecodes"
+      },
+      {
+        "type": "prose",
+        "source": "counting-rules"
+      },
+      {
+        "type": "cards",
+        "variant": "frameless definition rows: what stays local, what we do not",
+        "source": "local-and-honest"
+      },
+      {
+        "type": "faq",
+        "variant": "single-column question over answer, no boxes",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "variant": "one underlined tool verb linking to this page's #tool, 44px",
+        "source": "try-again"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one page title line plus the frozen lede on the warm-paper g"
+        },
+        {
+          "type": "cards",
+          "variant": "white plan cards side by side under the billing toggle: Free",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "grouped feature comparison, header under one 2px ink rule, r",
+          "source": "comparison"
+        },
+        {
+          "type": "prose",
+          "source": "trust-note"
+        },
+        {
+          "type": "faq",
+          "variant": "single-column billing, cancelling and refund questions with",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one page title line plus the frozen lede"
+        },
+        {
+          "type": "cards",
+          "variant": "frameless definition rows: timing questions, billing and ref",
+          "source": "what-to-write-about"
+        },
+        {
+          "type": "prose",
+          "source": "replies-and-limits"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one page title line, left content edge"
+        },
+        {
+          "type": "prose",
+          "source": "local-scripts"
+        },
+        {
+          "type": "prose",
+          "source": "account-data"
+        },
+        {
+          "type": "prose",
+          "source": "payments-processors"
+        },
+        {
+          "type": "prose",
+          "source": "cookies-analytics"
+        },
+        {
+          "type": "prose",
+          "source": "rights-contact"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one page title line, left content edge"
+        },
+        {
+          "type": "prose",
+          "source": "using-the-service"
+        },
+        {
+          "type": "prose",
+          "source": "subscriptions-and-billing"
+        },
+        {
+          "type": "prose",
+          "source": "your-scripts-and-our-content"
+        },
+        {
+          "type": "prose",
+          "source": "disclaimers-and-liability"
+        },
+        {
+          "type": "prose",
+          "source": "changes-and-questions"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one page title line, left content edge"
+        },
+        {
+          "type": "prose",
+          "source": "essential-cookies"
+        },
+        {
+          "type": "prose",
+          "source": "local-storage-and-checkout"
+        },
+        {
+          "type": "prose",
+          "source": "managing-cookies"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one page title line, left content edge"
+        },
+        {
+          "type": "prose",
+          "source": "cancelling-a-subscription"
+        },
+        {
+          "type": "prose",
+          "source": "refund-requests"
+        },
+        {
+          "type": "prose",
+          "source": "how-refunds-are-paid"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "speech-time-calculator"
+        },
+        {
+          "type": "stack",
+          "variant": "navy stage band carrying the title, workbench and status lin",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one compact single-line H1 at the left content edge on the n",
+              "emphasis": "lead"
+            },
+            {
+              "type": "toast",
+              "variant": "live role=status line on the workbench bottom edge; errors t",
+              "label": "Runs in your browser — nothing is uploaded."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "one short paragraph answering 'how the time is computed', ri",
+          "source": "how-it-works"
+        },
+        {
+          "type": "prose",
+          "source": "word-budget-planning"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "code-drawn pace comparison: horizontal bars for 100/130/150/",
+          "source": "pace-comparison"
+        },
+        {
+          "type": "media",
+          "variant": "unframed abstract pace-band illustration, full column width,",
+          "source": "pace-comparison"
+        },
+        {
+          "type": "table",
+          "variant": "sample paragraph timecode rows; header under one 2px ink rul",
+          "source": "paragraph-timecodes"
+        },
+        {
+          "type": "prose",
+          "source": "counting-rules"
+        },
+        {
+          "type": "cards",
+          "variant": "frameless definition rows: what stays local, what we do not",
+          "source": "local-and-honest"
+        },
+        {
+          "type": "faq",
+          "variant": "single-column question over answer, no boxes",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "one underlined tool verb linking to this page's #tool, 44px",
+          "source": "try-again"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "speech-time-calculator",
+    "title": "Speech time calculator (words to minutes)",
+    "jtbd": "Given a speech text or a word count, a words-per-minute rate, and total pause seconds, compute the speaking duration as seconds = words*60/WPM + pauses, displayed in mm:ss rounded to the nearest second, with paragraph-level timecodes.",
+    "inputs": [
+      {
+        "id": "speech-text",
+        "kind": "text",
+        "label": "Paste your script"
+      },
+      {
+        "id": "word-count",
+        "kind": "number",
+        "label": "Or enter a word count"
+      },
+      {
+        "id": "wpm",
+        "kind": "number",
+        "label": "Words per minute",
+        "required": true
+      },
+      {
+        "id": "pause-seconds",
+        "kind": "number",
+        "label": "Total pause seconds"
+      },
+      {
+        "id": "target-mode",
+        "kind": "select",
+        "label": "Direction",
+        "options": [
+          {
+            "value": "duration",
+            "label": "Words to time"
+          },
+          {
+            "value": "budget",
+            "label": "Time to words"
+          }
+        ]
+      },
+      {
+        "id": "target-seconds",
+        "kind": "number",
+        "label": "Target duration (mm:ss)"
+      },
+      {
+        "id": "try-sample",
+        "kind": "select",
+        "label": "Try a sample",
+        "options": [
+          {
+            "value": "toast",
+            "label": "Wedding toast (300 words)"
+          },
+          {
+            "value": "pitch",
+            "label": "Elevator pitch (150 words)"
+          },
+          {
+            "value": "commencement",
+            "label": "Commencement speech (1500 words)"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Speaking time",
+      "description": "Live mm:ss readout with the formula line (words*60/WPM + pauses), paragraph timecodes below, and a TXT/CSV download of the time breakdown."
+    },
+    "acceptance": [
+      {
+        "id": "basic-300-words",
+        "given": {
+          "speech-text": "Good evening. We are gathered here tonight to celebrate three years of this team's work, and I want to walk you through what those years actually contained before I ask anything of you next year.",
+          "wpm": "150",
+          "pause-seconds": "0",
+          "target-mode": "duration"
+        },
+        "expect": [
+          {
+            "kind": "equals",
+            "value": "02:00"
+          },
+          {
+            "kind": "not-contains",
+            "value": "NaN"
+          }
+        ]
+      },
+      {
+        "id": "pause-added",
+        "given": {
+          "speech-text": "Good evening. We are gathered here tonight to celebrate three years of this team's work, and I want to walk you through what those years actually contained before I ask anything of you next year.",
+          "wpm": "150",
+          "pause-seconds": "15",
+          "target-mode": "duration"
+        },
+        "expect": [
+          {
+            "kind": "equals",
+            "value": "02:15"
+          },
+          {
+            "kind": "not-contains",
+            "value": "NaN"
+          }
+        ]
+      },
+      {
+        "id": "word-budget",
+        "given": {
+          "speech-text": "a three-minute award pitch draft",
+          "wpm": "150",
+          "pause-seconds": "20",
+          "target-mode": "budget",
+          "target-seconds": "180"
+        },
+        "expect": [
+          {
+            "kind": "equals",
+            "value": "400"
+          },
+          {
+            "kind": "not-contains",
+            "value": "NaN"
+          }
+        ]
+      },
+      {
+        "id": "zero-speed",
+        "given": {
+          "speech-text": "any line",
+          "wpm": "0",
+          "pause-seconds": "0",
+          "target-mode": "duration"
+        },
+        "expect": [
+          {
+            "kind": "not-contains",
+            "value": "NaN"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "negative-pause",
+        "given": {
+          "word-count": "300",
+          "wpm": "150",
+          "pause-seconds": "-5",
+          "target-mode": "duration"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "not-contains",
+            "value": "NaN"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Runs entirely in this browser. Nothing is uploaded; scripts are never sent to analytics."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Given a speech text or a word count, a words-per-minute rate, and total pause seconds, compute the speaking duration as seconds = words*60/WPM + pauses, displayed in mm:ss rounded to the nearest second, with paragraph-level timecodes."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "478bf941f7407ef10dfeb6e7509d3f754afd69555a258736da88021fe76c27d3",
+  "assetPlan": [
+  {
+    "path": "/images/entities/3-minutes.svg",
+    "subject": "3 minutes",
+    "purpose": "",
+    "alt": "3 minutes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "3 minutes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/5-minutes.svg",
+    "subject": "5 minutes",
+    "purpose": "",
+    "alt": "5 minutes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "5 minutes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/10-minutes.svg",
+    "subject": "10 minutes",
+    "purpose": "",
+    "alt": "10 minutes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "10 minutes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/120-wpm.svg",
+    "subject": "120 WPM",
+    "purpose": "",
+    "alt": "120 WPM",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "120 WPM",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/135-wpm.svg",
+    "subject": "135 WPM",
+    "purpose": "",
+    "alt": "135 WPM",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "135 WPM",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/150-wpm.svg",
+    "subject": "150 WPM",
+    "purpose": "",
+    "alt": "150 WPM",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "150 WPM",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/165-wpm.svg",
+    "subject": "165 WPM",
+    "purpose": "",
+    "alt": "165 WPM",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "165 WPM",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/180-wpm.svg",
+    "subject": "180 WPM",
+    "purpose": "",
+    "alt": "180 WPM",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "180 WPM",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/where-scripts-are-kept.svg",
+    "subject": "Where scripts are kept",
+    "purpose": "",
+    "alt": "Where scripts are kept",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Where scripts are kept",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/draft-comparison.svg",
+    "subject": "Draft comparison",
+    "purpose": "",
+    "alt": "Draft comparison",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Draft comparison",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rehearsal-records.svg",
+    "subject": "Rehearsal records",
+    "purpose": "",
+    "alt": "Rehearsal records",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Rehearsal records",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/subscription-commitment.svg",
+    "subject": "Subscription commitment",
+    "purpose": "",
+    "alt": "Subscription commitment",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Subscription commitment",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/google-sign-in.svg",
+    "subject": "Google sign-in",
+    "purpose": "",
+    "alt": "Google sign-in",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Google sign-in",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/stripe-hosted-checkout.svg",
+    "subject": "Stripe hosted checkout",
+    "purpose": "",
+    "alt": "Stripe hosted checkout",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Stripe hosted checkout",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/site-hosting-and-database-infrastructure.svg",
+    "subject": "Site hosting and database infrastructure",
+    "purpose": "",
+    "alt": "Site hosting and database infrastructure",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Site hosting and database infrastructure",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#F7F3EA;--surface:#FFFFFF;--surface-alt:#EDE8DA;--text:#14273D;--muted:#4A5C70;--accent:#E4573D;--accent-deep:#C9422C;--stage:#17324D;--stage-ink:#F4F1E8;--line:#D8CFBC;--error:#B02A1A;--radius:9px;--focus-ring:3px solid #E4573D}html{background:var(--background);color:var(--text);font-family:'Golos Text','Segoe UI',Arial,sans-serif;line-height:1.55}h1,h2,h3{font-weight:700;letter-spacing:-0.01em;line-height:1.2}a{color:var(--secondary)}::selection{background:var(--accent);color:#FFFFFF}button,input,select,textarea{font:inherit;color:inherit}.ss-primary{background:var(--stage);color:#FFFFFF}::focus-visible{outline:var(--focus-ring);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "speech-time-calculator"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Calculator",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Speech Time Calculator is an independent site run by its owner. Speaking times are estimates — check them against a rehearsal. Your scripts stay in your browser and are never sent to us."
+}

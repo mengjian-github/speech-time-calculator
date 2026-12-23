@@ -1,0 +1,16 @@
+{
+  "name": "Speech Time Calculator",
+  "short_name": "Speech Time Calculator",
+  "description": "Paste your script or enter a word count to get its speaking time in mm:ss. Add pauses, switch to a word budget, and download paragraph timecodes. Free.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f3ea",
+  "theme_color": "#f7f3ea",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
