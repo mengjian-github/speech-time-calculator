@@ -1,0 +1,192 @@
+{
+  "title": "Pricing – Speech Time Calculator Pro",
+  "description": "Compare Free and Pro plans for Speech Time Calculator. Pro adds saved scripts, multi-script comparison and rehearsal history from $5/month.",
+  "h1": "Speech Time Calculator Pro pricing",
+  "heroText": "Free suits anyone who wants instant browser timing without an account. Pro is for speakers, voiceover creators and coaches who revisit drafts, compare delivery options and want rehearsal records kept with their account.",
+  "ctas": [
+    {
+      "label": "Use the free calculator",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/#comparison",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans and billing",
+      "body": "Monthly billing opens first. Pro yearly shows its monthly equivalent; the full yearly charge is stated beside it.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "Browser speech-time calculations with no stated cap on usage; adjustable rate and pauses, live word count, mm:ss result, paragraph timecodes, TXT/CSV downloads and a rehearsal stopwatch. Keeps up to 3 scripts in this browser; no account needed. No subscription to cancel; see the [Terms](/terms/)."
+        },
+        {
+          "title": "Pro — $5/month",
+          "body": "Most popular. Never lose a rehearsal: scripts and stopwatch results stay in your account, with automatic per-script pace history. Up to 50 local scripts, 50 synced scripts, 5 scripts compared per view and 365 days of history; browser calculations have no cap. Cancel in your account, effective at the period's end; [refund rules](/refund/) and [Terms](/terms/) apply."
+        },
+        {
+          "title": "Pro — $4.08/month",
+          "body": "Save 18% · billed $49 yearly. Keeps the same Pro benefits for a full year. Cancel in your account, effective at the end of the paid period; refund eligibility follows the [Refund Policy](/refund/) and [Terms](/terms/)."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Paid plans do not buy a different arithmetic result or a faster calculation. They buy stored scripts, account sync, side-by-side draft comparison and retained rehearsal history.",
+      "table": {
+        "caption": "Workflow differences between Free and Pro",
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Where scripts are kept",
+              "In this browser",
+              "Synced to your account and kept locally"
+            ]
+          },
+          {
+            "cells": [
+              "Draft comparison",
+              "Work on scripts one at a time",
+              "Compare multiple scripts side by side"
+            ]
+          },
+          {
+            "cells": [
+              "Rehearsal records",
+              "Stopwatch results are not kept as account history",
+              "Save stopwatch results and pace history"
+            ]
+          },
+          {
+            "cells": [
+              "Subscription commitment",
+              "None",
+              "Monthly or yearly recurring billing"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Checkout and payment methods",
+      "body": "Pay securely through Stripe-hosted checkout with card, Apple Pay, Google Pay or Link. Tax, when applicable, is stated by hosted checkout."
+    },
+    {
+      "id": "faq",
+      "title": "Billing, cancelling and refunds",
+      "body": "The terms below apply to the paid Pro subscription."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When does a Pro subscription charge and renew?",
+      "answer": "You pay the selected plan's charge at checkout today: monthly Pro bills on a monthly cycle, while yearly Pro bills once for the year. A subscription renews for the same billing period until you cancel. Hosted checkout displays the charge and any applicable tax before you confirm payment."
+    },
+    {
+      "question": "How do I cancel Pro, and when does cancellation take effect?",
+      "answer": "Open the cancellation control in your account and confirm cancellation there. Cancellation takes effect at the end of your current paid billing period, so Pro access continues through the time already paid for. You are not charged for the following renewal period after cancellation takes effect."
+    },
+    {
+      "question": "Can I get a refund after subscribing?",
+      "answer": "Refund eligibility is governed by the site's Refund Policy rather than by this summary. Send a refund request through the contact form with the account email and checkout date, and state which charge you are asking about. Do not include card numbers or other full payment credentials in your message."
+    },
+    {
+      "question": "Does Pro change the quality or limits of the timing math?",
+      "answer": "No. Speech Time Calculator uses the same deterministic browser calculation for Free and Pro, and neither tier places a usage cap on calculations or exports. What changes with Pro is the surrounding workflow: account sync, saved scripts, comparing multiple scripts together and retaining rehearsal history and measured pace."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Speech Time Calculator",
+            "item": "https://speech-time-calculator.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://speech-time-calculator.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Speech Time Calculator",
+        "url": "https://speech-time-calculator.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro monthly",
+            "price": "5",
+            "priceCurrency": "USD",
+            "url": "https://speech-time-calculator.com/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "49",
+            "priceCurrency": "USD",
+            "url": "https://speech-time-calculator.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When does a Pro subscription charge and renew?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You pay the selected plan's charge at checkout today: monthly Pro bills on a monthly cycle, while yearly Pro bills once for the year. A subscription renews for the same billing period until you cancel. Hosted checkout displays the charge and any applicable tax before you confirm payment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel Pro, and when does cancellation take effect?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the cancellation control in your account and confirm cancellation there. Cancellation takes effect at the end of your current paid billing period, so Pro access continues through the time already paid for. You are not charged for the following renewal period after cancellation takes effect."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund after subscribing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refund eligibility is governed by the site's Refund Policy rather than by this summary. Send a refund request through the contact form with the account email and checkout date, and state which charge you are asking about. Do not include card numbers or other full payment credentials in your message."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Pro change the quality or limits of the timing math?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Speech Time Calculator uses the same deterministic browser calculation for Free and Pro, and neither tier places a usage cap on calculations or exports. What changes with Pro is the surrounding workflow: account sync, saved scripts, comparing multiple scripts together and retaining rehearsal history and measured pace."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

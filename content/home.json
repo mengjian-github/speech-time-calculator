@@ -1,0 +1,316 @@
+{
+  "title": "Speech Time Calculator – Words to Minutes, Pauses & Word Budget",
+  "description": "Free Speech Time Calculator for speech time, words to minutes and pause time. Check mm:ss results, compare speaking rates and plan word budgets locally.",
+  "h1": "Speech Time Calculator",
+  "heroText": "Speech Time Calculator turns a script or word count, your chosen speaking rate and pause time into a clear mm:ss result. Use this free speech time calculator directly in your browser with no account, and keep every script on your device rather than sending it for analysis.",
+  "ctas": [
+    {
+      "label": "Calculate speech time",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare Pro options",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the timing works",
+      "body": "The calculator combines speaking time and planned pauses, then rounds only the displayed result to the nearest second. Its arithmetic stays visible so you can check the mm:ss figure against your draft.",
+      "steps": [
+        {
+          "title": "Enter the script or word count",
+          "body": "Paste your spoken text or enter the number of words you expect to say. Live word count gives you a quick check when you edit or paste a revised version."
+        },
+        {
+          "title": "Set your speaking rate and pauses",
+          "body": "Choose a words-per-minute rate that matches your delivery and add the total pause seconds you expect. The rate describes speech, while the pause figure covers planned silence separately."
+        },
+        {
+          "title": "Read the formula and final mm:ss",
+          "body": "Seconds equal words multiplied by 60, divided by words per minute, plus pause seconds. For example, 300 words at 150 WPM takes 120 seconds, or 2:00; 15 extra pause seconds brings it to 2:15."
+        },
+        {
+          "title": "Check rejected entries before trusting a result",
+          "body": "A zero or negative speaking rate, a negative pause value or a non-numeric entry is invalid. Correct that field first rather than relying on an old result left on screen."
+        }
+      ]
+    },
+    {
+      "id": "word-budget-planning",
+      "title": "Plan a target word budget",
+      "body": "To work backward by hand, subtract pauses from the target duration in seconds, multiply by your speaking rate and divide by 60. Round down to a whole word so the plan does not overrun on paper.",
+      "items": [
+        {
+          "title": "A 5 minute speech needs slack",
+          "body": "A five-minute slot includes more than the spoken sentences when applause, a walk to the lectern or a video transition sits inside the same clock. Reserve that time before dividing the remainder into words."
+        },
+        {
+          "title": "Treat the budget as an editing ceiling",
+          "body": "A budget tells you how much text fits the arithmetic, not how many ideas your audience can absorb. If a section carries dense figures or technical names, leave room beneath the calculated ceiling."
+        }
+      ],
+      "table": {
+        "caption": "Word budgets after subtracting planned pause time",
+        "columns": [
+          "Target length",
+          "Pause allowance",
+          "Speaking rate",
+          "Maximum whole-word budget"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "3 minutes",
+              "20 seconds",
+              "150 WPM",
+              "400 words"
+            ]
+          },
+          {
+            "cells": [
+              "5 minutes",
+              "30 seconds",
+              "130 WPM",
+              "585 words"
+            ]
+          },
+          {
+            "cells": [
+              "10 minutes",
+              "45 seconds",
+              "140 WPM",
+              "1,295 words"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pace-comparison",
+      "title": "Compare speaking rates",
+      "body": "The words to minutes relationship changes with delivery speed, so compare a few plausible rates before settling on one. In this fixed 600-word example, pause time is excluded to show how the average speaking rate alone moves the result.",
+      "items": [
+        {
+          "title": "Slower delivery changes emphasis",
+          "body": "A lower rate often gives listeners time to follow a new argument or read a slide. It is useful for technical briefings where a rush of figures would be harder to retain."
+        },
+        {
+          "title": "Faster delivery still has limits",
+          "body": "A brisk rate can suit a short social video hook, but rushing every paragraph flattens emphasis. Compare the pace you can sustain clearly, not the shortest time the chart can produce."
+        },
+        {
+          "title": "Pauses shift the whole chart",
+          "body": "Changing the pause allowance adds the same planned silence at every speaking rate. That separation helps you decide whether an overrun comes from too many words or from time reserved for silence."
+        }
+      ],
+      "table": {
+        "caption": "Duration of a 600-word script at five speaking rates, with no pauses added",
+        "columns": [
+          "Speaking rate",
+          "Calculated time",
+          "Difference from 150 WPM"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "120 WPM",
+              "5:00",
+              "1 minute slower"
+            ]
+          },
+          {
+            "cells": [
+              "135 WPM",
+              "4:27",
+              "27 seconds slower, rounded"
+            ]
+          },
+          {
+            "cells": [
+              "150 WPM",
+              "4:00",
+              "Baseline"
+            ]
+          },
+          {
+            "cells": [
+              "165 WPM",
+              "3:38",
+              "22 seconds faster, rounded"
+            ]
+          },
+          {
+            "cells": [
+              "180 WPM",
+              "3:20",
+              "40 seconds faster"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "paragraph-timecodes",
+      "title": "Use paragraph timecodes",
+      "body": "Paragraph-level timecodes place local markers along the calculated timeline, turning one long duration into manageable segment timecodes. Use those markers to check a section with slides, hand off cues to an editor or spot where a rehearsal starts to drift.",
+      "steps": [
+        {
+          "title": "Shape paragraphs around delivery beats",
+          "body": "Keep each paragraph focused on a distinct point or cue rather than joining unrelated ideas into one block. Meaningful divisions make the resulting markers easier to rehearse and revise."
+        },
+        {
+          "title": "Rehearse one segment at a time",
+          "body": "Work through a segment from its start marker, notice where you naturally slow down and adjust either the wording or the planned pause allowance before repeating the run."
+        },
+        {
+          "title": "Download a time breakdown",
+          "body": "Save the breakdown as a TXT file for a clean script note or as CSV for a spreadsheet. Both downloads happen locally, giving you a portable record without uploading the draft."
+        }
+      ]
+    },
+    {
+      "id": "counting-rules",
+      "title": "Counting and pause rules",
+      "body": "Reliable timing starts with a consistent script text. Clean delivery notes and spoken-number conventions before comparing versions, and keep the words you actually intend to say in the text you measure.",
+      "items": [
+        {
+          "title": "Remove silent directions",
+          "body": "Bracketed camera notes, slide cues and reminders to yourself should not count as spoken words. Move them outside the measured passage if you will not say them aloud."
+        },
+        {
+          "title": "Expand numbers you read aloud",
+          "body": "A short string of digits can become a long spoken phrase. Write dates, money amounts and measurements in the words you plan to pronounce when preparing a timing draft."
+        },
+        {
+          "title": "Decide on parenthetical asides",
+          "body": "Keep an aside in the measured text only when it belongs in the spoken version. Otherwise, edit it out so the count reflects the script your audience will hear."
+        },
+        {
+          "title": "Use pause seconds deliberately",
+          "body": "Reserve silence for breaths, slide changes or emphasis, then rehearse those beats aloud; [Toastmasters on purposeful pauses](https://www.toastmasters.org/magazine/magazine-issues/2023/aug/power-pauses) explains how pauses give words weight without filling every gap."
+        }
+      ]
+    },
+    {
+      "id": "local-and-honest",
+      "title": "Local scripts, clear limits",
+      "body": "Speech Time Calculator is an independent site run by its owner. Timing arithmetic runs on your device; read how local storage and optional accounts work in the [Privacy Policy](/privacy/) and [Cookie Policy](/cookies/), or review the [Terms of Service](/terms/) for service boundaries.",
+      "items": [
+        {
+          "title": "No transmission for calculation",
+          "body": "Your draft is processed in the browser for timing, and script text is never included in analytics events. That keeps unreleased talks, client copy and private rehearsal notes on your device."
+        },
+        {
+          "title": "A planning estimate, not a promise",
+          "body": "Real delivery varies with breath, emphasis, audience response and room acoustics. Rehearse aloud with the final script before treating the estimated duration as a fixed running time."
+        },
+        {
+          "title": "Keep the workflow that fits",
+          "body": "For one-off checks, stay with the free browser tool. If you regularly save scripts and compare drafts, you can [review the Pro workflow](/pricing/) or [report a calculation problem](/contact/) with the input and expected result."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Speech timing questions",
+      "body": "These answers cover situations where a simple word-count conversion needs practical context."
+    },
+    {
+      "id": "try-again",
+      "title": "Ready to time your script?",
+      "body": "Return to the calculator above and use Calculate speech time with your latest draft and pause allowance."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the calculated duration guaranteed to match my live delivery?",
+      "answer": "No duration estimate can guarantee a live delivery time. It gives a consistent planning figure from your words, chosen rate and pause allowance, while actual pace shifts with emphasis, breath, room conditions and audience response. Use the result to edit and rehearse, then measure an aloud run before committing to a strict slot."
+    },
+    {
+      "question": "Does this tool estimate silent reading time as well as reading aloud?",
+      "answer": "The calculation is built around speaking rate and speaking pauses, so its output answers how long spoken delivery takes. Silent reading is a different activity and often runs faster because readers do not vocalize every word or pause for listeners. Use a speaking-rate estimate for scripts, presentations and voiceovers rather than for quiet reading targets."
+    },
+    {
+      "question": "Does a comma or period add pause time automatically?",
+      "answer": "Punctuation alone does not tell the calculator how long you will stay silent, because a comma can mean a brief breath or a longer rhetorical beat. Set your speaking rate for the words and enter total pause seconds for the silence you intend. That keeps punctuation style from silently changing the timing arithmetic."
+    },
+    {
+      "question": "How should two co-presenters calculate a shared script?",
+      "answer": "For a reliable shared estimate, time each speaker's spoken passages with that speaker's own delivery rate, then combine those passage durations with the pauses and handovers between them. A single combined word count cannot reflect two different speaking speeds. Include applause or audience questions in the event plan only if they sit inside the allocated slot."
+    },
+    {
+      "question": "What can I change when a rehearsal runs over the target?",
+      "answer": "Start by checking whether you added unplanned pauses, repeated an explanation or spoke a passage more slowly than the selected rate. Then trim low-value words, simplify sentences that force a slower delivery or move nonessential detail to a handout. Changing only the rate setting on paper shortens the estimate without making the spoken delivery faster."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://speech-time-calculator.com/#application",
+        "name": "Speech Time Calculator",
+        "url": "https://speech-time-calculator.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser",
+        "isAccessibleForFree": true,
+        "description": "Browser-based speech time calculation with adjustable speaking rate, pause time and paragraph timecodes.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://speech-time-calculator.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the calculated duration guaranteed to match my live delivery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No duration estimate can guarantee a live delivery time. It gives a consistent planning figure from your words, chosen rate and pause allowance, while actual pace shifts with emphasis, breath, room conditions and audience response. Use the result to edit and rehearse, then measure an aloud run before committing to a strict slot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this tool estimate silent reading time as well as reading aloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The calculation is built around speaking rate and speaking pauses, so its output answers how long spoken delivery takes. Silent reading is a different activity and often runs faster because readers do not vocalize every word or pause for listeners. Use a speaking-rate estimate for scripts, presentations and voiceovers rather than for quiet reading targets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a comma or period add pause time automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Punctuation alone does not tell the calculator how long you will stay silent, because a comma can mean a brief breath or a longer rhetorical beat. Set your speaking rate for the words and enter total pause seconds for the silence you intend. That keeps punctuation style from silently changing the timing arithmetic."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should two co-presenters calculate a shared script?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For a reliable shared estimate, time each speaker's spoken passages with that speaker's own delivery rate, then combine those passage durations with the pauses and handovers between them. A single combined word count cannot reflect two different speaking speeds. Include applause or audience questions in the event plan only if they sit inside the allocated slot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can I change when a rehearsal runs over the target?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start by checking whether you added unplanned pauses, repeated an explanation or spoke a passage more slowly than the selected rate. Then trim low-value words, simplify sentences that force a slower delivery or move nonessential detail to a handout. Changing only the rate setting on paper shortens the estimate without making the spoken delivery faster."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

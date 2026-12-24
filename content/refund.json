@@ -1,0 +1,71 @@
+{
+  "title": "Speech Time Calculator – Refund Policy",
+  "description": "How to cancel a Speech Time Calculator subscription or request a refund for a duplicate, unauthorized or incorrectly billed charge.",
+  "h1": "Refund Policy",
+  "heroText": "You can request a refund review through the Contact page. This policy explains how cancellation works, what to include with a refund request and how approved refunds are returned.",
+  "ctas": [
+    {
+      "label": "Request a refund review",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling-a-subscription",
+      "title": "Cancelling and renewals",
+      "body": "Cancelling stops the next subscription renewal; it is not the same as submitting a refund request. Cancel before your renewal date to avoid the following monthly or yearly charge.",
+      "items": [
+        {
+          "title": "Access after cancelling",
+          "body": "When a subscription is cancelled, paid access continues until the end of the period already paid for unless a refund is agreed that ends it earlier."
+        },
+        {
+          "title": "Plan terms",
+          "body": "Billing periods and plan prices are shown on [Speech Time Calculator pricing](/pricing/) before checkout."
+        }
+      ]
+    },
+    {
+      "id": "refund-requests",
+      "title": "Requesting a refund",
+      "body": "Send your request through the Contact page with the checkout email, charge date, amount and reason. Never include your full card number or password.",
+      "items": [
+        {
+          "title": "Duplicate or wrong charge",
+          "body": "If you were charged twice for one order or billed an amount that does not match your selected plan, include both receipt details or the dates of the charges so they can be checked."
+        },
+        {
+          "title": "Unrecognized charge",
+          "body": "If you do not recognize a charge, say so promptly and include the statement date and descriptor. We may also ask you to check with your payment provider."
+        },
+        {
+          "title": "Other refund reasons",
+          "body": "Tell us what problem you experienced and when. We review requests under these terms and applicable consumer-protection laws; a purchase does not carry a guaranteed no-questions-asked refund."
+        }
+      ]
+    },
+    {
+      "id": "how-refunds-are-paid",
+      "title": "How approved refunds are paid",
+      "body": "Approved refunds are sent back to the original payment method rather than as site credit. Your bank or card issuer controls how long the credit takes to appear after the refund is issued. Statutory refund or withdrawal rights that apply to you are not reduced by this policy."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Refund Policy",
+        "author": {
+          "@type": "Organization",
+          "name": "Speech Time Calculator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Speech Time Calculator"
+        }
+      }
+    ]
+  }
+}
