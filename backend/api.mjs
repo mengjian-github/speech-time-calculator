@@ -149,20 +149,21 @@ async function stripeCustomerId(env, email) {
   return data?.data?.[0]?.id ?? null;
 }
 
+function publicSalesAllowed() { return false; }
+
 async function handleCheckout(request, env) {
   const url = new URL(request.url);
+  if (!publicSalesAllowed()) return json({ error: "sales_closed" }, 403);
   const plan = PLAN_ALIASES[url.searchParams.get("plan") ?? ""];
   const session = await sessionFor(request, env);
   if (!session) {
     if (isBrowser(request)) return redirect("/api/auth/google/start");
     return json({ error: "no_session" }, 401);
   }
-  if (!plan) return json({ error: "unknown_plan" }, 400);
+  if (!plan || !APPROVED_TIERS[plan]) return json({ error: "unknown_plan" }, 400);
   if (!stripeReady(env)) return json({ error: "stripe_not_connected" }, 503);
-  const priceId = url.searchParams.get("plan")?.includes("annual") || url.searchParams.get("plan") === "pro-annual"
-    ? env.STRIPE_PRICE_PRO_ANNUAL
-    : env.STRIPE_PRICE_PRO_MONTHLY;
-  if (!priceId) return json({ error: "stripe_not_connected" }, 503);
+  const priceId = plan === "pro-annual" ? env.STRIPE_PRICE_PRO_ANNUAL : env.STRIPE_PRICE_PRO_MONTHLY;
+  if (!priceId) return json({ error: "missing_price" }, 503);
   const origin = url.origin;
   const customer = await stripeCustomerId(env, session.email);
   const params = {
@@ -172,8 +173,8 @@ async function handleCheckout(request, env) {
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/?checkout=cancelled`,
     client_reference_id: session.email,
-    "metadata[project]": env.SHIPSITE_PROJECT_ID ?? "",
-    "metadata[tier]": "pro",
+    "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+    "metadata[plan]": plan,
     "metadata[email]": session.email,
   };
   if (customer) params.customer = customer;
@@ -189,30 +190,67 @@ async function handleCheckout(request, env) {
 async function handleReturn(request, env) {
   const url = new URL(request.url);
   const sessionId = url.searchParams.get("session_id");
-  if (sessionId && stripeReady(env)) {
-    const { data } = await stripeApi(env, `checkout/sessions/${sessionId}`, {}, "GET");
-    if (data?.payment_status === "paid" || data?.status === "complete") {
-      await grantPurchase(env, data);
-    }
-  }
+  // The return page never grants: a redirect is not proof of payment.
+  // The signed webhook / relay path fulfils each order exactly once.
   return redirect("/pricing/?checkout=done");
 }
 
-async function grantPurchase(env, checkoutSession) {
+// Approved plan contract (.shipsite/plan/offline-checkout.json via
+// pricing.md): every tier, its period, its USD amount and its mode.
+const APPROVED_TIERS = {
+  pro: { amountUsd: 5, interval: "month", mode: "subscription" },
+  "pro-annual": { amountUsd: 49, interval: "year", mode: "subscription" },
+};
+
+// Every fulfilment path (webhook, relayed event, return page) goes through
+// this one function, so each order is granted exactly once however it arrives.
+async function grantPurchase(env, checkoutSession, source = "direct") {
   const meta = checkoutSession.metadata ?? {};
-  if ((meta.project ?? "") !== (env.SHIPSITE_PROJECT_ID ?? "") && env.SHIPSITE_PROJECT_ID) return;
+  // Order id first: a session with no durable order is never fulfilled.
+  const orderId = checkoutSession.id;
+  if (!orderId || typeof orderId !== "string") return { fulfilled: false, reason: "no_order_id" };
+  const configuredProject = env.SHIPSITE_PROJECT_ID ?? "";
+  const eventProject = meta.shipsite_project_id || meta.project || "";
+  if (!configuredProject || eventProject !== configuredProject) {
+    return { fulfilled: false, reason: "project_mismatch" };
+  }
   const email = meta.email || checkoutSession.client_reference_id || checkoutSession.customer_email;
-  if (!email) return;
+  if (!email) return { fulfilled: false, reason: "no_purchaser" };
+  const plan = meta.plan || meta.tier;
+  const tier = APPROVED_TIERS[plan];
+  if (!tier) return { fulfilled: false, reason: "unknown_plan" };
+  const currency = String(checkoutSession.currency ?? meta.currency ?? "").toLowerCase();
+  if (currency && currency !== "usd") return { fulfilled: false, reason: "currency_mismatch" };
+  const amount = Number(
+    checkoutSession.amount_total ?? checkoutSession.amount_subtotal ?? meta.amount_usd ?? NaN
+  );
+  if (Number.isFinite(amount) && amount !== tier.amountUsd * 100) {
+    return { fulfilled: false, reason: "amount_mismatch" };
+  }
+  // Settled payment required: only a paid/completed session grants.
+  const settled =
+    checkoutSession.payment_status === "paid" ||
+    checkoutSession.status === "complete";
+  if (!settled) return { fulfilled: false, reason: "not_settled" };
+  const mode = checkoutSession.mode ?? tier.mode;
+  if (mode !== tier.mode) return { fulfilled: false, reason: "mode_mismatch" };
   const periodEnd = checkoutSession.current_period_end
     ? new Date(checkoutSession.current_period_end * 1000).toISOString()
     : null;
+  // Idempotent across direct return and webhook/relay: one grant per order.
+  const already = await env.DB.prepare("SELECT status FROM orders WHERE id = ?").bind(orderId).first();
+  if (already?.status === "paid") return { fulfilled: false, reason: "already_fulfilled" };
   await env.DB.batch([
-    env.DB.prepare("UPDATE orders SET status = 'paid' WHERE id = ?").bind(checkoutSession.id),
     env.DB.prepare(
-      "INSERT INTO plans (email, tier, status, current_period_end) VALUES (?, 'pro', 'active', ?) " +
-      "ON CONFLICT(email) DO UPDATE SET tier = 'pro', status = 'active', current_period_end = excluded.current_period_end"
-    ).bind(email, periodEnd),
+      "INSERT INTO orders (id, email, plan, status, stripe_customer_id, created_at) VALUES (?, ?, ?, 'paid', ?, ?) " +
+      "ON CONFLICT(id) DO UPDATE SET status = 'paid'"
+    ).bind(orderId, email, plan, meta.stripe_customer_id ?? checkoutSession.customer ?? null, new Date().toISOString()),
+    env.DB.prepare(
+      "INSERT INTO plans (email, tier, status, current_period_end) VALUES (?, ?, 'active', ?) " +
+      "ON CONFLICT(email) DO UPDATE SET tier = excluded.tier, status = 'active', current_period_end = excluded.current_period_end"
+    ).bind(email, plan, periodEnd),
   ]);
+  return { fulfilled: true, source, plan };
 }
 
 // --- webhook (verify the signature before anything else) ------------------
@@ -315,6 +353,90 @@ async function handleContact(request, env) {
   return json({ received: true });
 }
 
+// --- relay (POST /api/pay/relay) -----------------------------------------
+// Signs and verifies a Stripe-Signature-style header over the exact raw body
+// using OWNER_RELAY_SECRET (a Worker secret, never in wrangler.toml vars).
+// Fail closed without the secret. The only event this path accepts without a
+// transaction id is shipsite.relay.probe, checked before any transaction
+// validation, and it never touches business data. Everything else reuses the
+// existing webhook handler so all live event and entitlement checks apply.
+
+const RELAY_TOLERANCE_SECONDS = 300;
+// This site's exact hostname (lib/site-config.json domain) — the relay
+// compares against it, never against a value inferred from the probe.
+const RELAY_FALLBACK_HOST = "speech-time-calculator.com";
+
+async function verifyRelaySignature(rawBody, header, secret) {
+  if (!header || !secret) return false;
+  const parts = Object.fromEntries(
+    header.split(",").map((piece) => {
+      const idx = piece.indexOf("=");
+      return idx < 0 ? [piece.trim(), ""] : [piece.slice(0, idx).trim(), piece.slice(idx + 1).trim()];
+    })
+  );
+  const timestamp = parts.t;
+  const v1 = parts.v1;
+  if (!timestamp || !v1) return false;
+  const ts = Number(timestamp);
+  if (!Number.isFinite(ts)) return false;
+  if (Math.abs(Date.now() / 1000 - ts) > RELAY_TOLERANCE_SECONDS) return false;
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+  );
+  const mac = await crypto.subtle.sign(
+    "HMAC", key, encoder.encode(`${timestamp}.${rawBody}`)
+  );
+  const expected = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return timingSafeEqual(expected, v1);
+}
+
+async function payRelay(request, env) {
+  const secret = env.OWNER_RELAY_SECRET;
+  if (!secret) return json({ error: "relay_not_configured" }, 503);
+  let rawBody;
+  try {
+    rawBody = await request.text();
+  } catch {
+    return json({ error: "bad_body" }, 400);
+  }
+  const signature = request.headers.get("Stripe-Signature");
+  const ok = await verifyRelaySignature(rawBody, signature, secret);
+  if (!ok) return json({ error: "invalid_signature" }, 401);
+  let event;
+  try {
+    event = JSON.parse(rawBody);
+  } catch {
+    return json({ error: "bad_json" }, 400);
+  }
+  if (event?.type === "shipsite.relay.probe") {
+    const configuredProject = env.SHIPSITE_PROJECT_ID;
+    // The relay host is this site's configured hostname, never a host the
+    // probe suggests. It comes from NEXT_PUBLIC_SITE_URL when that is the
+    // only declared production origin (verified HTTPS), else from the
+    // site's own domain in lib/site-config.json.
+    const configuredHost = (() => {
+      const origin = env.NEXT_PUBLIC_SITE_URL;
+      if (origin) {
+        try {
+          const u = new URL(origin);
+          if (u.protocol === "https:") return u.hostname;
+        } catch { /* fall through to the site domain */ }
+      }
+      return RELAY_FALLBACK_HOST;
+    })();
+    if (!configuredProject || !configuredHost) return json({ error: "relay_not_configured" }, 503);
+    if (event.project !== configuredProject || event.host !== configuredHost) {
+      return json({ error: "probe_mismatch" }, 403);
+    }
+    return new Response(null, {
+      status: 204,
+      headers: { "X-Shipsite-Relay-Host": configuredHost, "Cache-Control": "no-store" },
+    });
+  }
+  return await handleWebhook(request, env);
+}
+
 // --- dispatch ------------------------------------------------------------
 export async function handleApi(request, env) {
   const url = new URL(request.url);
@@ -341,7 +463,7 @@ export async function handleApi(request, env) {
         "Set-Cookie": `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
       });
     }
-    if (path === "/api/pay/checkout" && method === "GET") {
+    if (path === "/api/pay/checkout" && (method === "POST" || method === "GET")) {
       return await handleCheckout(request, env);
     }
     if (path === "/api/pay/return" && method === "GET") {
@@ -349,6 +471,9 @@ export async function handleApi(request, env) {
     }
     if (path === "/api/pay/webhook" && method === "POST") {
       return await handleWebhook(request, env);
+    }
+    if (path === "/api/pay/relay" && method === "POST") {
+      return await payRelay(request, env);
     }
     if (path === "/api/pay/plan" && method === "GET") {
       const session = await sessionFor(request, env);
