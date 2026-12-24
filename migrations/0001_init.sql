@@ -44,8 +44,10 @@ CREATE TABLE IF NOT EXISTS rehearsals (
 );
 CREATE INDEX IF NOT EXISTS idx_rehearsals_email ON rehearsals(email);
 
+-- The contact insert binds an id "msg_" + 16 hex (the backend contract), so the
+-- column takes TEXT and no autoincrement id is assigned (0002_fix_contact_id).
 CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   email TEXT NOT NULL,
   message TEXT NOT NULL,

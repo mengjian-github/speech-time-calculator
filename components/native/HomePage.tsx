@@ -31,7 +31,7 @@ export default function HomePage({ content }: NativeRouteProps) {
                 <Link
                   key={cta.href + cta.label}
                   href={cta.href}
-                  className={cta.primary ? "cta-primary" : "cta-ghost"}
+                  className={cta.primary ? "cta-primary" : "stage-quiet-link"}
                 >
                   {cta.label}
                 </Link>

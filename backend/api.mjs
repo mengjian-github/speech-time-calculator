@@ -306,9 +306,12 @@ async function handleContact(request, env) {
     "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE (email = ? OR ? = ?) AND created_at > ?"
   ).bind(email, "ip", request.headers.get("CF-Connecting-IP") ?? "ip", since).first();
   if ((recent?.n ?? 0) >= 5) return json({ error: "rate_limited" }, 429);
+  // id "msg_" + 16 hex, bound to the insert as the backend contract specifies.
+  const id = "msg_" + [...crypto.getRandomValues(new Uint8Array(8))]
+    .map((b) => b.toString(16).padStart(2, "0")).join("");
   await env.DB.prepare(
-    "INSERT INTO shipsite_contact_messages (name, email, message, created_at) VALUES (?, ?, ?, ?)"
-  ).bind(name, email, message, new Date().toISOString()).run();
+    "INSERT INTO shipsite_contact_messages (id, name, email, message, created_at) VALUES (?, ?, ?, ?, ?)"
+  ).bind(id, name, email, message, new Date().toISOString()).run();
   return json({ received: true });
 }
 

@@ -228,8 +228,41 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .stage-band h1 {
   color: var(--stage-ink);
   font-size: clamp(28px, 4.2vw, 44px);
-  margin: 0 0 18px;
+  margin: 0 0 12px;
 }
+
+/* the inputs follow the headline straight away (P2/P34): the tool sits on the
+   stage, the lede and its one primary call to action close the first screen
+   below it, and only one link there keeps a second action from competing */
+.stage-inner { display: flex; flex-direction: column; }
+.stage-inner > * { margin-block-end: 20px; }
+.stage-inner > *:last-child { margin-block-end: 0; }
+.stage-lede {
+  color: var(--stage-muted);
+  max-width: 70ch;
+  line-height: 1.65;
+  font-size: 16px;
+  margin: 0;
+}
+.stage-ctas { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+
+/* the second action on the stage band is quiet: underlined text, no fill, no
+   border, one 24px tap target — the primary button stays the only shape */
+.stage-quiet-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  color: var(--stage-muted);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
+}
+.stage-quiet-link:hover { color: var(--stage-ink); }
 
 /* ------------------------------------------------------------- workbench */
 
@@ -773,6 +806,52 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
 .stage-band .cta-ghost { color: var(--stage-ink); border-color: var(--stage-muted); }
 
 .stage-band .cta-ghost:hover { background: var(--stage-deep); border-color: var(--stage-ink); color: var(--stage-ink); }
+
+/* the second CTA on the stage band is quiet: underlined text, no fill,
+   no border, one 24px tap target — the primary button stays the only shape */
+.stage-quiet-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+
+.stage-quiet-link:hover { color: var(--text); text-decoration-color: currentColor; }
+
+/* --------------------------------------------------- result: fits one screen
+
+   After a run the answer must stay inside 1440x900 with the inputs, so the
+   timecode table scrolls in its own box and the download / start-over row sits
+   beside the answer instead of under the table. */
+
+.wb-answer-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.wb-answer-side { display: grid; gap: 12px; align-content: start; min-width: 0; }
+
+.wb-answer-side .wb-downloads { justify-content: flex-start; }
+
+.wb-timecodes {
+  max-height: 292px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 900px) {
+  .wb-answer-body { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* generic prose page (legal, pricing body) */
 

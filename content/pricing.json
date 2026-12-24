@@ -31,7 +31,7 @@
         },
         {
           "title": "Pro — $4.08/month",
-          "body": "Save 18% · billed $49 yearly. Keeps the same Pro benefits for a full year. Cancel in your account, effective at the end of the paid period; refund eligibility follows the [Refund Policy](/refund/) and [Terms](/terms/)."
+          "body": "Save 18% · billed $49 yearly. Keeps the same Pro benefits for a full year. Cancellation runs on the same account terms as monthly Pro; refund eligibility follows the [Refund Policy](/refund/) and [Terms](/terms/)."
         }
       ]
     },
@@ -81,7 +81,7 @@
     {
       "id": "trust",
       "title": "Checkout and payment methods",
-      "body": "Pay securely through Stripe-hosted checkout with card, Apple Pay, Google Pay or Link. Tax, when applicable, is stated by hosted checkout."
+      "body": "Payment connects before launch. When it does, checkout runs through Stripe-hosted checkout with card, Apple Pay, Google Pay or Link, and tax, when applicable, is stated there before you confirm. Until then nothing on this page can be bought."
     },
     {
       "id": "faq",

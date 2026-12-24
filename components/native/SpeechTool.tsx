@@ -231,6 +231,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
             </label>
         </fieldset>
 
+        <div className="wb-controls">
         {mode === "duration" ? (
           <>
             <label className="wb-label" htmlFor="speech-text">{t.labelScript}</label>
@@ -392,27 +393,36 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
             <p className="wb-answer-label">{t.answerSpeakingTime}</p>
             <p className="wb-clock">{result.clock}</p>
             <p className="wb-formula">{result.formula}</p>
-            {result.timecodes.length > 0 ? (
-              <div className="wb-timecodes">
-                <h3 className="wb-subheading">{t.timecodesHeading}</h3>
-                <table className="wb-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">{t.timecodesStart}</th>
-                      <th scope="col">{t.timecodesWords}</th>
-                      <th scope="col">{t.timecodesPara}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {result.timecodes.map((p, i) => (
-                      <tr key={i}>
-                        <td>{formatClock(p.startSeconds)}</td>
-                        <td>{p.words}</td>
-                        <td className="wb-para">{p.text}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            <div className="wb-answer-body">
+              <div className="wb-answer-main">
+                {result.timecodes.length === 0 && (
+                  <p className="wb-hint">{t.timecodesNone}</p>
+                )}
+              </div>
+              <div className="wb-answer-side">
+                {result.timecodes.length > 0 ? (
+                  <div className="wb-timecodes">
+                    <h3 className="wb-subheading">{t.timecodesHeading}</h3>
+                    <table className="wb-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">{t.timecodesStart}</th>
+                          <th scope="col">{t.timecodesWords}</th>
+                          <th scope="col">{t.timecodesPara}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {result.timecodes.map((p, i) => (
+                          <tr key={i}>
+                            <td>{formatClock(p.startSeconds)}</td>
+                            <td>{p.words}</td>
+                            <td className="wb-para">{p.text}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
                 <div className="wb-downloads">
                   <button type="button" className="wb-secondary" onClick={() => download("txt")}>
                     {t.downloadTxt}
@@ -425,16 +435,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                   </button>
                 </div>
               </div>
-            ) : (
-              <div className="wb-downloads">
-                <button type="button" className="wb-quiet" onClick={startOver}>
-                  {t.startOver}
-                </button>
-              </div>
-            )}
-            {result.timecodes.length === 0 && (
-              <p className="wb-hint">{t.timecodesNone}</p>
-            )}
+            </div>
           </div>
         )}
 
@@ -451,6 +452,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
             </div>
           </div>
         )}
+      </div>
       </div>
     </section>
   );
