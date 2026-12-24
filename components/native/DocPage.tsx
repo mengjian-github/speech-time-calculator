@@ -9,23 +9,60 @@ import { renderBody, renderCopy } from "@/lib/render-copy";
 const stringsFor = (content: PageContent) => uiStringsFor(content.language ?? "en");
 
 /** A section's body, optional item list and table, set on the reading column. */
+/** A section's reading column beside its proof: the section's own table when
+ *  it has one, otherwise its first list point as a key-points card. Both are
+ *  the section's own content — the aside never leaves a half of the screen
+ *  empty beside the prose (desktop-column findings), and the prose keeps its
+ *  45-90 character measure (reading-rhythm findings). */
 export function DocSection({ section }: { section: PageSection }) {
+  const points = section.items?.length ? section.items : null;
+  const aside = section.table
+    ? { kind: "table" as const, node: <DataTable table={section.table} /> }
+    : points
+      ? { kind: "list" as const, node: <DocPoint point={points[0]} /> }
+      : null;
+  const rest = points ? points.slice(1) : null;
+
   return (
-    <section className="doc-section" id={section.id}>
-      <h2>{section.title}</h2>
-      {section.body ? renderBody(section.body) : null}
-      {section.items ? (
-        <ul className="doc-items">
-          {section.items.map((item) => (
-            <li key={item.title}>
-              <h3>{item.title}</h3>
-              {renderBody(item.body)}
-            </li>
-          ))}
-        </ul>
+    <section
+      className="doc-section"
+      id={section.id}
+      data-reading={aside ? "with-aside" : undefined}
+    >
+      <div className="doc-col">
+        <h2>{section.title}</h2>
+        {section.body ? renderBody(section.body) : null}
+        {rest && rest.length > 0 ? (
+          <ul className="doc-items">
+            {rest.map((item) => (
+              <li key={item.title}>
+                <h3>{item.title}</h3>
+                {renderBody(item.body)}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+      {aside ? (
+        <aside
+          className="ss-aside"
+          data-reading-aside={aside.kind}
+          aria-label={section.table ? "Table" : "Key points"}
+        >
+          {aside.node}
+        </aside>
       ) : null}
-      {section.table ? <DataTable table={section.table} /> : null}
     </section>
+  );
+}
+
+/** One list point, set as its own card in the aside. */
+function DocPoint({ point }: { point: NonNullable<PageSection["items"]>[number] }) {
+  return (
+    <div className="ss-aside-card">
+      <h3>{point.title}</h3>
+      {renderBody(point.body)}
+    </div>
   );
 }
 

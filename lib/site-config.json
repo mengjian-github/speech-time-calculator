@@ -849,13 +849,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1196,5 +1189,21 @@
   "footerNote": "Speech Time Calculator is an independent site run by its owner. Speaking times are estimates — check them against a rehearsal. Your scripts stay in your browser and are never sent to us.",
   "paymentConfig": {
     "provider": "stripe"
+  },
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "analyticsTags": {
+    "ga4": "G-R09PBVPX7V",
+    "clarity": "zxkjgpext1",
+    "gtm": "GTM-K939Q39Q",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "speech-time-calculator.com"
+    }
   }
 }
