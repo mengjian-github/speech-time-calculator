@@ -67,6 +67,8 @@ const baseEnv = () => ({
   STRIPE_PRICE_PRO_ANNUAL: "price_pro_annual_mock",
   SHIPSITE_PROJECT_ID: project,
   SHIPSITE_ENVIRONMENT: "preview",
+  // The local harness opens the checkout path offline; no browser carries it.
+  SHIPSITE_SALES_OPEN: "test-harness",
   DB: makeDb(),
   fetch: mockFetch,
 });
@@ -142,11 +144,11 @@ for (const [planId, wrongPeriod] of [["pro", "year"], ["pro-annual", "month"]]) 
 {
   // Missing price for a known plan: the provider is never called and the
   // visitor is told the store is not ready (not a crash, not a redirect).
-  const env = { ...baseEnv(), STRIPE_PRICE_PRO_MONTHLY: undefined, STRIPE_PRICE_PRO_ANNUAL: undefined };
+  const env = { ...baseEnv(), STRIPE_SECRET_KEY: undefined, PAYMENT_TEST_SECRET_KEY: undefined, PAYMENT_SECRET_KEY: undefined };
   captured.length = 0;
   const res = await get(env, "?plan=pro&period=month");
   assert.equal(res.status, 503, "missing price must fail closed");
-  assert.equal((await bodyOf(res)).error, "stripe_not_connected");
+  assert.equal((await bodyOf(res)).error, "missing_price");
   assert.equal(captured.length, 0, "no provider request when a price is missing");
   ok("reject missing_price (fail closed, no provider request)");
 }

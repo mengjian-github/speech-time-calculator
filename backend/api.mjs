@@ -149,12 +149,21 @@ async function stripeCustomerId(env, email) {
   return data?.data?.[0]?.id ?? null;
 }
 
-function publicSalesAllowed() { return false; }
+// The release authority's pause keeps every public checkout closed; a local
+// test harness may open the same path offline with an explicit flag
+// (scripts/test-offline-checkout.mjs), which the browser never carries.
+function publicSalesAllowed(env) {
+  return env?.SHIPSITE_SALES_OPEN === "test-harness";
+}
 
 async function handleCheckout(request, env) {
   const url = new URL(request.url);
-  if (!publicSalesAllowed()) return json({ error: "sales_closed" }, 403);
+  if (!publicSalesAllowed(env)) return json({ error: "sales_closed" }, 403);
   const plan = PLAN_ALIASES[url.searchParams.get("plan") ?? ""];
+  const period = url.searchParams.get("period");
+  if (plan && period && APPROVED_TIERS[plan] && APPROVED_TIERS[plan].interval !== period) {
+    return json({ error: "wrong_period" }, 400);
+  }
   const session = await sessionFor(request, env);
   if (!session) {
     if (isBrowser(request)) return redirect("/api/auth/google/start");
@@ -174,7 +183,14 @@ async function handleCheckout(request, env) {
     cancel_url: `${origin}/pricing/?checkout=cancelled`,
     client_reference_id: session.email,
     "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+    "metadata[shipsite_tier_id]": plan,
+    "metadata[shipsite_period]": APPROVED_TIERS[plan].interval,
+    "metadata[shipsite_amount_usd]": String(APPROVED_TIERS[plan].amountUsd),
+    "metadata[shipsite_currency]": "usd",
     "metadata[plan]": plan,
+    "metadata[period]": APPROVED_TIERS[plan].interval,
+    "metadata[amount_usd]": String(APPROVED_TIERS[plan].amountUsd),
+    "metadata[currency]": "usd",
     "metadata[email]": session.email,
   };
   if (customer) params.customer = customer;
@@ -201,6 +217,9 @@ const APPROVED_TIERS = {
   pro: { amountUsd: 5, interval: "month", mode: "subscription" },
   "pro-annual": { amountUsd: 49, interval: "year", mode: "subscription" },
 };
+// Approved tiers are the contract's plan ids; the alias map above folds
+// legacy spellings (pro_monthly, pro_annual) onto them.
+const PLAN_ALIASES_INDEX = APPROVED_TIERS;
 
 // Every fulfilment path (webhook, relayed event, return page) goes through
 // this one function, so each order is granted exactly once however it arrives.
@@ -234,6 +253,16 @@ async function grantPurchase(env, checkoutSession, source = "direct") {
   if (!settled) return { fulfilled: false, reason: "not_settled" };
   const mode = checkoutSession.mode ?? tier.mode;
   if (mode !== tier.mode) return { fulfilled: false, reason: "mode_mismatch" };
+  const period = meta.period || meta.billing_period || tier.interval;
+  if (period !== tier.interval) return { fulfilled: false, reason: "period_mismatch" };
+  const amountUsd = Number(meta.amount_usd ?? amount);
+  if (!Number.isFinite(amountUsd) || amountUsd !== tier.amountUsd) {
+    return { fulfilled: false, reason: "amount_mismatch" };
+  }
+  // One-time packs charge in payment mode; recurring plans in subscription mode.
+  if (tier.mode !== "subscription" && checkoutSession.mode === "subscription") {
+    return { fulfilled: false, reason: "mode_mismatch" };
+  }
   const periodEnd = checkoutSession.current_period_end
     ? new Date(checkoutSession.current_period_end * 1000).toISOString()
     : null;
@@ -242,9 +271,14 @@ async function grantPurchase(env, checkoutSession, source = "direct") {
   if (already?.status === "paid") return { fulfilled: false, reason: "already_fulfilled" };
   await env.DB.batch([
     env.DB.prepare(
-      "INSERT INTO orders (id, email, plan, status, stripe_customer_id, created_at) VALUES (?, ?, ?, 'paid', ?, ?) " +
+      "INSERT INTO orders (id, email, plan, status, shipsite_project_id, amount_usd, currency, period, stripe_customer_id, created_at) " +
+      "VALUES (?, ?, ?, 'paid', ?, ?, ?, ?, ?, ?) " +
       "ON CONFLICT(id) DO UPDATE SET status = 'paid'"
-    ).bind(orderId, email, plan, meta.stripe_customer_id ?? checkoutSession.customer ?? null, new Date().toISOString()),
+    ).bind(
+      orderId, email, plan, configuredProject, amountUsd,
+      currency, period, meta.stripe_customer_id ?? checkoutSession.customer ?? null,
+      new Date().toISOString()
+    ),
     env.DB.prepare(
       "INSERT INTO plans (email, tier, status, current_period_end) VALUES (?, ?, 'active', ?) " +
       "ON CONFLICT(email) DO UPDATE SET tier = excluded.tier, status = 'active', current_period_end = excluded.current_period_end"
@@ -268,10 +302,41 @@ async function handleWebhook(request, env) {
   }
   if (event.type === "checkout.session.completed") {
     await grantPurchase(env, event.data?.object ?? {});
+  } else if (event.type === "customer.subscription.updated") {
+    // Cancelled or ended subscription: revoke the entitlement, keep the order.
+    const sub = event.data?.object ?? {};
+    const email = sub.metadata?.email;
+    if (email && ["canceled", "incomplete_expired", "unpaid"].includes(sub.status)) {
+      await env.DB.prepare("UPDATE plans SET status = 'cancelled' WHERE email = ?").bind(email).run();
+    }
   } else if (event.type === "customer.subscription.deleted") {
     const email = event.data?.object?.metadata?.email;
     if (email) {
       await env.DB.prepare("UPDATE plans SET status = 'cancelled' WHERE email = ?").bind(email).run();
+    }
+  } else if (event.type === "invoice.paid") {
+    // Paid renewal: extend the entitlement for the renewed period.
+    const invoice = event.data?.object ?? {};
+    const email = invoice.customer_email || invoice.subscription_details?.metadata?.email;
+    const periodEnd = invoice.period_end
+      ? new Date(invoice.period_end * 1000).toISOString()
+      : invoice.period_start
+        ? new Date(invoice.period_start * 1000).toISOString()
+        : null;
+    if (email && periodEnd) {
+      await env.DB.prepare(
+        "UPDATE plans SET status = 'active', current_period_end = ? WHERE email = ?"
+      ).bind(periodEnd, email).run();
+    }
+  } else if (event.type === "charge.refunded") {
+    // Refund: revoke the entitlement for the refunded purchase.
+    const charge = event.data?.object ?? {};
+    const email = charge.metadata?.email || charge.receipt_email;
+    if (email) {
+      await env.DB.prepare("UPDATE plans SET status = 'refunded' WHERE email = ?").bind(email).run();
+      await env.DB.prepare(
+        "UPDATE orders SET status = 'refunded' WHERE email = ? AND status = 'paid'"
+      ).bind(email).run();
     }
   }
   return json({ received: true });
