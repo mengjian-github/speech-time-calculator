@@ -36,6 +36,11 @@
       ]
     },
     {
+      "id": "value-example",
+      "title": "Try the paid workflow on one script",
+      "body": "Run this yourself in the free calculator: paste a 480-word draft at 150 words per minute and it returns 03:12. Trim the draft to 420 words and the same calculation returns 02:48 — 24 seconds shorter. Free shows one script at a time; Pro keeps both versions side by side with each timing and its pace history, so the next edit starts from measured results instead of memory. After a result, the tool invites one round of feedback. Nothing here quotes user counts or reviews — this example is arithmetic you can repeat in under a minute."
+    },
+    {
       "id": "comparison",
       "title": "What separates the plans",
       "body": "Paid plans do not buy a different arithmetic result or a faster calculation. They buy stored scripts, account sync, side-by-side draft comparison and retained rehearsal history.",
