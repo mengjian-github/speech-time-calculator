@@ -1187,6 +1187,7 @@
     "provider": "stripe"
   },
   "attribution": false,
+  "contactEmail": "hello@speech-time-calculator.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
