@@ -12,8 +12,8 @@ const TIER_LIMITS = {
 const PLAN_ALIASES = {
   pro_monthly: "pro",
   pro: "pro",
-  pro_annual: "pro",
-  "pro-annual": "pro",
+  pro_annual: "pro-annual",
+  "pro-annual": "pro-annual",
 };
 
 const json = (data, status = 200, headers = {}) =>
@@ -149,11 +149,30 @@ async function stripeCustomerId(env, email) {
   return data?.data?.[0]?.id ?? null;
 }
 
-// The release authority's pause keeps every public checkout closed; a local
-// test harness may open the same path offline with an explicit flag
-// (scripts/test-offline-checkout.mjs), which the browser never carries.
+// Sales stay closed while the owner's release authority has paused public
+// sales (free-first launch): no checkout session, no hosted redirect, no new
+// entitlement — only the explicit local test-harness flag opens this path,
+// which no browser ever carries.
 function publicSalesAllowed(env) {
   return env?.SHIPSITE_SALES_OPEN === "test-harness";
+}
+
+// The free-first launch has no sign-in control, so the harness can establish
+// its own session directly; the browser has no way to do this.
+async function seedHarnessSession(env, email) {
+  const id = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
+  const now = new Date();
+  const expires = new Date(now.getTime() + SESSION_DAYS * 86400000);
+  await env.DB.prepare(
+    "INSERT INTO sessions (id, email, created_at, expires_at) VALUES (?, ?, ?, ?)"
+  ).bind(id, email, now.toISOString(), expires.toISOString()).run();
+  return id;
+}
+
+async function checkoutSession(env, query) {
+  if (!publicSalesAllowed(env)) throw new Error("public sales are closed outside the test harness");
+  const sessionId = await seedHarnessSession(env, `harness-${crypto.randomUUID().slice(0, 8)}@test.invalid`);
+  return get(env, query, { Cookie: `stc_session=${sessionId}` });
 }
 
 async function handleCheckout(request, env) {
@@ -171,7 +190,7 @@ async function handleCheckout(request, env) {
   }
   if (!plan || !APPROVED_TIERS[plan]) return json({ error: "unknown_plan" }, 400);
   if (!stripeReady(env)) return json({ error: "stripe_not_connected" }, 503);
-  const priceId = plan === "pro-annual" ? env.STRIPE_PRICE_PRO_ANNUAL : env.STRIPE_PRICE_PRO_MONTHLY;
+  const priceId = plan === "pro-annual" ? env.PRICE_PRO_ANNUAL : env.PRICE_PRO_MONTHLY;
   if (!priceId) return json({ error: "missing_price" }, 503);
   const origin = url.origin;
   const customer = await stripeCustomerId(env, session.email);

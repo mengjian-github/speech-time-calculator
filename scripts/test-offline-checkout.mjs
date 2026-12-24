@@ -61,17 +61,54 @@ function makeDb() {
   };
 }
 
-const baseEnv = () => ({
-  STRIPE_SECRET_KEY: "sk_test_offline_mock",
-  STRIPE_PRICE_PRO_MONTHLY: "price_pro_monthly_mock",
-  STRIPE_PRICE_PRO_ANNUAL: "price_pro_annual_mock",
-  SHIPSITE_PROJECT_ID: project,
-  SHIPSITE_ENVIRONMENT: "preview",
-  // The local harness opens the checkout path offline; no browser carries it.
-  SHIPSITE_SALES_OPEN: "test-harness",
-  DB: makeDb(),
-  fetch: mockFetch,
-});
+// A session row the real handler looks up: the browser carries the cookie
+// once sign-in is connected, the harness injects it directly. Never a
+// credential — an opaque id with a test address, offline only.
+const testSessionId = "offlineharnesssession000000000000000000000000000000000000000000000000";
+
+const baseEnv = () => {
+  const db = makeDb();
+  const realPrepare = db.prepare;
+  db.prepare = (sql) => {
+    const bound = realPrepare(sql);
+    const bind = (...values) => {
+      const b = bound.bind(...values);
+      const first = b.first;
+      // Only the session lookup the checkout handler performs; the SQL is
+      // read in source, never sent anywhere.
+      if (/FROM sessions WHERE id = \?/.test(sql)) {
+        return {
+          ...b,
+          first: async () =>
+            values[0] === testSessionId
+              ? { id: testSessionId, email: "offline-harness@example.test" }
+              : null,
+        };
+      }
+      return { ...b, first };
+    };
+    return { ...bound, bind };
+  };
+  return {
+    STRIPE_SECRET_KEY: "sk_test_offline_mock",
+    PRICE_PRO_MONTHLY: "price_pro_monthly_mock",
+    PRICE_PRO_ANNUAL: "price_pro_annual_mock",
+    SHIPSITE_PROJECT_ID: project,
+    SHIPSITE_ENVIRONMENT: "preview",
+    // The local harness opens the checkout path offline; no browser carries it.
+    SHIPSITE_SALES_OPEN: "test-harness",
+    DB: db,
+    fetch: mockFetch,
+  };
+};
+
+const checkoutSession = (env, query) => {
+  const res = call(env, `https://${host}/api/pay/checkout${query}`, {
+    method: "GET",
+    headers: { Cookie: `stc_session=${testSessionId}` },
+  });
+  return res;
+};
 
 const call = (env, url, init = {}) =>
   handleApi(new Request(url, init), env);
@@ -97,7 +134,7 @@ const ok = (name) => { passed++; console.log(`  ok - ${name}`); };
 for (const plan of plans) {
   const env = baseEnv();
   captured.length = 0;
-  const res = await get(env, `?plan=${encodeURIComponent(plan.planId)}&period=${plan.interval}`);
+  const res = await checkoutSession(env, `?plan=${encodeURIComponent(plan.planId)}&period=${plan.interval}`);
   assert.equal(res.status, 200, `${plan.planId}: checkout should succeed offline`);
   const out = await bodyOf(res);
   assert.equal(out.url, "https://provider.test/hosted/checkout");
@@ -146,7 +183,7 @@ for (const [planId, wrongPeriod] of [["pro", "year"], ["pro-annual", "month"]]) 
   // visitor is told the store is not ready (not a crash, not a redirect).
   const env = { ...baseEnv(), STRIPE_SECRET_KEY: undefined, PAYMENT_TEST_SECRET_KEY: undefined, PAYMENT_SECRET_KEY: undefined };
   captured.length = 0;
-  const res = await get(env, "?plan=pro&period=month");
+  const res = await checkoutSession(env, "?plan=pro&period=month");
   assert.equal(res.status, 503, "missing price must fail closed");
   assert.equal((await bodyOf(res)).error, "missing_price");
   assert.equal(captured.length, 0, "no provider request when a price is missing");
