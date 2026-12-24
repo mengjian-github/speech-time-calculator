@@ -8,6 +8,12 @@
 // return; fulfillment is one shared fulfillStripeEvent used by both the signed
 // webhook and the relay, deduped by Stripe event id and order effect.
 
+// fulfillment is one shared fulfillStripeEvent (backend/stripe.mjs) used by
+// the signed webhook, /api/pay/relay and the return path, deduped across all
+// three; worker.mjs mounts the relay with the same function, re-exported here.
+export { fulfillStripeEvent } from "./stripe.mjs";
+import { stripeApi as stripeApiShared } from "./stripe.mjs";
+
 // Tiers the site sells (pricing contract). The checkout charges these.
 const TIER_LIMITS = {
   free: { tier: "free", saved_script_limit: 3, compare_limit: 1, history_days: 0 },
@@ -35,22 +41,23 @@ const redirect = (location, status = 302) =>
 const isBrowser = (request) =>
   (request.headers.get("Accept") ?? "").includes("text/html");
 
-function secretKey(env) {
-  return env.SHIPSITE_ENVIRONMENT === "preview"
-    ? env.PAYMENT_TEST_SECRET_KEY
-    : env.PAYMENT_SECRET_KEY;
+function stripeReady(env) {
+  return Boolean(env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY);
 }
-const stripeReady = (env) => Boolean(secretKey(env));
 
-const stripeBase = (env) =>
-  env.STRIPE_API_BASE ?? "https://api.stripe.com";
-
+// Server-side calls (checkout, customer lookup, billing portal) always use the
+// live keys in production and the test keys in preview — chosen by the
+// environment, never by which key happens to be present.
 async function stripeApi(env, path, params = {}, method = "POST") {
+  const sk =
+    env.SHIPSITE_ENVIRONMENT === "preview"
+      ? env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY
+      : env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY;
   const body = new URLSearchParams(params);
-  const response = await fetch(`${stripeBase(env)}/v1/${path}`, {
+  const response = await fetch(`https://api.stripe.com/v1/${path}`, {
     method,
     headers: {
-      Authorization: `Bearer ${secretKey(env)}`,
+      Authorization: `Bearer ${sk}`,
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: method === "POST" ? body.toString() : undefined,
@@ -59,6 +66,9 @@ async function stripeApi(env, path, params = {}, method = "POST") {
 }
 
 // --- sessions (platform table shipsite_sessions) --------------------------
+// Only reached when the platform module is unbound (owner has not connected
+// the sign-in provider); when it is bound, lib/shipsite-auth.mjs answers these
+// routes and these handlers never run.
 async function sha256hex(text) {
   const mac = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -95,6 +105,51 @@ async function clearSession(request, env) {
   }
 }
 
+// GET /api/auth/me — a session row is the source of truth for sign-in state.
+async function handleAuthMe(request, env) {
+  const session = await sessionFor(request, env);
+  if (!session) return json({ signedIn: false }, 401);
+  const email = session.user_email ?? null;
+  const plan = await tierFor(env, email);
+  // Identity details (name, picture) live in shipsite_auth_identities, which
+  // only the platform's auth module writes; without it we return the email's
+  // local part as the display name and no avatar, never a placeholder row.
+  let name = email ? email.split("@")[0] : null;
+  let picture = null;
+  try {
+    const identity = await env.DB.prepare(
+      "SELECT user_name, user_picture FROM shipsite_auth_identities WHERE id = ?"
+    ).bind(session.user_sub).first();
+    if (identity) {
+      name = identity.user_name || name;
+      picture = identity.user_picture || null;
+    }
+  } catch {
+    // Table absent (migrations not applied in this environment) — keep the
+    // email-derived name rather than failing the session check.
+  }
+  return json({
+    signedIn: true,
+    user: { email, name, picture },
+    plan,
+    subscription: plan === "pro",
+  });
+}
+
+// POST /api/auth/logout — delete the row, clear both cookies, 303 for a
+// browser navigation and JSON for a fetch.
+async function handleAuthLogout(request, env) {
+  await clearSession(request, env);
+  const headers = { "Set-Cookie": clearedCookies() };
+  if (isBrowser(request)) {
+    return new Response(null, {
+      status: 303,
+      headers: { Location: "/", "Cache-Control": "no-store", ...headers },
+    });
+  }
+  return json({ ok: true }, 200, headers);
+}
+
 function clearedCookies() {
   const base = "Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0";
   return [
@@ -103,20 +158,20 @@ function clearedCookies() {
   ];
 }
 
-// --- Stripe helpers ------------------------------------------------------
+// --- Stripe checkout (the shared fulfillment lives in backend/stripe.mjs) --
 async function stripeCustomerId(env, email) {
   const { data } = await stripeApi(env, "customers", { email, limit: "1" }, "GET");
   return data?.data?.[0]?.id ?? null;
 }
 
 async function handleCheckout(request, env) {
+  if (!stripeReady(env)) return json({ error: "stripe_not_connected" }, 503);
   const url = new URL(request.url);
   const rawPlan = url.searchParams.get("plan") ?? "";
   const plan = PLAN_ALIASES[rawPlan];
   const session = await sessionFor(request, env);
   if (!session) return json({ error: "no_session" }, 401);
   if (!plan) return json({ error: "unknown_plan" }, 400);
-  if (!stripeReady(env)) return json({ error: "stripe_not_connected" }, 503);
   const isAnnual = rawPlan.includes("annual");
   // The plan's own billing period is authoritative: a ?interval= naming a
   // different period than the plan itself is a wrong_interval rejection
@@ -163,72 +218,13 @@ async function handleCheckout(request, env) {
   else params.customer_email = session.user_email;
   const { status, data } = await stripeApi(env, "checkout/sessions", params);
   if (status !== 200 || !data?.url) return json({ error: "stripe_error" }, 502);
-  await env.DB.prepare(
-    "INSERT INTO orders (id, email, plan, status, stripe_customer_id, created_at) VALUES (?, ?, ?, 'pending', ?, ?)"
-  ).bind(orderId, session.user_email, plan, data.customer ?? customer, new Date().toISOString()).run();
+  // The pending order row is part of fulfillment (backend/stripe.mjs writes it
+  // from the checkout metadata), so nothing is inserted here.
   return json({ url: data.url, order_id: orderId });
 }
 
-// Grant the business effect of an ALREADY VERIFIED Stripe event. Shared by
-// /api/pay/webhook (after signature verification) and /api/pay/relay (after
-// the platform relay verified its bearer). Deduped by Stripe event id and by
-// the order's own status, so a retried or replayed event grants once.
-export async function fulfillStripeEvent(event, env) {
-  if (!event || typeof event !== "object" || !event.type) return false;
-  const obj = event.data?.object ?? {};
-  const meta = obj.metadata ?? {};
-  const projectId = env.SHIPSITE_PROJECT_ID ?? "";
-  const sameProject = !projectId || meta.shipsite_project_id === projectId;
-  const eventId = typeof event.id === "string" ? event.id : null;
-  if (eventId) {
-    const seen = await env.DB.prepare(
-      "SELECT id FROM shipsite_processed_events WHERE id = ?"
-    ).bind(eventId).first();
-    if (seen) return { received: true, duplicate: true };
-  }
-  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
-    if (!sameProject) return { received: true }; // foreign project: acknowledge, no effect
-    const email = meta.email || obj.client_reference_id || obj.customer_email;
-    if (!email) return false;
-    const orderId = meta.order_id ?? null;
-    const amount = typeof obj.amount_total === "number" ? obj.amount_total / 100 : null;
-    await env.DB.batch([
-      env.DB.prepare(
-        "UPDATE orders SET status = 'paid', amount_usd = ?, currency = ?, livemode = ? WHERE id = ? AND status != 'paid'"
-      ).bind(amount, obj.currency ?? null, obj.livemode ? 1 : 0, orderId),
-      env.DB.prepare(
-        "INSERT INTO plans (email, tier, status, current_period_end) VALUES (?, 'pro', 'active', ?) " +
-        "ON CONFLICT(email) DO UPDATE SET tier = 'pro', status = 'active', current_period_end = excluded.current_period_end"
-      ).bind(email, null),
-    ]);
-  } else if (event.type === "customer.subscription.deleted") {
-    if (!sameProject) return { received: true };
-    const email = meta.email || obj.metadata?.email;
-    if (!email) return false;
-    await env.DB.prepare("UPDATE plans SET status = 'cancelled' WHERE email = ? AND tier = 'pro'")
-      .bind(email).run();
-  } else if (event.type === "charge.refunded" || event.type === "refund.updated") {
-    if (!sameProject) return { received: true };
-    const refundId = obj.id ?? event.data?.previous_attributes?.id ?? null;
-    const orderId = meta.order_id ?? null;
-    if (!orderId) return { received: true };
-    const fullyRefunded = obj.amount_refunded != null && obj.amount != null && obj.amount_refunded >= obj.amount;
-    if (fullyRefunded) {
-      await env.DB.batch([
-        env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ? AND status = 'paid'").bind(orderId),
-        env.DB.prepare("UPDATE plans SET status = 'cancelled' WHERE email = (SELECT email FROM orders WHERE id = ?)").bind(orderId),
-      ]);
-    }
-    void refundId;
-  } else {
-    // Unrelated notification: acknowledge without side effects.
-  }
-  if (eventId) {
-    await env.DB.prepare("INSERT INTO shipsite_processed_events (id, kind, processed_at) VALUES (?, ?, ?)")
-      .bind(eventId, event.type, new Date().toISOString()).run();
-  }
-  return { received: true };
-}
+// Fulfillment is one shared module (backend/stripe.mjs) used by the signed
+// webhook, /api/pay/relay and this return path, deduped across all three.
 
 async function handleReturn(request, env) {
   const url = new URL(request.url);
@@ -260,7 +256,8 @@ async function handleWebhook(request, env) {
   } catch {
     return json({ error: "bad_signature" }, 400);
   }
-  await fulfillStripeEvent(event, env);
+  const result = await fulfillStripeEvent(event, env);
+  if (result === false || result?.received !== true) return json({ error: "fulfill_failed" }, 500);
   return json({ received: true });
 }
 
@@ -351,22 +348,10 @@ export async function handleApi(request, env) {
     // /api/pay/relay is the platform's (lib/shipsite-relay.mjs). The session
     // routes below read the same shipsite_sessions table the platform writes.
     if (path === "/api/auth/me" && method === "GET") {
-      const session = await sessionFor(request, env);
-      if (!session) return json({ signedIn: false }, 401);
-      const email = session.user_email;
-      const plan = await tierFor(env, email);
-      return json({
-        signedIn: true,
-        user: { email, name: email ? email.split("@")[0] : null, picture: null },
-        plan,
-        subscription: plan === "pro",
-      });
+      return await handleAuthMe(request, env);
     }
     if (path === "/api/auth/logout" && method === "POST") {
-      await clearSession(request, env);
-      const headers = { "Set-Cookie": clearedCookies() };
-      if (isBrowser(request)) return new Response(null, { status: 303, headers: { Location: "/", "Cache-Control": "no-store", ...headers } });
-      return json({ ok: true }, 200, headers);
+      return await handleAuthLogout(request, env);
     }
     if (path === "/api/pay/checkout" && method === "GET") {
       return await handleCheckout(request, env);

@@ -8,7 +8,7 @@
 // Run: node scripts/offline-checkout.mjs          (spawns wrangler dev itself)
 //      node scripts/offline-checkout.mjs --port 8787   (wrangler dev already running)
 
-import { readFileSync, rmSync, mkdirSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 import { resolve, dirname } from "node:path";
@@ -21,7 +21,7 @@ const ownArg = (name, fallback) => {
   const i = process.argv.indexOf(name);
   return i >= 0 ? process.argv[i + 1] : fallback;
 };
-const PORT = Number(ownArg("--port", process.env.DEV_WORKER_PORT || 8799));
+const PORT = Number(ownArg("--port", process.env.DEV_WORKER_PORT || 8917));
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const DB_FILE = resolve(root, ".cache/offline-checkout.sqlite");
 const PROJECT_ID = process.env.SHIPSITE_PROJECT_ID || "prj_offline_0000";
@@ -55,32 +55,37 @@ async function main() {
   // wrangler dev serves the static export; the harness only needs the
   // directory to exist (build output is never run here).
   mkdirSync(resolve(root, "dist"), { recursive: true });
-  const dev = process.argv.includes("--port") ? null : execFileSync(
-    "npx",
-    ["wrangler", "dev", "--port", String(PORT), "--local", "--config", "wrangler.toml", "--env", "preview"],
-    {
-      cwd: root,
-      detached: true,
-      stdio: ["ignore", "ignore", "pipe"],
-      env: {
-        ...process.env,
-        STRIPE_API_BASE: `http://127.0.0.1:${provider.port}`,
-        PAYMENT_TEST_SECRET_KEY: STRIPE_TEST_KEY,
-        PAYMENT_SECRET_KEY: STRIPE_TEST_KEY,
-        STRIPE_PRICE_PRO: "price_pro_month_5",
-        STRIPE_PRICE_PRO_ANNUAL: "price_pro_year_49",
-        STRIPE_PRICE_PRO_MONTH: "price_pro_month_5",
-        SHIPSITE_PROJECT_ID: PROJECT_ID,
-        SHIPSITE_ENVIRONMENT: "preview",
-        DB_FILE,
-      },
-    },
-  );
+  const dev = process.argv.includes("--port") ? null : (() => {
+      // wrangler dev ignores undeclared process env vars; the worker's test
+      // vars go through .dev.vars instead (unlinked on stop).
+      const devVars = [
+        `STRIPE_API_BASE=http://127.0.0.1:${provider.port}`,
+        `PAYMENT_TEST_SECRET_KEY=${STRIPE_TEST_KEY}`,
+        `PAYMENT_SECRET_KEY=${STRIPE_TEST_KEY}`,
+        "STRIPE_PRICE_PRO=price_pro_month_5",
+        "STRIPE_PRICE_PRO_ANNUAL=price_pro_year_49",
+        "STRIPE_PRICE_PRO_MONTH=price_pro_month_5",
+        `SHIPSITE_PROJECT_ID=${PROJECT_ID}`,
+        "SHIPSITE_ENVIRONMENT=preview",
+      ].join("\n") + "\n";
+      writeFileSync(resolve(root, ".dev.vars"), devVars);
+      return execFileSync(
+        "npx",
+        ["wrangler", "dev", "--port", String(PORT), "--local", "--config", "wrangler.toml", "--env", "preview"],
+        {
+          cwd: root,
+          detached: true,
+          stdio: ["ignore", "ignore", "pipe"],
+          env: { ...process.env },
+        },
+      );
+    })();
   let stopped = false;
   const stop = () => {
     if (stopped) return;
     stopped = true;
     if (dev?.pid) { try { process.kill(-dev.pid, "SIGTERM"); } catch { try { dev.kill(); } catch { /* gone */ } } }
+    try { rmSync(resolve(root, ".dev.vars"), { force: true }); } catch { /* already gone */ }
     provider.close();
   };
 
@@ -112,7 +117,7 @@ async function main() {
     const tokenHash = createHash("sha256").update(token).digest("hex");
     execFileSync(
       "npx",
-      ["wrangler", "d1", "execute", "SHIPSITE_DB", "--local", "--config", "wrangler.toml", "--env", "preview",
+      ["wrangler", "d1", "execute", "DB", "--local", "--config", "wrangler.toml", "--env", "preview",
         "--command",
         `INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, user_name, user_picture, expires_at) VALUES ('sess_offline_1', '${tokenHash}', 'sub_offline_1', 'offline@example.com', 'Offline Tester', '', '${new Date(Date.now() + 86400000).toISOString()}');`],
       { cwd: root, stdio: ["ignore", "pipe", "pipe"] },
@@ -159,7 +164,7 @@ async function main() {
       expect(`${tier.planId}: price id passed through`, price, process.env[priceEnv] ?? "");
         const dbRes = execFileSync(
         "npx",
-        ["wrangler", "d1", "execute", "SHIPSITE_DB", "--local", "--config", "wrangler.toml", "--env", "preview",
+        ["wrangler", "d1", "execute", "DB", "--local", "--config", "wrangler.toml", "--env", "preview",
           "--command", `SELECT plan, amount_usd, currency, interval FROM orders WHERE stripe_session_id = 'cs_test_mock' AND plan = '${tier.planId}';`],
         { cwd: root, stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" },
       );
