@@ -6,6 +6,8 @@ CREATE TABLE IF NOT EXISTS shipsite_sessions (
   token_hash TEXT NOT NULL UNIQUE,
   user_sub TEXT NOT NULL,
   user_email TEXT NOT NULL,
+  user_name TEXT,
+  user_picture TEXT,
   expires_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_shipsite_sessions_token ON shipsite_sessions(token_hash);

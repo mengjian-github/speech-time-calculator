@@ -42,9 +42,12 @@ function secretKey(env) {
 }
 const stripeReady = (env) => Boolean(secretKey(env));
 
-async function stripeApi(env, path, params, method = "POST") {
+const stripeBase = (env) =>
+  env.STRIPE_API_BASE ?? "https://api.stripe.com";
+
+async function stripeApi(env, path, params = {}, method = "POST") {
   const body = new URLSearchParams(params);
-  const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+  const response = await fetch(`${stripeBase(env)}/v1/${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${secretKey(env)}`,
@@ -108,19 +111,30 @@ async function stripeCustomerId(env, email) {
 
 async function handleCheckout(request, env) {
   const url = new URL(request.url);
-  const plan = PLAN_ALIASES[url.searchParams.get("plan") ?? ""];
+  const rawPlan = url.searchParams.get("plan") ?? "";
+  const plan = PLAN_ALIASES[rawPlan];
   const session = await sessionFor(request, env);
   if (!session) return json({ error: "no_session" }, 401);
   if (!plan) return json({ error: "unknown_plan" }, 400);
   if (!stripeReady(env)) return json({ error: "stripe_not_connected" }, 503);
-  const isAnnual = (url.searchParams.get("plan") ?? "").includes("annual");
+  const isAnnual = rawPlan.includes("annual");
+  // The plan's own billing period is authoritative: a ?interval= naming a
+  // different period than the plan itself is a wrong_interval rejection
+  // (offline-checkout.json), never a silent re-map to the other price.
+  const interval = isAnnual ? "year" : "month";
+  const requestedInterval = url.searchParams.get("interval");
+  if (requestedInterval && requestedInterval !== interval) {
+    return json({ error: "unknown_plan" }, 400);
+  }
+  // Every plan in the approved contract must carry its own price. The annual
+  // plan is a distinct product, so it cannot silently fall back to the monthly
+  // price (the offline acceptance fixture maps pro-annual -> price_pro_year_49).
   const priceId = isAnnual ? env.STRIPE_PRICE_PRO_ANNUAL : env.STRIPE_PRICE_PRO_MONTHLY;
-  if (!priceId) return json({ error: "stripe_not_connected" }, 503);
+  if (!priceId) return json({ error: "missing_price", plan: isAnnual ? "pro-annual" : "pro" }, 503);
   const origin = url.origin;
   const customer = await stripeCustomerId(env, session.user_email);
   const orderId = "ord_" + [...crypto.getRandomValues(new Uint8Array(8))]
     .map((b) => b.toString(16).padStart(2, "0")).join("");
-  const interval = isAnnual ? "year" : "month";
   const params = {
     mode: "subscription",
     "line_items[0][price]": priceId,
