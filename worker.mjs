@@ -21,6 +21,7 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
+import { read } from "node:fs";
 import { handleApi } from "./backend/api.mjs";
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -40,12 +41,38 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.clarity.ms", "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
   "https://plausible.io",
+  // The owner's configured Plausible reports through its own host
+  // (siteConfig.analyticsTags.plausible.src): scripts load from it and page
+  // views post to its /api/event endpoint, so script-src and connect-src both
+  // name it. scripts/csp-script-hosts.mjs derives the same hosts from the
+  // config at postbuild; this keeps the enforced header in step whether or
+  // not the manifest's allowlist carries the origin.
+  ...plausibleHosts(),
 ];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
   "https://*.analytics.google.com", "https://www.google.com",
   "https://cloudflareinsights.com",
 ];
+
+/** `https://<origin>` for the Plausible host the owner configured in
+ *  analyticsTags.plausible.src; empty for anything unparsable. */
+function plausibleHosts() {
+  const src = (() => {
+    try { return new URL(readAnalyticsTags()?.plausible?.src ?? ""); } catch { return null; }
+  })();
+  return src?.protocol === "https:" ? [`https://${src.host}`] : [];
+}
+
+/** siteConfig.analyticsTags, the owner's measured tags (GA4, Clarity, GTM,
+ *  Cloudflare beacon, Plausible), read once from the generated config. */
+function readAnalyticsTags() {
+  if (readAnalyticsTags.value === undefined) {
+    try { readAnalyticsTags.value = JSON.parse(read("./lib/site-config.json", "utf8")).analyticsTags ?? null; }
+    catch { readAnalyticsTags.value = null; }
+  }
+  return readAnalyticsTags.value;
+}
 
 /** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
 export function withMeasurementHosts(policy, extraHosts = []) {

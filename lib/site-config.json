@@ -1184,6 +1184,7 @@
   "paymentConfig": {
     "provider": "stripe"
   },
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1191,7 +1192,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-R09PBVPX7V",
     "clarity": "zxkjgpext1",

@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import { AnalyticsTags } from "@/components/AnalyticsTags";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -14,5 +15,14 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  // The owner's analytics tags (GA4, Clarity, GTM, Cloudflare, Plausible)
+  // load once per page on a production build only; the component renders
+  // nothing and appends its scripts from siteConfig.analyticsTags in the
+  // browser, so the root layout is where every route gets them exactly once.
+  return (
+    <>
+      <AnalyticsTags />
+      {children}
+    </>
+  );
 }
