@@ -798,6 +798,7 @@
           "id": "word-budget"
         },
         {
+          "expectedState": "error",
           "expect": [
             {
               "kind": "contains",
@@ -813,6 +814,7 @@
           "id": "zero-speed"
         },
         {
+          "expectedState": "error",
           "expect": [
             {
               "kind": "contains",
@@ -1120,7 +1122,7 @@
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#F7F3EA;--surface:#FFFFFF;--surface-alt:#EDE8DA;--text:#14273D;--muted:#4A5C70;--accent:#E4573D;--accent-deep:#C9422C;--stage:#17324D;--stage-ink:#F4F1E8;--line:#D8CFBC;--error:#B02A1A;--radius:9px;--focus-ring:3px solid #E4573D}html{background:var(--background);color:var(--text);font-family:'Golos Text','Segoe UI',Arial,sans-serif;line-height:1.55}h1,h2,h3{font-weight:700;letter-spacing:-0.01em;line-height:1.2}a{color:var(--secondary)}::selection{background:var(--accent);color:#FFFFFF}button,input,select,textarea{font:inherit;color:inherit}.ss-primary{background:var(--stage);color:#FFFFFF}::focus-visible{outline:var(--focus-ring);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}",
+  "recipeCss": ":root{--background:#F7F3EA;--surface:#FFFFFF;--surface-alt:#EDE8DA;--text:#14273D;--muted:#4A5C70;--accent:#C63F2A;--accent-deep:#C9422C;--stage:#17324D;--stage-ink:#F4F1E8;--line:#D8CFBC;--error:#B02A1A;--radius:9px;--focus-ring:3px solid #E4573D}html{background:var(--background);color:var(--text);font-family:'Golos Text','Segoe UI',Arial,sans-serif;line-height:1.55}h1,h2,h3{font-weight:700;letter-spacing:-0.01em;line-height:1.2}a{color:var(--secondary)}::selection{background:var(--accent);color:#FFFFFF}button,input,select,textarea{font:inherit;color:inherit}.ss-primary{background:var(--stage);color:#FFFFFF}::focus-visible{outline:var(--focus-ring);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [

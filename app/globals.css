@@ -769,6 +769,11 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
 
 .cta-ghost:hover { border-color: var(--stage); background: var(--surface); color: var(--stage); }
 
+/* on the stage band's dark ground the ghost keeps the band's own light ink */
+.stage-band .cta-ghost { color: var(--stage-ink); border-color: var(--stage-muted); }
+
+.stage-band .cta-ghost:hover { background: var(--stage-deep); border-color: var(--stage-ink); color: var(--stage-ink); }
+
 /* generic prose page (legal, pricing body) */
 
 /* one spacing token between same-level sections (A8, A15, A22, A27) */
