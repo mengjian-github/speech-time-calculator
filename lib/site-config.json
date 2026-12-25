@@ -210,6 +210,17 @@
       "copyContractRef": "copy:a218eee8548ef0278e46e76ec429f29585bc768418724b3e8a127f3dd8903d23",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/how-many-words-is-a-5-minute-speech/",
+      "contentKey": "how-many-words-is-a-5-minute-speech",
+      "role": "guide",
+      "title": "How Many Words Is a 5-Minute Speech? Word Count by Pace",
+      "description": "A 5-minute speech is 600–800 words depending on pace: 750 words at 150 WPM. See the math, how pauses cut the budget, and test your script in the calculator.",
+      "index": true,
+      "navLabel": "5-Minute Speech Words",
+      "lastModified": "2026-12-25",
+      "canonical": "/how-many-words-is-a-5-minute-speech/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "5-Minute Speech Words",
+      "href": "/how-many-words-is-a-5-minute-speech/"
     }
   ],
   "navGroups": [],

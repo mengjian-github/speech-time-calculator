@@ -1,0 +1,82 @@
+{
+  "title": "How Many Words Is a 5-Minute Speech? Word Count by Pace",
+  "description": "A 5-minute speech is 600–800 words depending on pace: 750 words at 150 WPM. See the math, how pauses cut the budget, and test your script in the calculator.",
+  "h1": "How Many Words Is a 5-Minute Speech?",
+  "heroText": "A 5-minute speech is about 750 words at a normal speaking pace of 150 words per minute. Slow down to 120 WPM and the budget drops to 600 words; push to 160 WPM and it stretches to 800. Below is the arithmetic, a table for every length from 1 to 10 minutes, and the way pauses quietly shave words off that budget.",
+  "ctas": [
+    {
+      "label": "Time your script now",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-answer",
+      "title": "The answer, as plain arithmetic",
+      "body": "The word count of a timed speech comes from one piece of multiplication, not from a survey or a rule of thumb:\n\n**5 minutes × 150 words per minute = 750 words**\n\nThat 150 WPM figure is a working average for prepared delivery — the pace most speakers settle into when reading or reciting a script they have rehearsed. Because real people range from deliberate to brisk, the useful answer is a band, and every point of the band is the same multiplication with a different rate:\n\n- **120 WPM (slow, formal, ceremonial):** 5 × 120 = **600 words**\n- **150 WPM (average prepared delivery):** 5 × 150 = **750 words**\n- **160 WPM (brisk, conversational):** 5 × 160 = **800 words**\n\nSo when someone asks how many words a 5-minute speech is, the honest reply is a range of roughly **600–800 words**, with 750 as the planning middle. The same three-way multiplication works for any rate you like: pick your words per minute, multiply by 5. The question is never really \"how many words fit in five minutes\" but \"how many words fit in five minutes at the pace you actually speak\" — which is why the rest of this page shows you how to find your own rate instead of trusting an average.",
+      "items": [
+        {
+          "title": "Why the average matters less than your pace",
+          "body": "Two speakers given the same 750-word script will not take the same five minutes. A slow, pause-heavy wedding toast can run a minute over what a podcast host delivers without breathing hard. The average is where planning starts; your measured pace is where planning should end. The [rehearsal stopwatch](/#tool) on this site measures your real rate from a timed read, and the [calculator](/#tool) then turns your drafts into times using that number instead of a generic one."
+        },
+        {
+          "title": "What changes the number before you speak a word",
+          "body": "Three things move the budget inside that 600–800 band: how formal the occasion is (formal settings push speakers toward the slow end), how much of the script is dense information versus familiar storytelling (dense content reads slower), and how much of the slot you plan to give away to pauses, audience reaction or walking to and from the lectern. The first two are judgment calls. The third is arithmetic you can do exactly, and it is where most estimates quietly go wrong — so it gets its own worked example below."
+        }
+      ]
+    },
+    {
+      "id": "conversion-table",
+      "title": "Word counts for speeches from 1 to 10 minutes",
+      "body": "Every figure in this table is the same reproducible multiplication as the headline answer — minutes × words per minute — shown at three common rates. Find your slot length, read across at the pace that matches you, and you have a first-draft word budget.\n\n| Minutes | 120 WPM (slow) | 140 WPM (moderate) | 160 WPM (brisk) |\n|---|---|---|---|\n| 1 minute | 120 words | 140 words | 160 words |\n| 2 minutes | 240 words | 280 words | 320 words |\n| 3 minutes | 360 words | 420 words | 480 words |\n| 4 minutes | 480 words | 560 words | 640 words |\n| 5 minutes | 600 words | 700 words | 800 words |\n| 6 minutes | 720 words | 840 words | 960 words |\n| 7 minutes | 840 words | 980 words | 1,120 words |\n| 8 minutes | 960 words | 1,120 words | 1,280 words |\n| 9 minutes | 1,080 words | 1,260 words | 1,440 words |\n| 10 minutes | 1,200 words | 1,400 words | 1,600 words |\n\nA few reading notes so the table does not mislead you. The rows are linear — double the minutes, double the words — because speaking pace does not change with slot length; a speaker who runs 140 WPM in a two-minute toast runs roughly 140 WPM in a ten-minute keynote. And the columns assume a straight read: no pause seconds subtracted, no applause, no questions taken mid-slot. Treat each figure as the ceiling for pure spoken content. The next section shows what happens to the 5-minute row once you budget real pauses, and the pattern applies to every row above."
+    },
+    {
+      "id": "pause-example",
+      "title": "Worked example: what 30 seconds of pauses costs a 5-minute speech",
+      "body": "This site counts pauses as seconds removed from speaking time, using a formula stated openly on the [rules page](/#how-it-works): a pause second is a second in which no words are spoken, so it is subtracted from the slot before the rate is applied. Here is the calculation end to end, exactly as the tool performs it.\n\n**The setup.** You have a 5:00 slot — 300 seconds. Your pace is 150 words per minute. You plan 30 seconds of pauses: a beat after your opening line, a pause for the slide change, a deliberate silence before your closing ask.\n\n**The arithmetic.**\n\n1. Convert the slot to seconds: 5:00 = 300 seconds.\n2. Subtract the pauses: 300 − 30 = 270 seconds of actual speaking.\n3. Apply the rate: 270 seconds × (150 words ÷ 60 seconds) = 270 × 2.5 = 675 words.\n4. The tool floors the result: floor((300 − 30) × 150 ÷ 60) = **675 words**.\n\n**Read that against the table above.** At 150 WPM with no pauses, the 5-minute row budgets 750 words. Thirty seconds of planned silence cuts that to 675 — a loss of 75 words, a full paragraph and a half. Every pause second costs you 2.5 words at this rate. Generic answers ignore this entirely, which is why scripts built to the plain word-count answer run over: the words fit the clock on paper, then the speaker adds pauses on top of them, and the clock disagrees.\n\nThe example is fully editable in practice. Change any input and the same formula re-runs: 60 seconds of pauses at the same rate drops the budget to floor((300 − 60) × 150 ÷ 60) = 600 words, the entire slow-pace row. A slower 120 WPM speaker with the same 30 seconds of pauses gets floor((300 − 30) × 120 ÷ 60) = 540 words. You can reproduce every one of these in the [calculator](/#tool) by entering the word count, setting your rate and typing your pause seconds — the result appears as mm:ss the moment the inputs change, and the reverse mode converts a target time back into a word budget with the pauses already priced in."
+    },
+    {
+      "id": "real-runs",
+      "title": "Why a real run differs from the arithmetic",
+      "body": "The formula is exact; the world it describes is not. Arithmetic tells you how long 675 words take at 150 WPM on a clean read. It cannot tell you how the run actually goes, and four gaps between the two show up in nearly every live delivery.\n\n**Rehearse with a stopwatch.** The single highest-value habit costs one run-through: read the finished script aloud, timed, at performance energy — not a mumbled desk read. Note the mm:ss. If your 675-word script times at 5:40 in rehearsal, you have learned more than any table can tell you, and you trim 40 seconds' worth rather than discovering it on stage. One timed rehearsal beats three rounds of word-count arithmetic.\n\n**Leave slack for walking to the lectern.** The clock usually starts before your first word: your name is announced, you cross to the mark, you find your place on the page. Ten to fifteen seconds can pass before you speak. In a 5:00 slot that is a real fraction of the budget — spend it deliberately by treating it as pause seconds in your calculation rather than pretending the delivery begins at zero.\n\n**Budget for applause or questions inside the same clock.** If your slot includes audience reaction — applause after a reveal, laughter over a joke, a raised hand you answer mid-speech — those seconds come out of the same 300. A humorous toast or an interactive talk should budget this explicitly, exactly like the pause seconds in the worked example above, or the clock will collect the debt at the end.\n\n**Treat the word count as an editing ceiling, not a target to fill.** The most common drafting mistake is writing up to the budget — 750 words for five minutes — and then discovering that every hesitation, slide transition and breath pushes the total over. Write a little under the number your pace and pauses support, and let rehearsal tell you whether you have room to add. A script that finishes at 4:40 is a success; one that runs 5:20 gets cut, and cuts made under deadline pressure are worse than the words they remove."
+    },
+    {
+      "id": "scripted-vs-offscript",
+      "title": "Scripted vs. off-script delivery",
+      "body": "Word counts predict time only under one condition: that you deliver a verbatim script — every word on the page comes out of your mouth in order. That is the assumption the whole calculation rests on, and it is worth being honest about when it holds and when it does not.\n\n**Fully scripted delivery.** Read or memorized verbatim — a conference talk from a teleprompter, a eulogy read from the page, a recorded voiceover — matches the arithmetic closely, especially after one timed rehearsal. Here the word count is genuinely predictive, and tools like the [calculator](/#tool) and the paragraph-level timecodes it exports are accurate planning instruments.\n\n**Bullet-point or improvised delivery.** The moment you speak from notes, the relationship between words and time inverts. You will not say a fixed number of words; you will talk until the idea is landed, then move on. Some points expand, some collapse, and your effective pace drifts with the material. Counting the words on your outline cards tells you almost nothing about the mm:ss.\n\n**What to do instead when you are off-script.** Time rehearsals, not words. Run the talk from the outline two or three times with a stopwatch, note where each section lands, and adjust the outline — not a word count. The [rehearsal stopwatch](/#tool) exists for exactly this: start it, deliver the section, read the time, and compare runs. Word budgets are a scripting tool. Timing is the delivery tool. Use each for the job it actually does."
+    },
+    {
+      "id": "spoken-not-reading",
+      "title": "Spoken time, not reading time",
+      "body": "One clarification that prevents a common mix-up: every figure on this page measures **speaking aloud**, not silent reading. If you read a 750-word script in your head, you will finish well under five minutes, because silent reading runs several times faster than speech. The numbers here answer \"how long will it take to deliver this out loud,\" which is the question a speech slot actually poses.\n\nThe second clarification is about whose rate to trust. The 120, 140, 150 and 160 WPM figures are averages — useful for a first draft, no better than that. Your own measured rate, taken from one timed read of a few hundred words, beats any average you can look up, because it is the rate your mouth actually produces under rehearsal conditions. Measure it once, redo the multiplication, and your word budget stops being borrowed from a stranger and becomes yours. That measured pace is also what the [calculator](/#tool) accepts as a custom rate, so every subsequent estimate runs on your number instead of a generic preset."
+    },
+    {
+      "id": "use-the-tool",
+      "title": "Run your own script through the calculator",
+      "body": "The tables and formulas above get you a defensible first budget. The calculator turns your actual draft into an actual time, and it takes two forms of input — use whichever you have.\n\n**If you have the script:** paste the full text into the [calculator on the homepage](/#tool). It counts the words live, applies your rate and pause seconds, and shows the total as mm:ss, plus a timecode per paragraph so you can see which sections are eating the clock. Export the timecodes as TXT or CSV if you rehearse in sections.\n\n**If you only have a word count:** type the number into the same tool — for example 675 — and set rate and pauses to match your plan. The result appears immediately, and the reverse mode works the other direction: give it a target time and it returns the word budget with your pauses already subtracted, the same floor((seconds − pauses) × rate ÷ 60) arithmetic as the worked example above.\n\n**Set your own numbers.** The rate presets are starting points, not authority. Enter the pace you measured from a timed rehearsal, enter the pause seconds you actually plan, and the mm:ss you see is an estimate of your run, not of a hypothetical average speaker's.\n\n**Your text stays in your browser.** The calculation runs locally in the page — the script text never leaves your browser, and no account or sign-in is needed. Paste a draft of a confidential eulogy or an unreleased product talk with the same confidence as a homework assignment. When you are ready, the whole loop — count, time, trim, re-time, then rehearse against the [stopwatch](/#tool) — happens on this one site."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many words is a 3-minute speech?",
+      "answer": "Apply the same multiplication to three minutes: 360 words at 120 WPM, 420 words at the moderate 140 WPM used in the table above, 480 words at 160 WPM. At the 150 WPM average, 3 × 150 = 450 words. Subtract pause seconds the same way as the 5-minute worked example: 20 seconds of pauses at 150 WPM lowers the budget to 420 words."
+    },
+    {
+      "question": "How many words is a 10-minute speech?",
+      "answer": "1,200 words at 120 WPM, 1,400 words at 140 WPM, 1,600 words at 160 WPM — the bottom row of the conversion table. At 150 WPM it is 1,500 words. Long slots usually carry more pauses, transitions and audience moments than short ones, so budget those seconds explicitly rather than scaling a short speech's pause allowance up."
+    },
+    {
+      "question": "What counts as a slow talker versus a fast talker?",
+      "answer": "In this page's terms, slow is around 120 WPM — formal, ceremonial, or pause-heavy delivery — and brisk is around 160 WPM, typical of conversational or experienced presenters moving quickly through familiar material. The difference between the two is a third again as many words in the same slot: 600 versus 800 words for five minutes. One timed read of your own tells you which column you are actually in."
+    },
+    {
+      "question": "Can I just speak faster to fit more words into five minutes?",
+      "answer": "You can, and it usually backfires. Pushing past your natural pace raises the word budget on paper but costs you clarity, pauses that let points land, and the composure that keeps delivery from rushing. The better trade is the opposite: fewer words, well paced, finishing with slack rather than gasping at the buzzer."
+    },
+    {
+      "question": "Does the word count change if my speech has slides?",
+      "answer": "The arithmetic of words-to-minutes does not change, but slides add pause seconds — time to advance, for the audience to read or react, and for you to glance at the screen. Price those seconds into the pause field of the calculation exactly as the worked example does, and the word budget adjusts itself accordingly."
+    }
+  ]
+}
