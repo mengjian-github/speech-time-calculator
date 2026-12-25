@@ -38,7 +38,27 @@
     {
       "id": "value-example",
       "title": "Try the paid workflow on one script",
-      "body": "Run this yourself in the free calculator: paste a 480-word draft at 150 words per minute and it returns 03:12. Trim the draft to 420 words and the same calculation returns 02:48 — 24 seconds shorter. Free shows one script at a time; Pro keeps both versions side by side with each timing and its pace history, so the next edit starts from measured results instead of memory. After a result, the tool invites one round of feedback. Nothing here quotes user counts or reviews — this example is arithmetic you can repeat in under a minute."
+      "body": "Run this yourself in the [free calculator](/#tool): paste a 480-word draft at 150 words per minute and it returns **03:12**. Trim the draft to 420 words and the same calculation returns **02:48** — 24 seconds shorter. This is arithmetic you can repeat in under a minute, not a customer testimonial.",
+      "table": {
+        "caption": "The same script, two workflows",
+        "columns": ["", "Free", "Pro"],
+        "rows": [
+          {
+            "cells": [
+              "480-word draft at 150 WPM",
+              "03:12, one script at a time",
+              "03:12, kept with its pace history"
+            ]
+          },
+          {
+            "cells": [
+              "420-word trim at 150 WPM",
+              "02:48, replaces the first script",
+              "02:48, shown beside 03:12 for comparison"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "comparison",
@@ -101,11 +121,11 @@
     },
     {
       "question": "How do I cancel Pro, and when does cancellation take effect?",
-      "answer": "Open the cancellation control in your account and confirm cancellation there. Cancellation takes effect at the end of your current paid billing period, so Pro access continues through the time already paid for. You are not charged for the following renewal period after cancellation takes effect."
+      "answer": "Open the cancellation control in your account and confirm cancellation there. Cancellation takes effect at the end of your current paid billing period, so Pro access continues through the time already paid for. You are not charged for the following renewal period after cancellation takes effect. Cancelling is not itself a refund request; refund terms are in the [Refund Policy](/refund/)."
     },
     {
       "question": "Can I get a refund after subscribing?",
-      "answer": "Refund eligibility is governed by the site's Refund Policy rather than by this summary. Send a refund request through the contact form with the account email and checkout date, and state which charge you are asking about. Do not include card numbers or other full payment credentials in your message."
+      "answer": "Cancellation is not itself a refund request: it stops the next renewal and access continues through the period already paid for. Refund requests are reviewed through the [Contact page](/contact/) — include the checkout email, charge date, amount and reason, never card numbers. Approved refunds are returned to the original payment method. There is no guaranteed no-questions-asked refund; the [Refund Policy](/refund/) sets out what we review."
     },
     {
       "question": "Does Pro change the quality or limits of the timing math?",
@@ -171,7 +191,7 @@
             "name": "How do I cancel Pro, and when does cancellation take effect?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Open the cancellation control in your account and confirm cancellation there. Cancellation takes effect at the end of your current paid billing period, so Pro access continues through the time already paid for. You are not charged for the following renewal period after cancellation takes effect."
+              "text": "Open the cancellation control in your account and confirm cancellation there. Cancellation takes effect at the end of your current paid billing period, so Pro access continues through the time already paid for. You are not charged for the following renewal period after cancellation takes effect. Cancelling is not itself a refund request; refund terms are in the Refund Policy (/refund/) and requests go through the Contact page (/contact/)."
             }
           },
           {
@@ -179,7 +199,7 @@
             "name": "Can I get a refund after subscribing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refund eligibility is governed by the site's Refund Policy rather than by this summary. Send a refund request through the contact form with the account email and checkout date, and state which charge you are asking about. Do not include card numbers or other full payment credentials in your message."
+              "text": "Cancellation is not itself a refund request: it stops the next renewal and access continues through the period already paid for. Refund requests are reviewed through the Contact page (/contact/) — include the checkout email, charge date, amount and reason, never card numbers. Approved refunds are returned to the original payment method. There is no guaranteed no-questions-asked refund; the Refund Policy (/refund/) sets out what we review."
             }
           },
           {

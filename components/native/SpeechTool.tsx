@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ReviewInvitation } from "@/components/ToolResults";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 /** The whole calculation, kept pure so the engine is testable on its own. */
@@ -453,6 +454,19 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
           </div>
         )}
       </div>
+
+      {(result.kind === "duration" || result.kind === "budget") && (
+        <ReviewInvitation
+          delivery="own-delivered"
+          label="Did this timing hold up in rehearsal?"
+        >
+          <p style={{ margin: 0 }}>
+            This result is repeatable arithmetic, not a customer testimonial — but we want to
+            hear how your own timing worked out.{" "}
+            <a href="/contact/">Send feedback about this result through the Contact page</a>.
+          </p>
+        </ReviewInvitation>
+      )}
       </div>
     </section>
   );
