@@ -15,6 +15,15 @@ export default function HomePage({ content }: NativeRouteProps) {
   const faq = content.faq ?? [];
   const closingLabel = content.ctas[0]?.label ?? content.h1;
   const strings = uiStringsFor(language);
+  const updatedAt =
+    (siteConfig.routes.find((r) => r.path === "/") as { lastModified?: string } | undefined)?.lastModified ??
+    "2026-12-23";
+  const updatedLabel = new Date(`${updatedAt.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 
   return (
     <>
@@ -44,6 +53,11 @@ export default function HomePage({ content }: NativeRouteProps) {
           {content.sections.map((section, index) => (
             <Section key={section.id} section={section} faq={faq} closingLabel={closingLabel} tone={index % 2 === 1} />
           ))}
+          <div className="chrome-width home-inner">
+            <p className="home-updated">
+              Last updated: <time dateTime={updatedAt}>{updatedLabel}</time>
+            </p>
+          </div>
         </div>
       </main>
       <SiteFooter />
@@ -167,6 +181,17 @@ function Section({
             {inner}
           </>
         )}
+        {section.id === "pace-comparison" ? (
+          <figure className="pace-band-figure">
+            <img
+              src="/images/pace-band.png"
+              alt="The same 300-word script laid along a minute ruler as coral speaking bands at 130, 150 and 180 WPM, with short pause gaps between bands."
+              width={1600}
+              height={420}
+              loading="lazy"
+            />
+          </figure>
+        ) : null}
       </div>
     </section>
   );

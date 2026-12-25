@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ReviewInvitation } from "@/components/ToolResults";
+import { track } from "@/lib/shipsite-events";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 /** The whole calculation, kept pure so the engine is testable on its own. */
@@ -81,6 +82,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
       // retry=true on later starts
     }
     setBusy(true);
+    track("task_start", { mode });
     try {
       const wpmNum = Number(wpm);
       const pauseNum = Number(pause);
@@ -117,6 +119,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
           }),
           timecodes: paragraphTimings(text, words, wpmNum, pauseNum),
         });
+        track("task_complete", { mode, kind: "duration" });
       } else {
         const targetNum = Number(target);
         if (!Number.isFinite(targetNum) || targetNum <= 0) {
@@ -137,6 +140,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
             words: Math.max(0, budget).toLocaleString("en-US"),
           }),
         });
+        track("task_complete", { mode, kind: "budget" });
       }
     } finally {
       setBusy(false);
@@ -164,6 +168,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
 
   function download(kind: "txt" | "csv") {
     if (result.kind !== "duration") return;
+    track("export", { format: kind });
     let body: string;
     if (kind === "csv") {
       const lines = [t.downloadCsvHeader];

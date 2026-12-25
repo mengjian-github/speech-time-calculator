@@ -29,6 +29,9 @@
   --stage-muted: #a9bccf;
   --line: #d8cfbc;
   --line-strong: #b9ad95;
+  /* control borders sit on white fields, so they need 3:1 on their own
+     (WCAG 1.4.11): a warm tone past #949080, darker than --line-strong */
+  --line-control: #6f6650;
   --control-line: #4a5c70;
   --ok: #1d7a4f;
   --ok-soft: #e2f2e9;
@@ -478,12 +481,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* the label column of any table keeps its words whole on a phone (B1) */
 .ss-table-scroll th,
 .wb-table th,
+.section-table th,
 .doc-table th { min-inline-size: 10rem; overflow-wrap: normal; word-break: keep-all; }
 
 @media (max-width: 560px) {
   .wb-select,
   select {
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line-control);
     background: #ffffff;
   }
 }
@@ -655,7 +659,7 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
   margin: 0 0 14px;
 }
 
-.home-section .section-body { margin: 0 0 16px; max-width: 78ch; }
+.home-section .section-body { margin: 0 0 16px; max-width: 68ch; }
 
 .doc-section > h2 {
   font-size: clamp(21px, 2.4vw, 27px);
@@ -682,6 +686,9 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
   display: grid;
   gap: 14px;
 }
+
+.section-steps li > h3,
+.section-steps li > p { grid-column: 2; }
 
 .section-steps li {
   counter-increment: step;
@@ -744,6 +751,25 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
   color: var(--text-muted);
   font-size: 13.5px;
   border-bottom: 1px solid var(--line-strong);
+}
+
+.pace-band-figure { margin: 20px 0 0; }
+
+.pace-band-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.home-updated {
+  margin: 28px 0 0;
+  padding-bottom: 28px;
+  font-size: 14px;
+  color: var(--text-muted);
+  max-inline-size: 68ch;
 }
 
 /* FAQ */

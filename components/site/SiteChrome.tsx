@@ -2,6 +2,8 @@
 
 import { usePathname } from "next/navigation";
 
+import { SiteEvents } from "@/components/SiteEvents";
+
 import { uiStringsFor } from "@/lib/ui-strings";
 import siteConfig from "@/lib/site-config.json";
 
@@ -48,6 +50,7 @@ export function SiteHeader({
 
   return (
     <header className="site-header" data-chrome="header">
+      <SiteEvents />
       <div className="chrome-width header-row">
         <a
           href={home?.path ?? "/"}

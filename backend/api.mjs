@@ -286,27 +286,96 @@ function timingSafeEqual(a, b) {
 
 // --- contact (rate limited) ----------------------------------------------
 // Aggregate mode: keep no sid, attempt_id or checkout reference — only first-party props.
+const EVENT_SERVER_ONLY = new Set([
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "payment_failed",
+]);
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const eventRateBuckets = new Map();
+
+function eventId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 async function handleEvents(request, env) {
+  if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
   let body;
   try {
     body = await request.json();
   } catch {
     return json({ ok: false, error: "bad_json" }, 400);
   }
-  const events = Array.isArray(body?.events) ? body.events : [body];
+  const events = Array.isArray(body?.events) ? body.events : body ? [body] : [];
+  if (!events.length) return json({ ok: false, error: "empty_batch" }, 400);
+
+  const visitorKey =
+    request.headers.get("x-shipsite-qa-visit") ||
+    request.headers.get("CF-Connecting-IP") ||
+    "anon";
+  const nowMs = Date.now();
+  const bucket = eventRateBuckets.get(visitorKey);
+  if (bucket && nowMs - bucket.start < 60_000) {
+    if (bucket.count + events.length > 300) return json({ ok: false, error: "rate_limited" }, 429);
+    bucket.count += events.length;
+  } else {
+    eventRateBuckets.set(visitorKey, { start: nowMs, count: events.length });
+    if (eventRateBuckets.size > 5000) {
+      for (const [k, v] of eventRateBuckets) {
+        if (nowMs - v.start > 60_000) eventRateBuckets.delete(k);
+      }
+    }
+  }
+
+  if (!env.DB) return json({ ok: false, error: "db_unbound" }, 500);
+
+  const sessionMode = String(env.SHIPSITE_MEASUREMENT_MODE || "").toLowerCase() === "session";
+  const isProbe = request.headers.get("x-shipsite-probe") || request.headers.get("x-shipsite-qa-visit") ? 1 : 0;
   const clean = (v) => {
     if (!v || typeof v !== "object") return {};
     const { sid, attempt_id, checkout, checkout_id, ...props } = v;
+    if (isProbe) props.probe = 1;
     return props;
   };
-  for (const e of events) {
-    const name = typeof e?.name === "string" ? e.name.slice(0, 120) : "";
-    if (!name) continue;
-    await env.DB.prepare("INSERT INTO shipsite_events (name, path, props) VALUES (?, ?, ?)")
-      .bind(name, typeof e?.path === "string" ? e.path.slice(0, 300) : null, JSON.stringify(clean(e.props)))
-      .run();
+
+  const rows = [];
+  for (const e of events.slice(0, 50)) {
+    const name = typeof e?.name === "string" ? e.name : "";
+    if (EVENT_SERVER_ONLY.has(name)) {
+      return json({ ok: false, error: "server_only_event" }, 400);
+    }
+    if (!EVENT_NAME_RE.test(name)) continue;
+    const occurredAt =
+      typeof e?.occurred_at === "string" && !Number.isNaN(Date.parse(e.occurred_at))
+        ? new Date(e.occurred_at).toISOString()
+        : new Date(nowMs).toISOString();
+    const sid = sessionMode && typeof e?.sid === "string" ? e.sid.slice(0, 64) : "";
+    rows.push([
+      eventId(),
+      name,
+      typeof e?.path === "string" && e.path.startsWith("/") ? e.path.slice(0, 300) : "/",
+      JSON.stringify(clean(e.props)).slice(0, 8000),
+      occurredAt,
+      sid,
+      new Date(nowMs).toISOString(),
+    ]);
   }
-  return json({ ok: true });
+
+  if (rows.length) {
+    await env.DB.batch(
+      rows.map((r) =>
+        env.DB.prepare(
+          "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        ).bind(...r),
+      ),
+    );
+  }
+  return json({ ok: true, stored: rows.length }, 202);
 }
 
 async function handleContact(request, env) {
