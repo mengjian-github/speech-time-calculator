@@ -636,16 +636,17 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
    sits empty, at 45-75 characters a line (post-launch items 2, 4, 7).
    Tables and the plan grid keep the full content width. */
 .pricing-body > .doc-section > h2 {
-  max-width: 68ch;
+  max-width: 60ch;
   margin-inline: auto;
 }
 .pricing-body > .doc-section > p,
 .pricing-body > .doc-section > .doc-items,
+.pricing-body .doc-section li,
 .pricing-body .plans-lede,
 .pricing-body .doc-faq,
 .pricing-body .doc-faq p,
 .pricing-body .doc-faq dd {
-  max-inline-size: 68ch;
+  max-inline-size: 60ch;
   margin-inline: auto;
 }
 
