@@ -92,6 +92,7 @@ export default function PricingPage({ content }: { content: PageContent }) {
       <main id="main" className="page-main">
         <DocShell>
           <DocHeader content={content} />
+          <div className="pricing-body">
           {content.sections.map((section) =>
             section.id === "plans" && section.items?.length ? (
               <PlanCards key={section.id} section={section} />
@@ -148,6 +149,7 @@ export default function PricingPage({ content }: { content: PageContent }) {
             ),
           )}
           {content.faq?.length ? <DocFaq faq={content.faq} /> : null}
+          </div>
           <DocRelated content={content} />
         </DocShell>
       </main>

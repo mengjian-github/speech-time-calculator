@@ -18,8 +18,8 @@ export default function HomePage({ content }: NativeRouteProps) {
 
   return (
     <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader />
-      <a className="skip-link" href="#tool">Skip to the calculator</a>
       <main id="main">
         <div className="stage-band">
           <div className="chrome-width stage-inner">

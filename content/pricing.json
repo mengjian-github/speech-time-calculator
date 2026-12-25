@@ -27,7 +27,7 @@
         },
         {
           "title": "Pro — $5/month",
-          "body": "Most popular. Never lose a rehearsal: scripts and stopwatch results stay in your account, with automatic per-script pace history. Up to 50 local scripts, 50 synced scripts, 5 scripts compared per view and 365 days of history; browser calculations have no cap. Cancel in your account, effective at the period's end; [refund rules](/refund/) and [Terms](/terms/) apply."
+          "body": "Most popular. Never lose a rehearsal: scripts and stopwatch results stay in your account, with automatic per-script pace history. Up to 50 local scripts, 50 synced scripts, 5 scripts compared per view and 365 days of history. Cancel in your account, effective at the period's end; [refund rules](/refund/) and [Terms](/terms/) apply."
         },
         {
           "title": "Pro — $4.08/month",
@@ -38,7 +38,7 @@
     {
       "id": "value-example",
       "title": "Try the paid workflow on one script",
-      "body": "Run this yourself in the [free calculator](/#tool): paste a 480-word draft at 150 words per minute and it returns **03:12**. Trim the draft to 420 words and the same calculation returns **02:48** — 24 seconds shorter. This is arithmetic you can repeat in under a minute, not a customer testimonial.",
+      "body": "Run this yourself in the [free calculator](/#tool):\n\nPaste a 480-word draft at 150 words per minute and it returns **03:12**.\n\nTrim the draft to 420 words and the same calculation returns **02:48** — 24 seconds shorter.\n\nThis is arithmetic you can repeat in under a minute, not a customer testimonial.",
       "table": {
         "caption": "The same script, two workflows",
         "columns": ["", "Free", "Pro"],
@@ -129,7 +129,7 @@
     },
     {
       "question": "Does Pro change the quality or limits of the timing math?",
-      "answer": "No. Speech Time Calculator uses the same deterministic browser calculation for Free and Pro, and neither tier places a usage cap on calculations or exports. What changes with Pro is the surrounding workflow: account sync, saved scripts, comparing multiple scripts together and retaining rehearsal history and measured pace."
+      "answer": "No. What changes with Pro is the surrounding workflow: account sync, saved scripts, comparing multiple scripts together and retaining rehearsal history and measured pace."
     }
   ],
   "schema": {
@@ -207,7 +207,7 @@
             "name": "Does Pro change the quality or limits of the timing math?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Speech Time Calculator uses the same deterministic browser calculation for Free and Pro, and neither tier places a usage cap on calculations or exports. What changes with Pro is the surrounding workflow: account sync, saved scripts, comparing multiple scripts together and retaining rehearsal history and measured pace."
+              "text": "No. What changes with Pro is the surrounding workflow: account sync, saved scripts, comparing multiple scripts together and retaining rehearsal history and measured pace."
             }
           }
         ]

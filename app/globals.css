@@ -202,6 +202,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .page-shell { display: flex; flex-direction: column; min-height: 100vh; }
 
+/* Skip link: the first focusable element of the site (it precedes the header),
+   off-screen until it is focused, then a visible button to the main content. */
 .skip-link {
   position: absolute;
   left: 12px;
@@ -622,6 +624,30 @@ p, li { text-wrap: pretty; }
 h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
 
 .doc-header .doc-lede { max-inline-size: 880px; }
+
+/* the page title reads as a title, not body copy (post-launch item 6) */
+.doc-header h1 {
+  font-size: var(--text-display);
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+/* /pricing: one prose measure for the page, centred so no half of the screen
+   sits empty, at 45-75 characters a line (post-launch items 2, 4, 7).
+   Tables and the plan grid keep the full content width. */
+.pricing-body > .doc-section > h2 {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+.pricing-body > .doc-section > p,
+.pricing-body > .doc-section > .doc-items,
+.pricing-body .plans-lede,
+.pricing-body .doc-faq,
+.pricing-body .doc-faq p,
+.pricing-body .doc-faq dd {
+  max-inline-size: 68ch;
+  margin-inline: auto;
+}
 
 .home-section h2 {
   font-size: clamp(22px, 3vw, 30px);
