@@ -51,6 +51,16 @@ export default function HomePage({ content }: NativeRouteProps) {
   );
 }
 
+/** Depth sections: approved copy stays on the page, folded under its own
+ *  heading so the home reads in a few screens; the FAQ keeps the questions. */
+const depthSectionIds = new Set([
+  "word-budget-planning",
+  "pace-comparison",
+  "paragraph-timecodes",
+  "counting-rules",
+  "local-and-honest",
+]);
+
 function Section({
   section,
   faq,
@@ -63,75 +73,100 @@ function Section({
   tone: boolean;
 }) {
   const isClosing = section.id === "try-again";
+  const isDepth = depthSectionIds.has(section.id);
+
+  const inner = (
+    <>
+      <div className="section-body">{renderBody(section.body, "s.")}</div>
+
+      {isDepth ? (
+        <p className="section-link">
+          <a href="#faq">More timing questions? See the FAQ below.</a>
+        </p>
+      ) : null}
+
+      {section.id === "faq" ? (
+        <dl className="faq-list">
+          {faq.map((item) => (
+            <div key={item.question} className="faq-item">
+              <dt>{item.question}</dt>
+              <dd>{renderCopy(item.answer, "f.")}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+
+      {section.steps ? (
+        <ol className="section-steps">
+          {section.steps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{renderCopy(step.body, "st.")}</p>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+
+      {section.items ? (
+        <ul className="section-items">
+          {section.items.map((item) => (
+            <li key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{renderCopy(item.body, "it.")}</p>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {section.table ? (
+        <div className="ss-scroll section-table-wrap">
+          <table className="section-table">
+            {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+            <thead>
+              <tr>
+                {section.table.columns.map((col) => (
+                  <th key={col} scope="col">{col}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {section.table.rows.map((row, i) => (
+                <tr key={i}>
+                  {row.cells.map((cell, j) => (
+                    <td key={j}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+
+      {isClosing ? (
+        <div className="closing">
+          <a className="cta-primary" href="#tool">{closingLabel}</a>
+        </div>
+      ) : null}
+    </>
+  );
 
   return (
     <section id={section.id} className={`home-section${tone ? " home-section-alt" : ""}${isClosing ? " home-section-closing" : ""}`}>
       <div className="chrome-width home-inner">
-        <h2>{section.title}</h2>
-        <div className="section-body">{renderBody(section.body, "s.")}</div>
-
-        {section.id === "faq" ? (
-          <dl className="faq-list">
-            {faq.map((item) => (
-              <div key={item.question} className="faq-item">
-                <dt>{item.question}</dt>
-                <dd>{renderCopy(item.answer, "f.")}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-
-        {section.steps ? (
-          <ol className="section-steps">
-            {section.steps.map((step) => (
-              <li key={step.title}>
-                <h3>{step.title}</h3>
-                <p>{renderCopy(step.body, "st.")}</p>
-              </li>
-            ))}
-          </ol>
-        ) : null}
-
-        {section.items ? (
-          <ul className="section-items">
-            {section.items.map((item) => (
-              <li key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{renderCopy(item.body, "it.")}</p>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        {section.table ? (
-          <div className="ss-scroll section-table-wrap">
-            <table className="section-table">
-              {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-              <thead>
-                <tr>
-                  {section.table.columns.map((col) => (
-                    <th key={col} scope="col">{col}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {section.table.rows.map((row, i) => (
-                  <tr key={i}>
-                    {row.cells.map((cell, j) => (
-                      <td key={j}>{cell}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : null}
-
-        {isClosing ? (
-          <div className="closing">
-            <a className="cta-primary" href="#tool">{closingLabel}</a>
-          </div>
-        ) : null}
+        {isDepth ? (
+          <details className="home-depth">
+            <summary>
+              <h2>{section.title}</h2>
+              <span className="home-depth-hint">Show details</span>
+            </summary>
+            {inner}
+          </details>
+        ) : (
+          <>
+            <h2>{section.title}</h2>
+            {inner}
+          </>
+        )}
       </div>
     </section>
   );

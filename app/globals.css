@@ -947,3 +947,23 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
   }
   .wb-arrive { animation: none; }
 }
+
+/* Depth sections on the home: full approved copy folded under its heading */
+.home-depth summary {
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3, 12px);
+  list-style: revert;
+}
+.home-depth summary h2 { margin: 0; }
+.home-depth summary::marker,
+.home-depth summary::-webkit-details-marker { color: var(--accent, currentColor); }
+.home-depth-hint {
+  font-size: var(--text--1, 0.875rem);
+  color: var(--color-muted, #555);
+  white-space: nowrap;
+}
+.home-depth[open] .home-depth-hint { display: none; }
+.home-depth .section-link { font-size: var(--text--1, 0.875rem); }
+.home-depth .section-link a { color: inherit; }
