@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-25 · Adding a route to lib/site-config.json requires a matching component entry in components/native/registry.tsx (nativeRoutes), or static export fails on /[...path]. — why: PageRenderer resolves non-home routes through nativeRoutes; without an entry, the export of /how-many-words-is-a-5-minute-speech/ threw an error during npm run build. (from run_9ef29b5a-412)
 - 2026-12-25 · Shortening content/*.json sections to fix home page-length findings fails frozen_copy_cut in run_build_check. — why: Approved copy cannot be cut or merged; folding depth sections into collapsed <details> kept full copy while reducing measured home height from 10588px to 2524px. (from run_993ba597-ea3)

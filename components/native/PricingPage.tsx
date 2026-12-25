@@ -1,7 +1,28 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { PageContent, PageSection } from "@/lib/content";
+import siteConfig from "@/lib/site-config.json";
 import { renderBody, renderCopy } from "@/lib/render-copy";
 import { DocFaq, DocHeader, DocRelated, DocShell } from "./DocPage";
+
+/** The date the pricing was last checked, from the route's own
+ *  lastModified in site-config, shown as a visible <time> marker. */
+function updatedMarker(routePath: string) {
+  const updatedAt =
+    (siteConfig.routes.find((route) => route.path === routePath) as
+      | { lastModified?: string }
+      | undefined)?.lastModified ?? "2026-12-23";
+  const label = new Date(`${updatedAt.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+  return (
+    <p className="home-updated">
+      Last updated: <time dateTime={updatedAt}>{label}</time>
+    </p>
+  );
+}
 
 /** The plan cards: price, entitlements and the one action each plan offers.
  *  While sales are paused the paid plans show their entitlements with no
@@ -149,6 +170,7 @@ export default function PricingPage({ content }: { content: PageContent }) {
             ),
           )}
           {content.faq?.length ? <DocFaq faq={content.faq} /> : null}
+          {updatedMarker("/pricing/")}
           </div>
           <DocRelated content={content} />
         </DocShell>
