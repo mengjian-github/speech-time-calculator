@@ -106,6 +106,8 @@ const primary = {
   // errors
   errorNoInput:
     "Add your script or a word count — the calculation needs words to time.",
+  sampleAutoLoaded:
+    "You have not typed anything yet, so this runs the sample toast. Paste your script or type a word count and press Calculate again to time your own words.",
   errorWordCount: "Enter a positive whole number or clear the word count to use the script.",
   errorWpm: "The speaking rate must be a number above zero.",
   errorPause: "Planned pauses cannot be negative.",

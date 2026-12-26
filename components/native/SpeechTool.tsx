@@ -44,6 +44,7 @@ type Result =
       seconds: number;
       clock: string;
       formula: string;
+      sample?: boolean;
       timecodes: ParagraphTiming[];
     }
   | { kind: "budget"; target: number; pause: number; wpm: number; words: number; formula: string };
@@ -114,8 +115,36 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
       }
       // the count a calculation uses can never be an empty box or a count
       // outside the field's own bounds, so nothing typed there reaches a
-      // result as 0 or NaN (the word-count error stays beside its field)
-      if (invalidCount || wordsUsed <= 0) {
+      // result as 0 or NaN (the word-count error stays beside its field).
+      // An empty panel is still a valid start: the first Calculate loads the
+      // sample toast (an explicit, labelled action — the visitor sees the
+      // sample in the box and a note that it is the example) and times it.
+      if (invalidCount || (mode === "duration" && wordsUsed <= 0)) {
+        if (!invalidCount) {
+          const sampleText = SAMPLES.toast;
+          const sampleWords = countWords(sampleText);
+          const sampleSeconds = (sampleWords * 60) / wpmNum + pauseNum;
+          setText(sampleText);
+          setWordCount("");
+          setResult({
+            kind: "duration",
+            words: sampleWords,
+            wpm: wpmNum,
+            pause: pauseNum,
+            seconds: sampleSeconds,
+            clock: formatClock(sampleSeconds),
+            formula: formatMessage(t.formulaLine, {
+              words: sampleWords.toLocaleString("en-US"),
+              wpm: wpmNum,
+              pause: pauseNum,
+              seconds: Math.round(sampleSeconds).toLocaleString("en-US"),
+            }),
+            timecodes: paragraphTimings(sampleText, sampleWords, wpmNum, pauseNum),
+            sample: true,
+          });
+          track("task_complete", { mode, kind: "duration" });
+          return;
+        }
         setResult({ kind: "error", message: t.errorNoInput });
         return;
       }
@@ -452,6 +481,9 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                 <p className="wb-answer-label">{t.answerSpeakingTime}</p>
                 <p className="wb-clock">{result.clock}</p>
                 <p className="wb-formula">{result.formula}</p>
+                {result.sample && (
+                  <p className="wb-hint">{t.sampleAutoLoaded}</p>
+                )}
                 {result.timecodes.length === 0 && (
                   <p className="wb-hint">{t.timecodesNone}</p>
                 )}

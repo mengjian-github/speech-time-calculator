@@ -132,6 +132,19 @@
     min-inline-size: 0;
     flex-wrap: wrap;
   }
+  /* A loaded preview can replace a single placeholder with media, a caption
+     and a row of downloads. Size them by the result, even in a split tool. */
+  :where(.ss-tool, .ss-hero-tool) :where([data-tool-output]:has(> :is(img, canvas, video) ~ :is(div, footer) > :is([data-download], a[download]))) {
+    flex-direction: column;
+    row-gap: 0.625rem;
+  }
+  :where(.ss-tool, .ss-hero-tool) :where([data-tool-output] > :is(img, canvas, video) ~ :is(div, footer):has(> :is([data-download], a[download]))) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-wrap: anywhere;
+  }
 
   /* ── Type: the scale on the kit's own blocks; the site's fonts, weights and colours are its own ─────────── */
   :where(.ss-lines, .ss-container, .ss-tool) { font-size: var(--step-0); }
@@ -665,6 +678,10 @@
   /* A card is a bounded box with room inside its edge (Slowed and Reverb's sign-in card, 2026-12-12, had its text on
      the border); the site's own padding wins. */
   :where(main) :where(.card, [class$="-card"], [class*="-card "]) { box-sizing: border-box; padding: var(--space-m-l); }
+  /* A recipe can change --text on a dark footer after the body computed its color.
+     Keep the inherited paint when --text is just the page token (e.g. an inverse theme). */
+  :where(:has(> .ss-footer)) { --ss-parent-text: var(--text); }
+  :where(.ss-footer) { color: if(style(--text: var(--ss-parent-text)): inherit; else: var(--text, inherit)); }
   :where(.ss-footer) :where(ul, ol) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ss-related); }
   :where(.ss-footer) :where(a) { color: inherit; text-decoration: none; }
   :where(.ss-footer) :where(a:hover) { text-decoration: underline; }
@@ -753,6 +770,13 @@
    link written as the primary button (Closing's action, a plan's checkout) painted accent text on an accent fill and
    read blank (Tempo Finder lab, 2026-12-11). A class still loses to the site's own button rules, which come later. */
 .ss-primary { color: var(--on-accent, Canvas); text-decoration: none; }
+/* An unlayered min-width: max-content on the save button can still force
+   a wrapped download row wider than its preview. Leave other actions alone. */
+:where(.ss-tool, .ss-hero-tool) [data-tool-output] > :where(img, canvas, video) ~ :is(div, footer) > :is([data-download], a[download]) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+}
 /* A site's unlayered article/label resets must not reveal both billing periods or erase which one is selected. */
 .ss-plans-wrap:has(.ss-plan-periods input[value="month"]:checked) .ss-plan[data-billing="year"],
 .ss-plans-wrap:has(.ss-plan-periods input[value="year"]:checked) .ss-plan[data-billing="month"] { display: none; }
