@@ -1189,13 +1189,19 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
   border-width: .3rem;
   background: #fff;
 }
+/* the not-ready primary action keeps the accent fill instead of a pale
+   grey block (white on #e2e8ed was 1.24:1 at 390px); it reads disabled
+   from its cursor and its "Add a script or a word count first" label. */
 #tool.workbench .wb-primary:disabled {
-  background: #e2e8ed;
-  color: #394d60;
-  border-color: #aab5c1;
+  background: var(--accent-deep);
+  color: var(--on-accent);
+  border-color: var(--accent-deep);
   opacity: 1;
   transform: none;
   cursor: not-allowed;
+}
+#tool.workbench .wb-primary:disabled:hover {
+  background: var(--accent-deep);
 }
 #tool.workbench .wb-actions { gap: 1rem; align-items: end }
 #tool.workbench .wb-select {
