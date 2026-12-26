@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { usePathname } from "next/navigation";
 
 import { SiteEvents } from "@/components/SiteEvents";
@@ -40,6 +42,7 @@ export function SiteHeader({
    *  frozen copy page); `usePathname` is the fallback. */
   currentPath?: string;
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathnameHook = usePathname();
   const pathname = currentPath ?? pathnameHook ?? "/";
   const t = uiStringsFor(config.language ?? "en");
@@ -65,7 +68,24 @@ export function SiteHeader({
           <span className="brand-name">{brand}</span>
         </a>
 
-        <nav className="header-nav" aria-label="Main">
+        <button
+          type="button"
+          className="header-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="main-nav"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span aria-hidden="true" className="header-toggle-icon">
+            {menuOpen ? "×" : "≡"}
+          </span>
+          {menuOpen ? "Close" : "Menu"}
+        </button>
+
+        <nav
+          id="main-nav"
+          className={menuOpen ? "header-nav open" : "header-nav"}
+          aria-label="Main"
+        >
           {nav.map((item) => {
             const current =
               item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -75,6 +95,7 @@ export function SiteHeader({
                 href={item.href}
                 className="header-link"
                 aria-current={current ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
               >
                 {item.label}
               </a>

@@ -50,6 +50,9 @@
   /* motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --speed: 160ms;
+
+  /* one token between same-level sections (owner: 32-56px of air) */
+  --space-section: clamp(32px, 4vw, 56px);
 }
 
 html {
@@ -145,11 +148,51 @@ button, input, select, textarea { font: inherit; color: inherit; }
   align-items: center;
 }
 
-@media (max-width: 560px) {
-  .header-row { gap: 14px; }
-  .brand-name { display: none; }
-  .header-nav { gap: 16px; }
-  .header-link { padding: 10px 2px; }
+/* The header keeps the full brand at every width; the nav folds behind one
+   toggle under 860px and stays one uncrowded row above it (P28). */
+.header-toggle { display: none; }
+
+@media (max-width: 860px) {
+  .header-row { flex-wrap: wrap; gap: 12px; }
+  .header-account { display: none; }
+
+  .header-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .header-toggle:hover { border-color: var(--stage); color: var(--stage); }
+  .header-toggle-icon { font-size: 18px; line-height: 1; }
+
+  .header-nav { display: none; }
+
+  .header-nav.open {
+    display: flex;
+    flex: 1 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding-block: 6px 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .header-link { padding: 12px 2px; }
+}
+
+@media (max-width: 400px) {
+  .header-row { gap: 10px; }
+  .brand { font-size: 15px; white-space: normal; }
+  .brand img { width: 24px; height: 24px; }
+  .header-toggle { padding: 8px 10px; }
 }
 
 /* ---------------------------------------------------------------- footer */
@@ -386,6 +429,72 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* primary action: one shape, one hue; not-ready keeps the colour and fades */
 
+/* the control stack: mode, then fields, then actions — tight but grouped */
+.wb-controls {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.wb-controls .wb-controls { gap: 12px; }
+
+/* short numeric settings share one row on desktop (2-3 columns, hints keep
+   to their field), one column on a phone */
+.wb-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+.wb-fields .wb-field { min-width: 0; }
+
+@media (max-width: 760px) {
+  .wb-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* the label over the example select reads as a caption, not a heading */
+.wb-sample-label { font-size: 13.5px; font-weight: 600; color: var(--text-muted); }
+
+/* the example select grows beside the primary button instead of shrinking it */
+.wb-actions { align-items: end; }
+.wb-actions .wb-side {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  align-content: end;
+}
+.wb-actions .wb-select { max-width: 100%; }
+
+/* the privacy note stays quiet under the actions */
+.wb-privacy { margin: 0; font-size: 13.5px; color: var(--text-muted); max-width: 68ch; }
+
+/* the idle prompt before any result */
+.wb-idle-wrap { display: grid; gap: 16px; align-content: start; }
+.wb-idle { margin: 0; color: var(--text-muted); max-width: 68ch; }
+
+/* a heading inside the result panel */
+.wb-subheading {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* the per-chunk timecode rows */
+.wb-timecodes table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.wb-timecodes th,
+.wb-timecodes td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.wb-timecodes thead th {
+  color: var(--text-muted);
+  font-size: 13px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
 .wb-primary {
   grid-column: 1 / -1;
   min-height: 50px;
@@ -578,7 +687,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .home-main { background: var(--background); }
 
-.home-section { padding-block: clamp(36px, 6vw, 64px); }
+.home-section { padding-block: calc(var(--space-section) / 2); }
 
 .home-section + .home-section { border-top: 0; }
 
@@ -607,8 +716,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .doc-section + .doc-section,
 .home-section + .home-section {
-  margin-block-start: var(--space-section);
-  padding-block: 0;
+  margin-block-start: 0;
+  padding-block: calc(var(--space-section) / 2);
 }
 
 .doc-section:first-of-type { padding-block-start: 0; }
