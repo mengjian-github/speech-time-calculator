@@ -4,6 +4,8 @@ import { useState } from "react";
 
 import { usePathname } from "next/navigation";
 
+import { AccountArea } from "@/components/AccountArea";
+
 import { SiteEvents } from "@/components/SiteEvents";
 
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -104,7 +106,9 @@ export function SiteHeader({
           })}
         </nav>
 
-        <div className="header-account" />
+        <div className="header-account">
+          <AccountArea />
+        </div>
       </div>
     </header>
   );

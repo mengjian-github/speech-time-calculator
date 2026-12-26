@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { PageContent, PageSection } from "@/lib/content";
 import siteConfig from "@/lib/site-config.json";
@@ -25,9 +26,10 @@ function updatedMarker(routePath: string) {
 }
 
 /** The plan cards: price, entitlements and the one action each plan offers.
- *  While sales are paused the paid plans show their entitlements with no
- *  checkout control; the free plan opens the calculator. */
-function PlanCards({ section }: { section: PageSection }) {
+ *  Every paid plan carries its own checkout link; both the monthly and the
+ *  annual tier sets are in the page's HTML and the billing toggle only picks
+ *  which set shows. The free plan opens the calculator. */
+function PlanCards({ section, period }: { section: PageSection; period: "month" | "year" }) {
   const plans = section.items ?? [];
   return (
     <section className="doc-section plans-section" id={section.id}>
@@ -50,7 +52,24 @@ function PlanCards({ section }: { section: PageSection }) {
                 Use the free calculator
               </a>
             ) : (
-              <p className="plan-cta plan-cta-soon">Pro is coming soon — nothing to buy today.</p>
+              <>
+                {(["month", "year"] as const).map((p) => {
+                  const planId = p === "year" ? "pro-annual" : "pro";
+                  return (
+                    <a
+                      key={planId}
+                      className={`btn btn-primary plan-cta${p === period ? "" : " plan-cta-alt"}`}
+                      href={`/api/pay/checkout?plan=${planId}`}
+                      data-shipsite-checkout={planId}
+                      data-product={planId}
+                      data-shipsite-cta="plans"
+                      data-shipsite-moment="page"
+                    >
+                      {p === "year" ? "Get Pro Annual" : "Get Pro"}
+                    </a>
+                  );
+                })}
+              </>
             )}
           </article>
         ))}
@@ -107,6 +126,9 @@ function PlanTable({ section }: { section: PageSection }) {
 /** Pricing: the plan cards, the comparison table, the shared-trust note,
  *  then the FAQ and the way back to the calculator. */
 export default function PricingPage({ content }: { content: PageContent }) {
+  // The billing period both plan sets are rendered with. The visible set
+  // toggles client-side; both checkout links stay in the HTML either way.
+  const [period, setPeriod] = useState<"month" | "year">("month");
   return (
     <>
       <SiteHeader />
@@ -116,7 +138,7 @@ export default function PricingPage({ content }: { content: PageContent }) {
           <div className="pricing-body">
           {content.sections.map((section) =>
             section.id === "plans" && section.items?.length ? (
-              <PlanCards key={section.id} section={section} />
+              <PlanCards key={section.id} section={section} period={period} />
             ) : section.id === "comparison" && section.table ? (
               <PlanTable key={section.id} section={section} />
             ) : (
