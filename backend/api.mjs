@@ -416,6 +416,12 @@ export async function handleApi(request, env) {
     // platform's (lib/shipsite-auth.mjs, mounted in worker.mjs above this);
     // /api/pay/relay is the platform's (lib/shipsite-relay.mjs). The session
     // routes below read the same shipsite_sessions table the platform writes.
+    // Fallback for the unbound broker: the platform answers first when its
+    // secrets are set, so this only covers sign-in-not-connected with the
+    // same body shape handleConfig uses (sign_in_ready false).
+    if (path === "/api/auth/config" && method === "GET") {
+      return json({ sign_in_ready: false, unified_broker: true }, 200);
+    }
     if (path === "/api/auth/me" && method === "GET") {
       return await handleAuthMe(request, env);
     }
