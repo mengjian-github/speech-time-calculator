@@ -79,7 +79,10 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
       const start = first.getBoundingClientRect().top;
       const end = last.getBoundingClientRect().bottom;
       const top = Math.min(Math.max(stickyTop, start), end - box.offsetHeight);
-      box.style.transform = `translateY(${Math.round(top - stickyTop)}px)`;
+      // Keep the index below the introduction even when the recipe disables
+      // transforms for visitors who prefer reduced motion.
+      box.style.position = "relative";
+      box.style.top = `${Math.round(top - stickyTop)}px`;
       box.style.visibility = top >= window.innerHeight || top + box.offsetHeight <= 0 ? "hidden" : "";
       let current = 0;
       index.sections.forEach((el, i) => { if ((el.querySelector("h2, h3") ?? el).getBoundingClientRect().top <= window.innerHeight * 0.4) current = i; });

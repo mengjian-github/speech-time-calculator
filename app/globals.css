@@ -790,6 +790,7 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
 .pricing-body > .doc-section > .doc-items,
 .pricing-body .doc-section li,
 .pricing-body .plans-lede,
+.pricing-body .plan-manage,
 .pricing-body .doc-faq,
 .pricing-body .doc-faq p,
 .pricing-body .doc-faq dd {

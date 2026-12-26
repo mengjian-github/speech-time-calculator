@@ -3,6 +3,7 @@ import type { PageContent, PageSection } from "@/lib/content";
 import siteConfig from "@/lib/site-config.json";
 import { renderBody, renderCopy } from "@/lib/render-copy";
 import { DocFaq, DocHeader, DocRelated, DocShell } from "./DocPage";
+import { BillingPortalLink } from "@/components/BillingPortalLink";
 
 /** The date the pricing was last checked, from the route's own
  *  lastModified in site-config, shown as a visible <time> marker. */
@@ -65,6 +66,10 @@ function PlanCards({ section }: { section: PageSection }) {
           </article>
         ))}
       </div>
+      <p className="plan-manage">
+        Already subscribed?{" "}
+        <BillingPortalLink label="Manage or cancel your subscription" />
+      </p>
     </section>
   );
 }

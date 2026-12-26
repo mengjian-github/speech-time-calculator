@@ -447,6 +447,15 @@ export async function handleApi(request, env) {
     // platform's (lib/shipsite-auth.mjs, mounted in worker.mjs above this);
     // /api/pay/relay is the platform's (lib/shipsite-relay.mjs). The session
     // routes below read the same shipsite_sessions table the platform writes.
+    // Fallbacks when the platform sign-in broker is not bound on this deploy:
+    // answer config instead of 404 so the page never reports a missing route,
+    // and send a direct sign-in start back home with a clear notice.
+    if (path === "/api/auth/config" && method === "GET") {
+      return json({ sign_in_ready: false, email_link_ready: false });
+    }
+    if (path === "/api/auth/google/start" && method === "GET") {
+      return Response.redirect(`${url.origin}/?sign_in=google_auth_not_configured`, 302);
+    }
     if (path === "/api/auth/me" && method === "GET") {
       return await handleAuthMe(request, env);
     }
@@ -468,17 +477,34 @@ export async function handleApi(request, env) {
       return json(TIER_LIMITS[tier] ?? TIER_LIMITS.free);
     }
     if (path === "/api/pay/portal" && method === "GET") {
+      // A browser opening the link directly gets a page or redirect, never raw
+      // JSON errors; a script (Accept: application/json) gets JSON + status.
+      const accept = request.headers.get("accept") || "";
+      const wantsHtml = url.searchParams.has("redirect") || (accept.includes("text/html") && !accept.includes("application/json"));
       const session = await sessionFor(request, env);
-      if (!session) return json({ error: "no_buyer_cookie" }, 401);
-      if (!stripeReady(env)) return json({ error: "stripe_not_connected" }, 503);
+      if (!session) {
+        if (wantsHtml) return Response.redirect(`${url.origin}/api/auth/google/start?returnTo=${encodeURIComponent("/pricing/")}`, 302);
+        return json({ error: "no_buyer_cookie" }, 401);
+      }
+      if (!stripeReady(env)) {
+        if (wantsHtml) return Response.redirect(`${url.origin}/pricing/`, 302);
+        return json({ error: "stripe_not_connected" }, 503);
+      }
       const customer = await stripeCustomerId(env, session.user_email);
-      if (!customer) return json({ error: "no_customer" }, 404);
+      if (!customer) {
+        if (wantsHtml) return Response.redirect(`${url.origin}/pricing/`, 302);
+        return json({ error: "no_customer" }, 404);
+      }
       const origin = url.origin;
       const { status, data } = await stripeApi(env, "billing_portal/sessions", {
         customer,
         return_url: `${origin}/pricing/`,
       });
-      if (status !== 200 || !data?.url) return json({ error: "stripe_error" }, 502);
+      if (status !== 200 || !data?.url) {
+        if (wantsHtml) return Response.redirect(`${url.origin}/pricing/`, 302);
+        return json({ error: "stripe_error" }, 502);
+      }
+      if (wantsHtml) return Response.redirect(data.url, 302);
       return json({ url: data.url });
     }
     if (path === "/api/_site/contact" && method === "POST") {
