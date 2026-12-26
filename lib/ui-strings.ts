@@ -30,6 +30,8 @@ const primary = {
   labelScript: "Paste your script",
   hintScript: "One paragraph per line. Line breaks become paragraph timecodes.",
   placeholderScript: "Paste your script here — a paragraph per line…",
+  countFromPasted: "Counting the {n} words in your script.",
+  countFromManual: "Using the {n} words you typed — the script's own count is not used.",
   labelWordCount: "Or enter a word count",
   hintWordCount: "Used instead of the pasted text while it is set.",
   labelWpm: "Speaking rate",

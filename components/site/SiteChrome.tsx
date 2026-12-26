@@ -73,12 +73,13 @@ export function SiteHeader({
           className="header-toggle"
           aria-expanded={menuOpen}
           aria-controls="main-nav"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMenuOpen((open) => !open)}
         >
           <span aria-hidden="true" className="header-toggle-icon">
             {menuOpen ? "×" : "≡"}
           </span>
-          {menuOpen ? "Close" : "Menu"}
+          <span className="header-toggle-label">{menuOpen ? "Close" : "Menu"}</span>
         </button>
 
         <nav

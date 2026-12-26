@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-26 · Speech Time Calculator's first screen is led by a large script input as the dominant element, with mode switching kept readable at equal heights, short numeric settings (word count, speaking rate, pauses) aligned into 2- — owner's words: "首页桌面单列超宽小字段导致主操作沉底。保留当前色板与清晰主标题，大的脚本输入占主体，模式切换保持可读等高，桌面把短数值设置（词数、语速、停顿）对齐成2或3列，相关说明就近，手机按一列或足宽两列，用合理内边距。收紧不必要空行，让计算按钮和示例入口彼此留白且首屏易找。" — examples, not rules: 大的脚本输入占主体; 5-Minute Speech Words 竖排 — why: The desktop single-column layout made short fields stretch too wide and sink the main action below the fold. (from owner)
 
 ## Never do
 _(none yet)_

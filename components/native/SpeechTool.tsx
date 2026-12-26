@@ -4,12 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { ReviewInvitation, ToolResults } from "@/components/ToolResults";
 import { track } from "@/lib/shipsite-events";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-
-/** The whole calculation, kept pure so the engine is testable on its own. */
-export function countWords(text: string): number {
-  const matches = text.trim().match(/[\p{L}\p{N}''-]+/gu);
-  return matches ? matches.length : 0;
-}
+import { countWords, countSource, effectiveWords } from "@/lib/speech-count";
 
 export type ParagraphTiming = { text: string; words: number; startSeconds: number };
 
@@ -94,8 +89,13 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
   }
 
   const pastedWords = useMemo(() => countWords(text), [text]);
-  const wordsUsed = Math.max(0, Math.floor(Number(wordCount) || 0));
-  const ready = wordsUsed > 0 || pastedWords > 0;
+  /* The count one calculation uses: the script's own words until the visitor
+     types a word count of their own (then that wins), never the sample's
+     prefill. Every path — calculate, timecodes, downloads, the hint — reads
+     this one number. */
+  const wordsUsed = effectiveWords(text, wordCount);
+  const countFrom = countSource(text, wordCount);
+  const ready = wordsUsed > 0;
 
   function calculate() {
     if (busy) return;
@@ -107,8 +107,9 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
     try {
       const wpmNum = Number(wpm);
       const pauseNum = Number(pause);
-      const wcNum = Math.floor(Number(wordCount) || 0);
-      const words = wcNum > 0 ? wcNum : pastedWords;
+      // one effective input for every path: the script's words, overridden
+      // only by a count the visitor typed (never the example's prefill)
+      const words = wordsUsed;
 
       if (!Number.isFinite(wpmNum) || wpmNum <= 0) {
         setResult({ kind: "error", message: t.errorWpm });
@@ -171,16 +172,20 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
   function useSample(key: string) {
     const sample = SAMPLES[key];
     if (!sample) return;
+    // the sample is text only: no count comes with it, so the next calculate
+    // reads the words actually in the box (a leftover manual count from an
+    // earlier script would otherwise stand in for it)
     setText(sample);
     setWordCount("");
     setPause("0");
-    setMode("duration");
     setResult({ kind: "idle" });
+    setMode("duration");
+    setTarget("");
   }
 
   function startOver() {
     setText("");
-    setWordCount("300");
+    setWordCount("");
     setWpm("150");
     setPause("0");
     setTarget("180");
