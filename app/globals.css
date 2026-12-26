@@ -330,10 +330,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   height: 1px;
 }
 
+/* the chosen mode is a selection, not a second fill: the outlined control
+   darkens its line and ink, and the page keeps exactly one filled button —
+   the primary action (button-styles finding: 3 looks site-wide) */
 .wb-radio:has(input:checked) {
-  background: var(--stage);
-  border-color: var(--stage);
-  color: #ffffff;
+  border: 2px solid var(--stage);
+  color: var(--stage);
+  font-weight: 700;
+  padding: 7px 11px;
 }
 
 .wb-radio:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -818,7 +822,40 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
   gap: 16px;
 }
 
-.cta-primary {
+/* every page's primary action shares one look: accent fill, white ink, r8.
+   .btn.btn-primary (pricing card, contact send) had no styles at all. */
+.cta-ghost:active { background: var(--surface-alt); }
+
+/* ToolResults (platform component) sets its buttons' look inline
+   (1px currentColor, r10, pressed fill): one scoped shared rule reads them
+   as the site's secondary control instead of a fourth button look */
+[data-shipsite-results] button {
+  min-height: 44px;
+  border: 1px solid var(--control-line) !important;
+  border-radius: var(--radius-control) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  font-weight: 600;
+  padding: 9px 16px !important;
+}
+
+[data-shipsite-results] button:hover {
+  border-color: var(--stage) !important;
+  color: var(--stage) !important;
+  background: var(--background) !important;
+}
+
+[data-shipsite-results] button[aria-pressed="true"] {
+  border: 2px solid var(--stage) !important;
+  color: var(--stage) !important;
+  background: transparent !important;
+  font-weight: 700;
+  padding: 8px 15px !important;
+}
+
+.cta-primary,
+.btn.btn-primary,
+.contact-send {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -834,9 +871,13 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
   transition: background-color var(--speed) var(--ease-out), transform var(--speed) var(--ease-out);
 }
 
-.cta-primary:hover { background: var(--accent-ink); color: #ffffff; transform: translateY(-1px); }
+.cta-primary:hover,
+.btn.btn-primary:hover,
+.contact-send:hover { background: var(--accent-ink); color: #ffffff; transform: translateY(-1px); }
 
-.cta-primary:active { background: var(--accent-ink); transform: none; }
+.cta-primary:active,
+.btn.btn-primary:active,
+.contact-send:active { background: var(--accent-ink); transform: none; }
 
 .cta-ghost {
   display: inline-flex;
