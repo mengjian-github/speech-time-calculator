@@ -112,6 +112,13 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
         setResult({ kind: "error", message: t.errorPause });
         return;
       }
+      // the count a calculation uses can never be an empty box or a count
+      // outside the field's own bounds, so nothing typed there reaches a
+      // result as 0 or NaN (the word-count error stays beside its field)
+      if (invalidCount || wordsUsed <= 0) {
+        setResult({ kind: "error", message: t.errorNoInput });
+        return;
+      }
 
       if (mode === "duration") {
         if (invalidCount || words <= 0) {
@@ -297,11 +304,13 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                   onChange={(e) => { setWordCount(e.target.value); setResult({ kind: "idle" }); }}
                 />
                 <p className="wb-hint">
-                  {countFrom === "manual"
-                    ? formatMessage(t.countFromManual, { n: wordsUsed.toLocaleString("en-US") })
-                    : pastedWords > 0
-                      ? `${formatMessage(t.wordCountLive, { n: pastedWords.toLocaleString("en-US") })} · ${t.hintWordCount}`
-                      : t.hintWordCount}
+                  {invalidCount
+                    ? t.hintWordCount
+                    : countFrom === "manual"
+                      ? formatMessage(t.countFromManual, { n: wordsUsed.toLocaleString("en-US") })
+                      : pastedWords > 0
+                        ? `${formatMessage(t.wordCountLive, { n: pastedWords.toLocaleString("en-US") })} · ${t.hintWordCount}`
+                        : t.hintWordCount}
                 </p>
                 {invalidCount && <p className="wb-error" role="alert" id="word-count-error">{t.errorWordCount}</p>}
                 {pastedWords > 0 && (
