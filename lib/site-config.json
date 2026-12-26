@@ -857,9 +857,9 @@
       "Given a speech text or a word count, a words-per-minute rate, and total pause seconds, compute the speaking duration as seconds = words*60/WPM + pauses, displayed in mm:ss rounded to the nearest second, with paragraph-level timecodes."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1203,13 +1203,6 @@
   },
   "attribution": false,
   "contactEmail": "hello@speech-time-calculator.com",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-R09PBVPX7V",
     "clarity": "zxkjgpext1",

@@ -106,7 +106,7 @@
     {
       "id": "trust",
       "title": "Checkout and payment methods",
-      "body": "Payment connects before launch. When it does, checkout runs through Stripe-hosted checkout with card, Apple Pay, Google Pay or Link, and tax, when applicable, is stated there before you confirm. Until then nothing on this page can be bought."
+      "body": "Checkout runs through Stripe-hosted checkout with card, Apple Pay, Google Pay or Link, and tax, when applicable, is stated there before you confirm. Every price on this page is charged exactly as written."
     },
     {
       "id": "faq",

@@ -43,6 +43,8 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-42f22389-4d2-speech-time-cal.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_42f22389-4d2"
+STRIPE_PRICE_PRO_MONTHLY = "price_1UqvISGILeKe9Uoa9HYD3Om2"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UqvISGILeKe9UoahJQdiRDL"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -66,9 +68,11 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-42f22389-4d2-speech-time-cal.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://speech-time-calculator.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_42f22389-4d2"
+STRIPE_PRICE_PRO_MONTHLY = "price_1UqvIQGILeKe9UoaoIHByCjy"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UqvIQGILeKe9UoaiMAb6WdM"
 
 [[env.production.d1_databases]]
 binding = "DB"

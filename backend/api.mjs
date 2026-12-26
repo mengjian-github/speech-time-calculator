@@ -164,13 +164,39 @@ async function stripeCustomerId(env, email) {
   return data?.data?.[0]?.id ?? null;
 }
 
+// The page the buyer started from (the link's ?from=, else the Referer path on
+// this origin) is kept so /api/pay/return sends them back to it, never to a
+// placeholder or another host.
+function keptPathFor(request, url) {
+  const from = url.searchParams.get("from");
+  if (from && from.startsWith("/") && !from.startsWith("//")) return from;
+  const referer = request.headers.get("Referer");
+  if (referer) {
+    try {
+      const ref = new URL(referer);
+      if (ref.origin === url.origin && ref.pathname.startsWith("/")) {
+        return ref.pathname + (ref.search || "");
+      }
+    } catch { /* ignore a malformed referer */ }
+  }
+  return "/pricing/";
+}
+
 async function handleCheckout(request, env) {
   if (!stripeReady(env)) return json({ error: "stripe_not_connected" }, 503);
   const url = new URL(request.url);
   const rawPlan = url.searchParams.get("plan") ?? "";
   const plan = PLAN_ALIASES[rawPlan];
+
   const session = await sessionFor(request, env);
-  if (!session) return json({ error: "no_session" }, 401);
+  if (!session) {
+    // A signed-out browser following the page's checkout link goes through
+    // sign-in first and lands back on this exact checkout; scripts keep the
+    // JSON 401 (owner-accounts.md: keep the buyer session across return).
+    const back = url.pathname + (url.search || "");
+    if (isBrowser(request)) return redirect(`/api/auth/start?return=${encodeURIComponent(back)}`);
+    return json({ error: "no_session" }, 401);
+  }
   if (!plan) return json({ error: "unknown_plan" }, 400);
   const isAnnual = rawPlan.includes("annual");
   // The plan's own billing period is authoritative: a ?interval= naming a
@@ -190,6 +216,10 @@ async function handleCheckout(request, env) {
   const customer = await stripeCustomerId(env, session.user_email);
   const orderId = "ord_" + [...crypto.getRandomValues(new Uint8Array(8))]
     .map((b) => b.toString(16).padStart(2, "0")).join("");
+  // The page the buyer started from (the checkout link's ?from=, else the
+  // Referer) is kept so /api/pay/return sends them back there, not to a
+  // placeholder (owner-accounts.md: use the verified preview origin).
+  const keptPath = keptPathFor(request, url);
   const params = {
     mode: "subscription",
     "line_items[0][price]": priceId,
@@ -204,6 +234,7 @@ async function handleCheckout(request, env) {
     "metadata[shipsite_tier_id]": "pro",
     "metadata[shipsite_interval]": interval,
     "metadata[email]": session.user_email,
+    "metadata[kept_path]": keptPath,
     "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
     "subscription_data[metadata][order_id]": orderId,
     "subscription_data[metadata][shipsite_tier_id]": "pro",
