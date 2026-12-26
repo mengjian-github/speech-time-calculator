@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-26 · QA keeps finding: build-gate:/:tool-sample-regressed:speech-time-calculator/pause-added: the previous version passed this acceptance sample and this build fails it (contains: expected output to include 02:15; saw: Estima — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_eb482df0-0e4-infra-qa)
 
 ## Lessons
 - 2026-12-25 · Adding a route to lib/site-config.json requires a matching component entry in components/native/registry.tsx (nativeRoutes), or static export fails on /[...path]. — why: PageRenderer resolves non-home routes through nativeRoutes; without an entry, the export of /how-many-words-is-a-5-minute-speech/ threw an error during npm run build. (from run_9ef29b5a-412)
