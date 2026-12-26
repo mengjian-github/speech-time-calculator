@@ -45,9 +45,9 @@ const primary = {
   targetUnit: "seconds",
   labelSample: "Try a sample",
   sampleNone: "Choose a sample script",
-  sampleToast: "Wedding toast (about 300 words)",
-  samplePitch: "Award pitch (about 150 words)",
-  sampleCommencement: "Commencement address (about 1,500 words)",
+  sampleToast: "Wedding toast (300 words)",
+  samplePitch: "Sales pitch (480 words)",
+  sampleCommencement: "Graduation (147 words)",
   btnCalculate: "Calculate speech time",
   btnCalculateBudget: "Work out the word budget",
   btnNotReady: "Add a script or a word count first",
@@ -106,6 +106,7 @@ const primary = {
   // errors
   errorNoInput:
     "Add your script or a word count — the calculation needs words to time.",
+  errorWordCount: "Enter a positive whole number or clear the word count to use the script.",
   errorWpm: "The speaking rate must be a number above zero.",
   errorPause: "Planned pauses cannot be negative.",
   errorTarget: "The target slot must be a positive number of seconds.",

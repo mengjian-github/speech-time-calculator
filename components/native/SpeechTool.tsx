@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { ReviewInvitation, ToolResults } from "@/components/ToolResults";
 import { track } from "@/lib/shipsite-events";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { countWords, countSource, effectiveWords } from "@/lib/speech-count";
+import { countWords, countSource, effectiveWords, manualWords } from "@/lib/speech-count";
 
 export type ParagraphTiming = { text: string; words: number; startSeconds: number };
 
@@ -15,14 +15,14 @@ export function paragraphTimings(text: string, wordsUsed: number, wpm: number, p
   if (paras.length === 0 || total === 0 || wpm <= 0) return [];
   const spokenSeconds = (wordsUsed * 60) / wpm;
   const perParagraph: ParagraphTiming[] = [];
-  let spoken = 0;
-  let clock = pauseSeconds / paras.length;
+  // Split planned pauses across the gaps. The first paragraph starts at zero.
+  const gap = paras.length > 1 ? pauseSeconds / (paras.length - 1) : 0;
+  let clock = 0;
   for (const p of paras) {
     const pWords = countWords(p);
     const pSpoken = (pWords / total) * spokenSeconds;
     perParagraph.push({ text: p, words: pWords, startSeconds: Math.round(clock) });
-    clock += pSpoken;
-    spoken += pSpoken;
+    clock += pSpoken + gap;
   }
   return perParagraph;
 }
@@ -49,10 +49,8 @@ type Result =
   | { kind: "budget"; target: number; pause: number; wpm: number; words: number; formula: string };
 
 const SAMPLES: Record<string, string> = {
-  toast:
-    "Good evening, everyone. Twelve years ago I watched my brother spill an entire glass of red wine down his own wedding suit, and tonight he is standing up here perfectly calm.\n\nMaya and Jon, what you have built together is quiet and steady: the Sunday pancakes, the emergency plumbing lessons, the way you each learned to apologise first.\n\nSo please, raise a glass. To Maya and Jon — may your arguments always end in laughter, and may your wine always land in the glass.",
-  pitch:
-    "Every team dreads the quarterly numbers review: twenty spreadsheets, three hours, no decisions.\n\nLedgerline reads your accounting exports and turns them into one page a manager can act on in five minutes.\n\nFinance teams at forty companies already close their month a week early. Try it on your last export today.",
+  toast: "Good evening, everyone. If we have yet to meet, I am Emma, Jon's younger sister. I promised him I would leave out every story about his childhood. Fortunately, the story I want to tell happened last winter.\n\nIt was a Sunday in January. A pipe had burst in my kitchen and I was standing on a chair, holding a saucepan under a stream of water, when Maya answered my call. She asked where the stopcock was. I told her I was hoping she would know.\n\nTwenty minutes later they arrived carrying a toolbox, a stack of towels and a bag of pancake mix. Jon crawled under the sink. Maya found the valve behind the washing machine. Together they stopped the flood, dried the floor and made breakfast for six people on a camping stove in the garden.\n\nI remember the pancakes because we ate them outside in our coats. What stayed with me was the way these two worked together. When one of them ran out of ideas, the other offered a fresh one. When one of them started to laugh, the whole kitchen went with them.\n\nI have a photograph of that breakfast on my fridge, just above the number of a local plumber.\n\nMaya, I am so glad that you called back that afternoon to check on me. Jon, I still have your saucepan. You can collect it whenever you like.\n\nI wish you both a home full of friends who come over hungry and stay to wash the dishes. I wish you quiet mornings, loud dinners and the pleasure of knowing exactly who to call when a pipe gives way.\n\nPlease raise your glasses to Maya and Jon. May your kitchen stay dry, your pancakes stay warm and your Sundays together stretch out for years to come.",
+  pitch: "Think about the last time you promised a customer a delivery date. How many people did you have to ask before you could give a confident answer? In a small workshop that question travels from the front desk to the stockroom, over to the cutting table and back to the person watching the calendar. Meanwhile the customer waits.\n\nI would like to show you a simpler way to make that promise. Imagine that you run a furniture workshop. On Monday morning a school asks whether you can deliver twelve oak tables before the new term begins. You have the wood in stock. You also have two people on holiday next week and a large order already booked for the finishing room.\n\nHere is what you would see when you open our scheduling board. The first row shows the orders you have accepted. Each order has a strip for cutting, another for assembly and a final one for finishing. Underneath those strips you can see how many hours each team has left on each day.\n\nI will add the school order as a draft. Watch what happens on Thursday. The strip turns amber because the finishing room is full. If I move the first six tables to Tuesday and leave the remaining six for Friday, the warning disappears. I can now tell the school when each set will arrive and ask whether that works for them.\n\nThe draft stays private until the customer agrees. The team on the floor still sees the original schedule. If the school decides to wait until next term, I can remove the draft without changing a single job that is already in progress.\n\nYou can try the same exercise with a job you finished last month. Bring a list of the stages, the hours each stage took and the days your team was available. Leave customer names and prices out of the file. Together we will build a week of work and compare the dates on the board with what actually happened.\n\nWe will also save your first schedule so you can test a second arrangement. Put all twelve tables on the same delivery truck, then compare the effect of that choice on the dates you promised your other customers.\n\nThere are two questions I want you to ask during that trial. At what point would you have spotted a delay? How much time would you have spent answering the customer? Your answers will tell us where the board helps and where we still need to improve it.\n\nIf you like what you see today, bring your production lead to our demonstration table after this session. We have a sample workshop ready to use, and you can move orders around yourself. Pick the busiest week you remember and see whether you can find room for those twelve tables. I look forward to hearing what you discover.",
   commencement:
     "President Alvarez, faculty, families, and above all the class of 2026: congratulations. You made it, and so did the people in these seats who carried you here.\n\nI want to tell you the thing nobody told me at your age. Your first job will not define you. Your first failure will not define you either. What defines you is what you do the week after both of them.\n\nWhen I left this campus I had a diploma, a bus ticket and a rejection letter in the same envelope. The bus ticket mattered more.\n\nYou are graduating into a loud world. Listen more than you speak for your first year. Ask the naive question early, before it becomes the expensive one.\n\nAnd keep one habit from this place: reading something long, slowly, all the way through.\n\nClass of 2026: go be useful, and go be kind. Thank you.",
 };
@@ -60,32 +58,29 @@ const SAMPLES: Record<string, string> = {
 export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
   const [mode, setMode] = useState<"duration" | "budget">("duration");
   const [text, setText] = useState("");
-  const [wordCount, setWordCount] = useState("300");
+  // Manual override starts empty: the sample's 300 is a placeholder, never a
+  // typed value, so the first paste is counted from the script itself.
+  const [wordCount, setWordCount] = useState("");
   const [wpm, setWpm] = useState("150");
   const [pause, setPause] = useState("0");
   const [target, setTarget] = useState("180");
   const [result, setResult] = useState<Result>({ kind: "idle" });
   const [busy, setBusy] = useState(false);
-  const wordCountRef = useRef<HTMLInputElement>(null);
+  const scriptRef = useRef<HTMLTextAreaElement>(null);
 
-  // Fixed duration fixtures at 150 WPM, 0 pause (words × 60 ÷ WPM):
-  // 300 words -> 120 s = 02:00; 480 words -> 192 s = 03:12.
   const EXAMPLES = [
-    { id: "toast", label: "Wedding toast · 300 words", before: "300 words · 150 WPM · 0 s pause", result: "02:00" },
-    { id: "pitch", label: "Sales pitch · 480 words", before: "480 words · 150 WPM · 0 s pause", result: "03:12" },
-  ];
+    { id: "toast", label: t.sampleToast },
+    { id: "pitch", label: t.samplePitch },
+  ].map(({ id, label }) => {
+    const count = countWords(SAMPLES[id]);
+    return { id, label, before: count + " words · 150 WPM · 0 s pause", result: formatClock(count * 60 / 150) };
+  });
 
   function tryExample(sampleId: string) {
     if (sampleId !== "toast" && sampleId !== "pitch") return;
-    setMode("duration");
-    // The visitor's own draft text is never cleared; the word count takes
-    // precedence over pasted text by design.
-    setWordCount(sampleId === "toast" ? "300" : "480");
-    setWpm("150");
-    setPause("0");
-    setResult({ kind: "idle" });
-    wordCountRef.current?.focus();
-    wordCountRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    useSample(sampleId);
+    scriptRef.current?.focus({ preventScroll: true });
+    scriptRef.current?.scrollIntoView({ block: "center" });
   }
 
   const pastedWords = useMemo(() => countWords(text), [text]);
@@ -95,13 +90,11 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
      this one number. */
   const wordsUsed = effectiveWords(text, wordCount);
   const countFrom = countSource(text, wordCount);
-  const ready = wordsUsed > 0;
+  const invalidCount = wordCount.trim() !== "" && manualWords(wordCount) === null;
+  const ready = !invalidCount && wordsUsed > 0;
 
   function calculate() {
     if (busy) return;
-    if (result.kind !== "idle") {
-      // retry=true on later starts
-    }
     setBusy(true);
     track("task_start", { mode });
     try {
@@ -121,7 +114,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
       }
 
       if (mode === "duration") {
-        if (words <= 0) {
+        if (invalidCount || words <= 0) {
           setResult({ kind: "error", message: t.errorNoInput });
           return;
         }
@@ -180,7 +173,8 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
     setPause("0");
     setResult({ kind: "idle" });
     setMode("duration");
-    setTarget("");
+    setWpm("150");
+    setTarget("180");
   }
 
   function startOver() {
@@ -201,7 +195,9 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
       for (const p of result.timecodes) {
         lines.push(`"${p.text.replace(/"/g, '""')}","${p.words}","${formatClock(p.startSeconds)}"`);
       }
-      body = lines.join("\n");
+      body = result.timecodes.length
+        ? lines.join("\n")
+        : ["words,wpm,pause_seconds,speaking_time", [result.words, result.wpm, result.pause, result.clock].join(",")].join("\n");
     } else {
       const lines = [
         `${t.answerSpeakingTime}: ${result.clock}`,
@@ -268,13 +264,14 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
           <>
             <label className="wb-label" htmlFor="speech-text">{t.labelScript}</label>
             <textarea
+              ref={scriptRef}
               id="speech-text"
               name="speech-text"
               data-tool-input="speech-text"
               className="wb-textarea"
               placeholder={t.placeholderScript}
               value={text}
-              onChange={(e) => setText(e.target.value)}
+              onChange={(e) => { setText(e.target.value); setResult({ kind: "idle" }); }}
               rows={7}
             />
             <div className="wb-fields">
@@ -285,19 +282,25 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                   name="word-count"
                   data-tool-input="word-count"
                   className="wb-input"
-                  ref={wordCountRef}
                   type="number"
-                  min={0}
+                  min={1}
+                  step={1}
+                  aria-invalid={invalidCount}
+                  aria-describedby={invalidCount ? "word-count-error" : undefined}
+                  placeholder="300"
                   value={wordCount}
-                  onChange={(e) => setWordCount(e.target.value)}
+                  onChange={(e) => { setWordCount(e.target.value); setResult({ kind: "idle" }); }}
                 />
                 <p className="wb-hint">
-                  {pastedWords > 0
-                    ? `${formatMessage(t.wordCountLive, { n: pastedWords.toLocaleString("en-US") })} · ${t.hintWordCount}`
-                    : t.hintWordCount}
+                  {countFrom === "manual"
+                    ? formatMessage(t.countFromManual, { n: wordsUsed.toLocaleString("en-US") })
+                    : pastedWords > 0
+                      ? `${formatMessage(t.wordCountLive, { n: pastedWords.toLocaleString("en-US") })} · ${t.hintWordCount}`
+                      : t.hintWordCount}
                 </p>
+                {invalidCount && <p className="wb-error" role="alert" id="word-count-error">{t.errorWordCount}</p>}
                 {pastedWords > 0 && (
-                  <button type="button" className="wb-quiet" onClick={() => setWordCount(String(pastedWords))}>
+                  <button type="button" className="wb-quiet" onClick={() => { setWordCount(""); setResult({ kind: "idle" }); }}>
                     {formatMessage(t.usePasted, { n: pastedWords.toLocaleString("en-US") })}
                   </button>
                 )}
@@ -312,7 +315,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                   type="number"
                   min={1}
                   value={wpm}
-                  onChange={(e) => setWpm(e.target.value)}
+                  onChange={(e) => { setWpm(e.target.value); setResult({ kind: "idle" }); }}
                 />
                 <p className="wb-hint">{t.hintWpm}</p>
               </div>
@@ -320,13 +323,14 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                 <label htmlFor="pause-seconds">{t.labelPause} ({t.pauseUnit})</label>
                 <input
                   id="pause-seconds"
+
                   name="pause-seconds"
                   data-tool-input="pause-seconds"
                   className="wb-input"
                   type="number"
                   min={0}
                   value={pause}
-                  onChange={(e) => setPause(e.target.value)}
+                  onChange={(e) => { setPause(e.target.value); setResult({ kind: "idle" }); }}
                 />
                 <p className="wb-hint">{t.hintPause}</p>
               </div>
@@ -344,7 +348,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                 type="number"
                 min={1}
                 value={target}
-                onChange={(e) => setTarget(e.target.value)}
+                onChange={(e) => { setTarget(e.target.value); setResult({ kind: "idle" }); }}
               />
               <p className="wb-hint">{t.hintTarget}</p>
             </div>
@@ -358,7 +362,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                 type="number"
                 min={1}
                 value={wpm}
-                onChange={(e) => setWpm(e.target.value)}
+                onChange={(e) => { setWpm(e.target.value); setResult({ kind: "idle" }); }}
               />
               <p className="wb-hint">{t.hintWpm}</p>
             </div>
@@ -372,7 +376,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                 type="number"
                 min={0}
                 value={pause}
-                onChange={(e) => setPause(e.target.value)}
+                onChange={(e) => { setPause(e.target.value); setResult({ kind: "idle" }); }}
               />
               <p className="wb-hint">{t.hintPause}</p>
             </div>
@@ -385,7 +389,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
             className="wb-primary primary"
             onClick={calculate}
             data-jtbd-action="calculate"
-            aria-disabled={mode === "duration" && !ready ? "true" : undefined}
+            disabled={busy || (mode === "duration" && !ready)}
             data-ready={mode === "duration" && !ready ? "false" : "true"}
           >
             {mode === "duration"
@@ -433,40 +437,41 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
 
         {result.kind === "duration" && (
           <div className="wb-answer">
-            <p className="wb-answer-label">{t.answerSpeakingTime}</p>
-            <p className="wb-clock">{result.clock}</p>
-            <p className="wb-formula">{result.formula}</p>
             <div className="wb-answer-body">
               <div className="wb-answer-main">
+                <p className="wb-answer-label">{t.answerSpeakingTime}</p>
+                <p className="wb-clock">{result.clock}</p>
+                <p className="wb-formula">{result.formula}</p>
                 {result.timecodes.length === 0 && (
                   <p className="wb-hint">{t.timecodesNone}</p>
                 )}
               </div>
-              <div className="wb-answer-side">
-                {result.timecodes.length > 0 ? (
-                  <div className="wb-timecodes">
+              {result.timecodes.length > 0 ? (
+                <div className="wb-answer-side">
+                  <div className="wb-timecodes" role="region" aria-label={t.timecodesHeading} tabIndex={0}>
                     <h3 className="wb-subheading">{t.timecodesHeading}</h3>
-                    <table className="wb-table">
-                      <thead>
-                        <tr>
-                          <th scope="col">{t.timecodesStart}</th>
-                          <th scope="col">{t.timecodesWords}</th>
-                          <th scope="col">{t.timecodesPara}</th>
+                    <table className="wb-table" role="table">
+                      <thead role="rowgroup">
+                        <tr role="row">
+                          <th scope="col" role="columnheader">{t.timecodesStart}</th>
+                          <th scope="col" role="columnheader">{t.timecodesWords}</th>
+                          <th scope="col" role="columnheader">{t.timecodesPara}</th>
                         </tr>
                       </thead>
-                      <tbody>
+                      <tbody role="rowgroup">
                         {result.timecodes.map((p, i) => (
-                          <tr key={i}>
-                            <td>{formatClock(p.startSeconds)}</td>
-                            <td>{p.words}</td>
-                            <td className="wb-para">{p.text}</td>
+                          <tr key={i} role="row">
+                            <td role="cell"><span aria-hidden="true" className="wb-cell-label">{t.timecodesStart}</span>{formatClock(p.startSeconds)}</td>
+                            <td role="cell"><span aria-hidden="true" className="wb-cell-label">{t.timecodesWords}</span>{p.words}</td>
+                            <td role="cell" className="wb-para">{p.text}</td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
-                ) : null}
-                <div className="wb-downloads">
+                </div>
+              ) : null}
+              <div className="wb-downloads">
                   <button type="button" className="wb-secondary" onClick={() => download("txt")}>
                     {t.downloadTxt}
                   </button>
@@ -476,7 +481,6 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                   <button type="button" className="wb-quiet" onClick={startOver}>
                     {t.startOver}
                   </button>
-                </div>
               </div>
             </div>
           </div>

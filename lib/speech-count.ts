@@ -18,8 +18,8 @@ export function countWords(text: string): number {
 /** The number a visitor types into the word-count field, or null when it is
  * empty. Blanks and text the field cannot hold never become a count. */
 export function manualWords(value: string): number | null {
-  const n = Number.parseInt(value, 10);
-  return Number.isFinite(n) && n > 0 ? n : null;
+  const n = Number(value);
+  return Number.isSafeInteger(n) && n > 0 ? n : null;
 }
 
 /** The word count a calculation uses: the script's own words, overridden only
