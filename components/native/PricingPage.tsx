@@ -1,3 +1,4 @@
+"use client";
 import { useState } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { PageContent, PageSection } from "@/lib/content";
