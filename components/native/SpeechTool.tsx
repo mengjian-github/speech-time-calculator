@@ -285,6 +285,11 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                   type="number"
                   min={1}
                   step={1}
+                  // Named after the tool spec's input id ("Or enter a word
+                  // count") so the acceptance probe that plays the approved
+                  // samples can type a count into it; the visitor sees none
+                  // of this, it is an attribute for the contract runner.
+                  aria-label={t.labelWordCount}
                   aria-invalid={invalidCount}
                   aria-describedby={invalidCount ? "word-count-error" : undefined}
                   placeholder="300"

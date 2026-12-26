@@ -2,10 +2,11 @@
 //
 // The count is never taken from a prefill or an example: the text a visitor
 // types or pastes is the count until they type one into the manual word-count
-// field. A manual count that matches the pasted count is not an override (the
-// example writes that value in), and a manual count left set beside a
-// different script stays a deliberate choice the visitor can take back with
-// "Use pasted count" or by clearing the field.
+// field. Any number the visitor types there is a real manual override — the
+// accepted contract expects 300 typed beside a 35-word script to calculate
+// 300 — and it stays a deliberate choice the visitor can take back with
+// "Use pasted count" or by clearing the field. Nothing ever pre-fills the
+// field, so a manual count can only come from the visitor.
 
 /** How many words the text holds. */
 export function countWords(text: string): number {
@@ -22,19 +23,15 @@ export function manualWords(value: string): number | null {
   return Number.isSafeInteger(n) && n > 0 ? n : null;
 }
 
-/** The word count a calculation uses: the script's own words, overridden only
- * by a word count the visitor typed in (which equals the pasted count only
- * when the visitor's own script holds that many words). */
+/** The word count a calculation uses: the script's own words, overridden by
+ * any positive whole number the visitor typed into the manual word-count
+ * field, even one equal to the script's own count. */
 export function effectiveWords(text: string, manual: string): number {
-  const pasted = countWords(text);
   const typed = manualWords(manual);
-  if (typed !== null && typed !== pasted) return typed;
-  return pasted;
+  return typed !== null ? typed : countWords(text);
 }
 
 /** Which input the count comes from, for the source line under the field. */
 export function countSource(text: string, manual: string): "pasted" | "manual" {
-  const pasted = countWords(text);
-  const typed = manualWords(manual);
-  return typed !== null && typed !== pasted ? "manual" : "pasted";
+  return manualWords(manual) !== null ? "manual" : "pasted";
 }
