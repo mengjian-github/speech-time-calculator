@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ReviewInvitation } from "@/components/ToolResults";
+import { useMemo, useRef, useState } from "react";
+import { ReviewInvitation, ToolResults } from "@/components/ToolResults";
 import { track } from "@/lib/shipsite-events";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
@@ -71,6 +71,27 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
   const [target, setTarget] = useState("180");
   const [result, setResult] = useState<Result>({ kind: "idle" });
   const [busy, setBusy] = useState(false);
+  const wordCountRef = useRef<HTMLInputElement>(null);
+
+  // Fixed duration fixtures at 150 WPM, 0 pause (words × 60 ÷ WPM):
+  // 300 words -> 120 s = 02:00; 480 words -> 192 s = 03:12.
+  const EXAMPLES = [
+    { id: "toast", label: "Wedding toast · 300 words", before: "300 words · 150 WPM · 0 s pause", result: "02:00" },
+    { id: "pitch", label: "Sales pitch · 480 words", before: "480 words · 150 WPM · 0 s pause", result: "03:12" },
+  ];
+
+  function tryExample(sampleId: string) {
+    if (sampleId !== "toast" && sampleId !== "pitch") return;
+    setMode("duration");
+    // The visitor's own draft text is never cleared; the word count takes
+    // precedence over pasted text by design.
+    setWordCount(sampleId === "toast" ? "300" : "480");
+    setWpm("150");
+    setPause("0");
+    setResult({ kind: "idle" });
+    wordCountRef.current?.focus();
+    wordCountRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
 
   const pastedWords = useMemo(() => countWords(text), [text]);
   const wordsUsed = Math.max(0, Math.floor(Number(wordCount) || 0));
@@ -259,6 +280,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                   name="word-count"
                   data-tool-input="word-count"
                   className="wb-input"
+                  ref={wordCountRef}
                   type="number"
                   min={0}
                   value={wordCount}
@@ -388,7 +410,17 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
       </div>
 
       <div className="wb-result capability-output" data-tool-output aria-live="polite">
-        {result.kind === "idle" && <p className="wb-idle">{t.statusIdle}</p>}
+        {result.kind === "idle" && (
+              <div className="wb-idle-wrap">
+                <p className="wb-idle">{t.statusIdle}</p>
+                <ToolResults
+                  title="Worked examples at 150 WPM"
+                  samples={EXAMPLES}
+                  labels={{ sample: "Sample", before: "Input", result: "Speaking time", tryIt: "Load example" }}
+                  onTry={tryExample}
+                />
+              </div>
+            )}
 
         {result.kind === "error" && (
           <p className="wb-error" role="alert">{result.message}</p>

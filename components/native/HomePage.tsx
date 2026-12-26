@@ -32,7 +32,7 @@ export default function HomePage({ content }: NativeRouteProps) {
       <main id="main">
         <div className="stage-band">
           <div className="chrome-width stage-inner">
-            <h1 className="stage-title">{content.h1}</h1>
+            <h1 className="stage-title"><a href="#tool" style={{ color: "inherit", textDecoration: "none" }}>{content.h1}</a></h1>
             <SpeechTool strings={strings} />
             <p className="stage-lede">{renderCopy(content.heroText, "hero.")}</p>
             <div className="stage-ctas">
