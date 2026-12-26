@@ -60,7 +60,9 @@ const SAMPLES: Record<string, string> = {
 export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
   const [mode, setMode] = useState<"duration" | "budget">("duration");
   const [text, setText] = useState("");
-  const [wordCount, setWordCount] = useState("300");
+  // Manual override starts empty: the sample's 300 is a placeholder, never a
+  // typed value, so the first paste is counted from the script itself.
+  const [wordCount, setWordCount] = useState("");
   const [wpm, setWpm] = useState("150");
   const [pause, setPause] = useState("0");
   const [target, setTarget] = useState("180");
@@ -78,9 +80,9 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
   function tryExample(sampleId: string) {
     if (sampleId !== "toast" && sampleId !== "pitch") return;
     setMode("duration");
-    // The visitor's own draft text is never cleared; the word count takes
-    // precedence over pasted text by design.
-    setWordCount(sampleId === "toast" ? "300" : "480");
+    // The sample pre-fills the script; its word count is not a typed value,
+    // so the manual override stays empty and a later paste counts itself.
+    setWordCount("");
     setWpm("150");
     setPause("0");
     setResult({ kind: "idle" });
@@ -274,7 +276,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
               className="wb-textarea"
               placeholder={t.placeholderScript}
               value={text}
-              onChange={(e) => setText(e.target.value)}
+              onChange={(e) => { setText(e.target.value); setResult({ kind: "idle" }); }}
               rows={7}
             />
             <div className="wb-fields">
@@ -288,16 +290,19 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                   ref={wordCountRef}
                   type="number"
                   min={0}
+                  placeholder="300"
                   value={wordCount}
-                  onChange={(e) => setWordCount(e.target.value)}
+                  onChange={(e) => { setWordCount(e.target.value); setResult({ kind: "idle" }); }}
                 />
                 <p className="wb-hint">
-                  {pastedWords > 0
-                    ? `${formatMessage(t.wordCountLive, { n: pastedWords.toLocaleString("en-US") })} · ${t.hintWordCount}`
-                    : t.hintWordCount}
+                  {countFrom === "manual"
+                    ? formatMessage(t.countFromManual, { n: wordsUsed.toLocaleString("en-US") })
+                    : pastedWords > 0
+                      ? `${formatMessage(t.wordCountLive, { n: pastedWords.toLocaleString("en-US") })} · ${t.hintWordCount}`
+                      : t.hintWordCount}
                 </p>
                 {pastedWords > 0 && (
-                  <button type="button" className="wb-quiet" onClick={() => setWordCount(String(pastedWords))}>
+                  <button type="button" className="wb-quiet" onClick={() => setWordCount("")}>
                     {formatMessage(t.usePasted, { n: pastedWords.toLocaleString("en-US") })}
                   </button>
                 )}
@@ -320,6 +325,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
                 <label htmlFor="pause-seconds">{t.labelPause} ({t.pauseUnit})</label>
                 <input
                   id="pause-seconds"
+
                   name="pause-seconds"
                   data-tool-input="pause-seconds"
                   className="wb-input"
