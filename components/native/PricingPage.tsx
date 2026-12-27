@@ -71,6 +71,13 @@ function PlanCards({ section }: { section: PageSection }) {
           </article>
         ))}
       </div>
+      <p className="plans-manage">
+        Already a Pro subscriber?{" "}
+        <a href="/api/pay/portal" data-shipsite-billing-portal data-product="portal">
+          Manage or cancel your subscription
+        </a>{" "}
+        — you sign in first and come straight back.
+      </p>
     </section>
   );
 }

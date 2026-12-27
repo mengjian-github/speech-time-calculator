@@ -39,6 +39,7 @@ const redirect = (location, status = 302) =>
   new Response(null, { status, headers: { Location: location, "Cache-Control": "no-store" } });
 
 const isBrowser = (request) =>
+  request.headers.get("Sec-Fetch-Mode") === "navigate" ||
   (request.headers.get("Accept") ?? "").includes("text/html");
 
 function stripeReady(env) {
@@ -170,7 +171,15 @@ async function handleCheckout(request, env) {
   const rawPlan = url.searchParams.get("plan") ?? "";
   const plan = PLAN_ALIASES[rawPlan];
   const session = await sessionFor(request, env);
-  if (!session) return json({ error: "no_session" }, 401);
+  if (!session) {
+    // A visitor who clicks a buy link is a browser navigation: send them to
+    // sign in first and return to the same checkout. fetch/API calls keep the
+    // JSON 401.
+    if (isBrowser(request)) {
+      return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(url.pathname + url.search)}`, 302);
+    }
+    return json({ error: "no_session" }, 401);
+  }
   if (!plan) return json({ error: "unknown_plan" }, 400);
   const isAnnual = rawPlan.includes("annual");
   // The plan's own billing period is authoritative: a ?interval= naming a
@@ -220,6 +229,9 @@ async function handleCheckout(request, env) {
   if (status !== 200 || !data?.url) return json({ error: "stripe_error" }, 502);
   // The pending order row is part of fulfillment (backend/stripe.mjs writes it
   // from the checkout metadata), so nothing is inserted here.
+  // A browser navigation lands straight on Stripe's hosted checkout; fetch
+  // callers read the url from the JSON answer.
+  if (isBrowser(request)) return redirect(data.url, 302);
   return json({ url: data.url, order_id: orderId });
 }
 
@@ -434,20 +446,44 @@ export async function handleApi(request, env) {
     if (path === "/api/pay/plan" && method === "GET") {
       const session = await sessionFor(request, env);
       const tier = await tierFor(env, session?.user_email);
-      return json(TIER_LIMITS[tier] ?? TIER_LIMITS.free);
+      return json({
+        tier,
+        ...TIER_LIMITS[tier] ?? TIER_LIMITS.free,
+        plans: {
+          free: { tier: "free", price_usd: 0, limits: TIER_LIMITS.free },
+          pro: { tier: "pro", price_usd_monthly: 5, price_usd_annual: 49, limits: TIER_LIMITS.pro },
+        },
+      });
     }
     if (path === "/api/pay/portal" && method === "GET") {
       const session = await sessionFor(request, env);
-      if (!session) return json({ error: "no_buyer_cookie" }, 401);
-      if (!stripeReady(env)) return json({ error: "stripe_not_connected" }, 503);
+      if (!session) {
+        // A signed-out visitor clicking "Manage subscription" signs in first
+        // and returns to the portal; fetch/API calls keep the JSON 401.
+        if (isBrowser(request)) {
+          return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(url.pathname)}`, 302);
+        }
+        return json({ error: "no_buyer_cookie" }, 401);
+      }
+      if (!stripeReady(env)) {
+        if (isBrowser(request)) return redirect("/pricing/", 302);
+        return json({ error: "stripe_not_connected" }, 503);
+      }
       const customer = await stripeCustomerId(env, session.user_email);
-      if (!customer) return json({ error: "no_customer" }, 404);
+      if (!customer) {
+        if (isBrowser(request)) return redirect("/pricing/", 302);
+        return json({ error: "no_customer" }, 404);
+      }
       const origin = url.origin;
       const { status, data } = await stripeApi(env, "billing_portal/sessions", {
         customer,
         return_url: `${origin}/pricing/`,
       });
-      if (status !== 200 || !data?.url) return json({ error: "stripe_error" }, 502);
+      if (status !== 200 || !data?.url) {
+        if (isBrowser(request)) return redirect("/pricing/", 302);
+        return json({ error: "stripe_error" }, 502);
+      }
+      if (isBrowser(request)) return redirect(data.url, 302);
       return json({ url: data.url });
     }
     if (path === "/api/_site/contact" && method === "POST") {

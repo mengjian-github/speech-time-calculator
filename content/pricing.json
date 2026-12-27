@@ -121,7 +121,7 @@
     },
     {
       "question": "How do I cancel Pro, and when does cancellation take effect?",
-      "answer": "Open the cancellation control in your account and confirm cancellation there. Cancellation takes effect at the end of your current paid billing period, so Pro access continues through the time already paid for. You are not charged for the following renewal period after cancellation takes effect. Cancelling is not itself a refund request; refund terms are in the [Refund Policy](/refund/)."
+      "answer": "Open [Manage subscription](/api/pay/portal) in your account and confirm cancellation there. Cancellation takes effect at the end of your current paid billing period, so Pro access continues through the time already paid for. You are not charged for the following renewal period after cancellation takes effect. Cancelling is not itself a refund request; refund terms are in the [Refund Policy](/refund/)."
     },
     {
       "question": "Can I get a refund after subscribing?",
