@@ -57,7 +57,9 @@ const SAMPLES: Record<string, string> = {
 
 export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
   const [mode, setMode] = useState<"duration" | "budget">("duration");
-  const [text, setText] = useState("");
+  // The tool opens with the toast sample as valid prefilled input, so the
+  // first calculate click succeeds; startOver still clears to empty.
+  const [text, setText] = useState(SAMPLES.toast);
   // Manual override starts empty: the sample's 300 is a placeholder, never a
   // typed value, so the first paste is counted from the script itself.
   const [wordCount, setWordCount] = useState("");
