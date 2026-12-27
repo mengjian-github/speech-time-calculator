@@ -49,8 +49,24 @@ function PlanCards({ section }: { section: PageSection }) {
               <a className="btn btn-primary plan-cta" href="/#tool">
                 Use the free calculator
               </a>
+            ) : index === 1 ? (
+              <a
+                className="btn btn-primary plan-cta"
+                href="/api/pay/checkout?plan=pro"
+                data-shipsite-checkout
+                data-product="pro"
+              >
+                Get Pro — $5/month
+              </a>
             ) : (
-              <p className="plan-cta plan-cta-soon">Pro is coming soon — nothing to buy today.</p>
+              <a
+                className="btn btn-primary plan-cta"
+                href="/api/pay/checkout?plan=pro-annual"
+                data-shipsite-checkout
+                data-product="pro-annual"
+              >
+                Get Pro annual — $49/year
+              </a>
             )}
           </article>
         ))}
