@@ -403,8 +403,8 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
             className="wb-primary primary"
             onClick={calculate}
             data-jtbd-action="calculate"
-            disabled={busy || (mode === "duration" && !ready)}
-            data-ready={mode === "duration" && !ready ? "false" : "true"}
+            disabled={busy}
+            data-ready={ready ? "true" : "false"}
           >
             {mode === "duration"
               ? ready
