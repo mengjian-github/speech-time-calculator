@@ -18,39 +18,38 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the timing works",
       "body": "The calculator combines speaking time and planned pauses, then rounds only the displayed result to the nearest second. Its arithmetic stays visible so you can check the mm:ss figure against your draft.",
       "steps": [
         {
-          "title": "Enter the script or word count",
-          "body": "Paste your spoken text or enter the number of words you expect to say. Live word count gives you a quick check when you edit or paste a revised version."
+          "body": "Paste your spoken text or enter the number of words you expect to say. Live word count gives you a quick check when you edit or paste a revised version.",
+          "title": "Enter the script or word count"
         },
         {
-          "title": "Set your speaking rate and pauses",
-          "body": "Choose a words-per-minute rate that matches your delivery and add the total pause seconds you expect. The rate describes speech, while the pause figure covers planned silence separately."
+          "body": "Choose a words-per-minute rate that matches your delivery and add the total pause seconds you expect. The rate describes speech, while the pause figure covers planned silence separately.",
+          "title": "Set your speaking rate and pauses"
         },
         {
-          "title": "Read the formula and final mm:ss",
-          "body": "Seconds equal words multiplied by 60, divided by words per minute, plus pause seconds. For example, 300 words at 150 WPM takes 120 seconds, or 2:00; 15 extra pause seconds brings it to 2:15."
+          "body": "Seconds equal words multiplied by 60, divided by words per minute, plus pause seconds. For example, 300 words at 150 WPM takes 120 seconds, or 2:00; 15 extra pause seconds brings it to 2:15.",
+          "title": "Read the formula and final mm:ss"
         },
         {
-          "title": "Check rejected entries before trusting a result",
-          "body": "A zero or negative speaking rate, a negative pause value or a non-numeric entry is invalid. Correct that field first rather than relying on an old result left on screen."
+          "body": "A zero or negative speaking rate, a negative pause value or a non-numeric entry is invalid. Correct that field first rather than relying on an old result left on screen.",
+          "title": "Check rejected entries before trusting a result"
         }
-      ]
+      ],
+      "title": "How the timing works"
     },
     {
-      "id": "word-budget-planning",
-      "title": "Plan a target word budget",
       "body": "To work backward by hand, subtract pauses from the target duration in seconds, multiply by your speaking rate and divide by 60. Round down to a whole word so the plan does not overrun on paper.",
+      "id": "word-budget-planning",
       "items": [
         {
-          "title": "A 5 minute speech needs slack",
-          "body": "A five-minute slot includes more than the spoken sentences when applause, a walk to the lectern or a video transition sits inside the same clock. Reserve that time before dividing the remainder into words. For the actual word count, see [how many words is a 5-minute speech](/how-many-words-is-a-5-minute-speech/)."
+          "body": "This tool calculates custom slot lengths and pause allowances for any budget you set. For the full pace-by-pace 5-minute benchmark (600–800 words at typical speaking rates), use the dedicated [5-minute speech word count guide](/how-many-words-is-a-5-minute-speech/) and return here to test your own draft and pauses.",
+          "title": "Five-minute benchmarks live on their own reference page"
         },
         {
-          "title": "Treat the budget as an editing ceiling",
-          "body": "A budget tells you how much text fits the arithmetic, not how many ideas your audience can absorb. If a section carries dense figures or technical names, leave room beneath the calculated ceiling."
+          "body": "A budget tells you how much text fits the arithmetic, not how many ideas your audience can absorb. If a section carries dense figures or technical names, leave room beneath the calculated ceiling.",
+          "title": "Treat the budget as an editing ceiling"
         }
       ],
       "table": {
@@ -87,24 +86,28 @@
             ]
           }
         ]
-      }
+      },
+      "title": "Plan a target word budget"
     },
     {
-      "id": "pace-comparison",
-      "title": "Compare speaking rates",
       "body": "The words to minutes relationship changes with delivery speed, so compare a few plausible rates before settling on one. In this fixed 600-word example, pause time is excluded to show how the average speaking rate alone moves the result.",
+      "id": "pace-comparison",
       "items": [
         {
-          "title": "Slower delivery changes emphasis",
-          "body": "A lower rate often gives listeners time to follow a new argument or read a slide. It is useful for technical briefings where a rush of figures would be harder to retain."
+          "body": "A lower rate often gives listeners time to follow a new argument or read a slide. It is useful for technical briefings where a rush of figures would be harder to retain.",
+          "title": "Slower delivery changes emphasis"
         },
         {
-          "title": "Faster delivery still has limits",
-          "body": "A brisk rate can suit a short social video hook, but rushing every paragraph flattens emphasis. Compare the pace you can sustain clearly, not the shortest time the chart can produce."
+          "body": "A brisk rate can suit a short social video hook, but rushing every paragraph flattens emphasis. Compare the pace you can sustain clearly, not the shortest time the chart can produce.",
+          "title": "Faster delivery still has limits"
         },
         {
-          "title": "Pauses shift the whole chart",
-          "body": "Changing the pause allowance adds the same planned silence at every speaking rate. That separation helps you decide whether an overrun comes from too many words or from time reserved for silence."
+          "body": "Changing the pause allowance adds the same planned silence at every speaking rate. That separation helps you decide whether an overrun comes from too many words or from time reserved for silence.",
+          "title": "Pauses shift the whole chart"
+        },
+        {
+          "body": "Original worked check you can reproduce above: 400 words at 160 WPM equal 400 × 60 ÷ 160 = 150 seconds of speech (2:30). Add 18 seconds of planned pauses and the total is 168 seconds, which rounds to a displayed result of 2:48. Enter 400 words, 160 WPM and 18 pause seconds to verify it directly.",
+          "title": "Worked example: 400 words, 160 WPM, 18 s pause = 2:48"
         }
       ],
       "table": {
@@ -151,78 +154,79 @@
             ]
           }
         ]
-      }
+      },
+      "title": "Compare speaking rates"
     },
     {
-      "id": "paragraph-timecodes",
-      "title": "Use paragraph timecodes",
       "body": "Paragraph-level timecodes place local markers along the calculated timeline, turning one long duration into manageable segment timecodes. Use those markers to check a section with slides, hand off cues to an editor or spot where a rehearsal starts to drift.",
+      "id": "paragraph-timecodes",
       "steps": [
         {
-          "title": "Shape paragraphs around delivery beats",
-          "body": "Keep each paragraph focused on a distinct point or cue rather than joining unrelated ideas into one block. Meaningful divisions make the resulting markers easier to rehearse and revise."
+          "body": "Keep each paragraph focused on a distinct point or cue rather than joining unrelated ideas into one block. Meaningful divisions make the resulting markers easier to rehearse and revise.",
+          "title": "Shape paragraphs around delivery beats"
         },
         {
-          "title": "Rehearse one segment at a time",
-          "body": "Work through a segment from its start marker, notice where you naturally slow down and adjust either the wording or the planned pause allowance before repeating the run."
+          "body": "Work through a segment from its start marker, notice where you naturally slow down and adjust either the wording or the planned pause allowance before repeating the run.",
+          "title": "Rehearse one segment at a time"
         },
         {
-          "title": "Download a time breakdown",
-          "body": "Save the breakdown as a TXT file for a clean script note or as CSV for a spreadsheet. Both downloads happen locally, giving you a portable record without uploading the draft."
+          "body": "Save the breakdown as a TXT file for a clean script note or as CSV for a spreadsheet. Both downloads happen locally, giving you a portable record without uploading the draft.",
+          "title": "Download a time breakdown"
         }
-      ]
+      ],
+      "title": "Use paragraph timecodes"
     },
     {
-      "id": "counting-rules",
-      "title": "Counting and pause rules",
       "body": "Reliable timing starts with a consistent script text. Clean delivery notes and spoken-number conventions before comparing versions, and keep the words you actually intend to say in the text you measure.",
+      "id": "counting-rules",
       "items": [
         {
-          "title": "Remove silent directions",
-          "body": "Bracketed camera notes, slide cues and reminders to yourself should not count as spoken words. Move them outside the measured passage if you will not say them aloud."
+          "body": "Bracketed camera notes, slide cues and reminders to yourself should not count as spoken words. Move them outside the measured passage if you will not say them aloud.",
+          "title": "Remove silent directions"
         },
         {
-          "title": "Expand numbers you read aloud",
-          "body": "A short string of digits can become a long spoken phrase. Write dates, money amounts and measurements in the words you plan to pronounce when preparing a timing draft."
+          "body": "A short string of digits can become a long spoken phrase. Write dates, money amounts and measurements in the words you plan to pronounce when preparing a timing draft.",
+          "title": "Expand numbers you read aloud"
         },
         {
-          "title": "Decide on parenthetical asides",
-          "body": "Keep an aside in the measured text only when it belongs in the spoken version. Otherwise, edit it out so the count reflects the script your audience will hear."
+          "body": "Keep an aside in the measured text only when it belongs in the spoken version. Otherwise, edit it out so the count reflects the script your audience will hear.",
+          "title": "Decide on parenthetical asides"
         },
         {
-          "title": "Use pause seconds deliberately",
-          "body": "Reserve silence for breaths, slide changes or emphasis, then rehearse those beats aloud; [Toastmasters on purposeful pauses](https://www.toastmasters.org/magazine/magazine-issues/2023/aug/power-pauses) explains how pauses give words weight without filling every gap."
+          "body": "Reserve silence for breaths, slide changes or emphasis, then rehearse those beats aloud; [Toastmasters on purposeful pauses](https://www.toastmasters.org/magazine/magazine-issues/2023/aug/power-pauses) explains how pauses give words weight without filling every gap.",
+          "title": "Use pause seconds deliberately"
         }
-      ]
+      ],
+      "title": "Counting and pause rules"
     },
     {
-      "id": "local-and-honest",
-      "title": "Local scripts, clear limits",
       "body": "Speech Time Calculator is an independent site run by its owner. Timing arithmetic runs on your device; read how local storage and optional accounts work in the [Privacy Policy](/privacy/) and [Cookie Policy](/cookies/), or review the [Terms of Service](/terms/) for service boundaries.",
+      "id": "local-and-honest",
       "items": [
         {
-          "title": "No transmission for calculation",
-          "body": "Your draft is processed in the browser for timing, and script text is never included in analytics events. That keeps unreleased talks, client copy and private rehearsal notes on your device."
+          "body": "Your draft is processed in the browser for timing, and script text is never included in analytics events. That keeps unreleased talks, client copy and private rehearsal notes on your device.",
+          "title": "No transmission for calculation"
         },
         {
-          "title": "A planning estimate, not a promise",
-          "body": "Real delivery varies with breath, emphasis, audience response and room acoustics. Rehearse aloud with the final script before treating the estimated duration as a fixed running time."
+          "body": "Real delivery varies with breath, emphasis, audience response and room acoustics. Rehearse aloud with the final script before treating the estimated duration as a fixed running time.",
+          "title": "A planning estimate, not a promise"
         },
         {
-          "title": "Keep the workflow that fits",
-          "body": "For one-off checks, stay with the free browser tool. If you regularly save scripts and compare drafts, you can [review the Pro workflow](/pricing/) or [report a calculation problem](/contact/) with the input and expected result."
+          "body": "For one-off checks, stay with the free browser tool. If you regularly save scripts and compare drafts, you can [review the Pro workflow](/pricing/) or [report a calculation problem](/contact/) with the input and expected result.",
+          "title": "Keep the workflow that fits"
         }
-      ]
+      ],
+      "title": "Local scripts, clear limits"
     },
     {
+      "body": "These answers cover situations where a simple word-count conversion needs practical context.",
       "id": "faq",
-      "title": "Speech timing questions",
-      "body": "These answers cover situations where a simple word-count conversion needs practical context."
+      "title": "Speech timing questions"
     },
     {
+      "body": "Return to the calculator above and use Calculate speech time with your latest draft and pause allowance.",
       "id": "try-again",
-      "title": "Ready to time your script?",
-      "body": "Return to the calculator above and use Calculate speech time with your latest draft and pause allowance."
+      "title": "Ready to time your script?"
     }
   ],
   "faq": [
