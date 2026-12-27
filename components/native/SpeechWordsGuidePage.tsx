@@ -15,6 +15,7 @@ export default function SpeechWordsGuidePage({ content }: { content: PageContent
           {content.faq?.length ? <DocFaq faq={content.faq} /> : null}
           <DocRelated
             links={[
+              { label: "Script Timer", href: "/script-timer/" },
               { label: "Pricing", href: "/pricing/" },
               { label: "Contact", href: "/contact/" },
             ]}

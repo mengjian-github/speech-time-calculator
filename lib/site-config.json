@@ -221,6 +221,17 @@
       "navLabel": "5-Minute Speech Words",
       "lastModified": "2026-12-25",
       "canonical": "/how-many-words-is-a-5-minute-speech/"
+    },
+    {
+      "path": "/script-timer/",
+      "contentKey": "script-timer",
+      "role": "tool_variant",
+      "title": "Script Timer – Word Count and Pauses to Run Time",
+      "description": "Turn a script's word count and planned pauses into an mm:ss run time. Formula, a worked example to check by hand and run times for 250–1,000-word scripts.",
+      "index": true,
+      "navLabel": "Script Timer",
+      "lastModified": "2026-12-27",
+      "canonical": "/script-timer/"
     }
   ],
   "nav": [
@@ -235,6 +246,10 @@
     {
       "label": "5-Minute Speech Words",
       "href": "/how-many-words-is-a-5-minute-speech/"
+    },
+    {
+      "label": "Script Timer",
+      "href": "/script-timer/"
     }
   ],
   "navGroups": [],
@@ -1163,6 +1178,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Script Timer",
+          "href": "/script-timer/"
         }
       ]
     },
