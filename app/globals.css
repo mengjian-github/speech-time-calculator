@@ -536,7 +536,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .wb-primary[aria-disabled="true"],
 .wb-primary[data-ready="false"] {
-  opacity: 0.45;
+  background: var(--accent-deep);
+  color: var(--on-accent);
+  opacity: 1;
   cursor: not-allowed;
 }
 
