@@ -240,7 +240,14 @@ export default {
     const apiUrl = new URL(request.url);
     const isApi = apiUrl.pathname.startsWith("/api/");
     const upstream = isApi
-      ? await handleApi(request, env)
+      ? (request.method === "GET" && apiUrl.pathname.replace(/\/+$/, "") === "/api/auth/config"
+          // handleShipsiteAuth owns /api/auth/config when the broker secrets exist,
+          // and returns null otherwise; answer its not-ready config instead of a 404.
+          ? new Response(JSON.stringify({ sign_in_ready: false, unified_broker: true }), {
+              status: 200,
+              headers: { "Content-Type": "application/json; charset=utf-8" },
+            })
+          : await handleApi(request, env))
       : await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const response = upstream;
     const headers = new Headers(response.headers);
