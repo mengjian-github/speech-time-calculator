@@ -98,6 +98,23 @@
   .ss-stack { display: flex; flex-direction: column; justify-content: flex-start; }
   .ss-stack > * { margin-block: 0; }
   .ss-stack > * + * { margin-block-start: var(--flow-space, var(--ss-related)); }
+  /* Long-form companion to compact clusters. Works both as a full grid
+     row and as an editor sidebar, regardless of optional siblings. */
+  .ss-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+    justify-items: start;
+    align-content: start;
+    text-align: start;
+    row-gap: var(--ss-related);
+    margin-inline: 0;
+  }
+  .ss-detail > * { max-inline-size: 100%; min-inline-size: 0; margin-block: 0; }
+  .ss-detail > :where(p, ol, ul, figcaption) { max-inline-size: min(100%, 68ch); overflow-wrap: anywhere; }
+  .ss-detail > :where(img, video, canvas) { block-size: auto; }
+  .ss-detail > :where(ul, ol) > li + li { margin-block-start: var(--space-xs); }
   .ss-cluster { display: flex; flex-wrap: wrap; gap: var(--gutter, var(--ss-related)); justify-content: var(--cluster-horizontal-alignment, flex-start); align-items: var(--cluster-vertical-alignment, center); }
   .ss-repel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: var(--repel-vertical-alignment, center); gap: var(--gutter, var(--ss-related)); }
   .ss-repel[data-nowrap] { flex-wrap: nowrap; }
@@ -677,7 +694,9 @@
   .ss-primary, .ss-secondary { padding-block: var(--space-3xs); text-align: center; }
   /* A card is a bounded box with room inside its edge (Slowed and Reverb's sign-in card, 2026-12-12, had its text on
      the border); the site's own padding wins. */
-  :where(main) :where(.card, [class$="-card"], [class*="-card "]) { box-sizing: border-box; padding: var(--space-m-l); }
+  /* Illustrations can draw a miniature card with a positioned inline
+     element. An inset there would enlarge the drawing over its label. */
+  :where(main) :where(.card, [class$="-card"], [class*="-card "]):not(:where([aria-hidden="true"] :is(i, span))) { box-sizing: border-box; padding: var(--space-m-l); }
   /* A recipe can change --text on a dark footer after the body computed its color.
      Keep the inherited paint when --text is just the page token (e.g. an inverse theme). */
   :where(:has(> .ss-footer)) { --ss-parent-text: var(--text); }

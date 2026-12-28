@@ -467,16 +467,26 @@ export async function handleApi(request, env) {
       return await handleWebhook(request, env);
     }
     if (path === "/api/pay/plan" && method === "GET") {
+      // sessionFor verifies the hashed session cookie token against an unexpired
+      // shipsite_sessions row; only then is a buyer's own tier returned. A
+      // cookie-free (or unverified) caller gets the free plan and public limits
+      // only, with no buyer identity or private grants.
       const session = await sessionFor(request, env);
-      const tier = await tierFor(env, session?.user_email);
+      const verifiedEmail = session?.user_email ?? null;
+      const tier = verifiedEmail ? await tierFor(env, verifiedEmail) : "free";
+      const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
       return json({
-        tier,
-        ...TIER_LIMITS[tier] ?? TIER_LIMITS.free,
-        plans: {
-          free: { tier: "free", price_usd: 0, limits: TIER_LIMITS.free },
-          pro: { tier: "pro", price_usd_monthly: 5, price_usd_annual: 49, limits: TIER_LIMITS.pro },
-        },
-      });
+        tier: limits.tier,
+        saved_script_limit: limits.saved_script_limit,
+        compare_limit: limits.compare_limit,
+        history_days: limits.history_days,
+        plans: verifiedEmail
+          ? {
+              free: { tier: "free", price_usd: 0, limits: TIER_LIMITS.free },
+              pro: { tier: "pro", price_usd_monthly: 5, price_usd_annual: 49, limits: TIER_LIMITS.pro },
+            }
+          : { free: { tier: "free", price_usd: 0, limits: TIER_LIMITS.free } },
+      }, 200, { "cache-control": "private, no-store" });
     }
     if (path === "/api/pay/portal" && method === "GET") {
       const session = await sessionFor(request, env);

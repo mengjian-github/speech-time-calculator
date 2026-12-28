@@ -1289,3 +1289,12 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
   #tool.workbench .wb-answer-body .wb-downloads { grid-column: 1 }
   #tool.workbench .wb-answer-body .wb-clock { font-size: clamp(2.75rem,4.6vw,4rem); overflow-wrap: anywhere }
 }
+
+/* Post-launch reading measure: keep body and FAQ lines within 45-90 characters. */
+.doc-col > p,
+.doc-col > ul,
+.doc-col > ol,
+.doc-faq,
+.doc-faq dd { max-width: 76ch; }
+.timing-figure { margin: 16px 0; }
+.contact-summary-table { margin-top: 16px; font-size: 0.9rem; }

@@ -143,7 +143,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
           }),
           timecodes: paragraphTimings(text, words, wpmNum, pauseNum),
         });
-        track("task_complete", { mode, kind: "duration" });
+        track("task_complete", { mode, kind: "duration", ...(Object.values(SAMPLES).includes(text) && wordCount.trim() === "" ? { sample: true, demo: true } : {}) });
       } else {
         const targetNum = Number(target);
         if (!Number.isFinite(targetNum) || targetNum <= 0) {
@@ -164,7 +164,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
             words: Math.max(0, budget).toLocaleString("en-US"),
           }),
         });
-        track("task_complete", { mode, kind: "budget" });
+        track("task_complete", { mode, kind: "budget", ...(Object.values(SAMPLES).includes(text) && wordCount.trim() === "" ? { sample: true, demo: true } : {}) });
       }
     } finally {
       setBusy(false);
@@ -197,7 +197,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
 
   function download(kind: "txt" | "csv") {
     if (result.kind !== "duration") return;
-    track("export", { format: kind });
+    track("export", { format: kind, ...(Object.values(SAMPLES).includes(text) && wordCount.trim() === "" ? { sample: true, demo: true } : {}) });
     let body: string;
     if (kind === "csv") {
       const lines = [t.downloadCsvHeader];

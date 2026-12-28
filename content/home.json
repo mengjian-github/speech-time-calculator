@@ -29,7 +29,7 @@
           "title": "Set your speaking rate and pauses"
         },
         {
-          "body": "Seconds equal words multiplied by 60, divided by words per minute, plus pause seconds. For example, 300 words at 150 WPM takes 120 seconds, or 2:00; 15 extra pause seconds brings it to 2:15.",
+          "body": "Seconds equal words multiplied by 60, divided by words per minute, plus pause seconds. For example, 400 words at 160 WPM takes 150 seconds, or 2:30; 15 extra pause seconds brings it to 2:45.",
           "title": "Read the formula and final mm:ss"
         },
         {
