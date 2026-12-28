@@ -112,19 +112,27 @@ export function DocSections({ sections }: { sections: PageSection[] }) {
   );
 }
 
-/** The page's question-and-answer block, plain and in order. */
-export function DocFaq({ faq }: { faq: NonNullable<PageContent["faq"]> }) {
+/** The page's question-and-answer block, plain and in order, with an
+ *  optional aside so the reading column never stands alone on wide screens. */
+export function DocFaq({ faq, aside }: { faq: NonNullable<PageContent["faq"]>; aside?: ReactNode }) {
   return (
-    <section className="doc-section" id="faq">
-      <h2>Frequently asked questions</h2>
-      <dl className="doc-faq">
-        {faq.map((entry) => (
-          <div key={entry.question} className="doc-faq-item">
-            <dt>{entry.question}</dt>
-            <dd>{renderBody(entry.answer)}</dd>
-          </div>
-        ))}
-      </dl>
+    <section className="doc-section" id="faq" data-reading={aside ? "with-aside" : undefined}>
+      <div className="doc-col">
+        <h2>Frequently asked questions</h2>
+        <dl className="doc-faq">
+          {faq.map((entry) => (
+            <div key={entry.question} className="doc-faq-item">
+              <dt>{entry.question}</dt>
+              <dd>{renderBody(entry.answer)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      {aside ? (
+        <aside className="ss-aside" data-reading-aside="card" aria-label="Key points">
+          {aside}
+        </aside>
+      ) : null}
     </section>
   );
 }

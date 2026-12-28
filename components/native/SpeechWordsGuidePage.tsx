@@ -12,7 +12,22 @@ export default function SpeechWordsGuidePage({ content }: { content: PageContent
         <DocShell>
           <DocHeader content={content} />
           <DocSections sections={content.sections} />
-          {content.faq?.length ? <DocFaq faq={content.faq} /> : null}
+          {content.faq?.length ? (
+            <DocFaq
+              faq={content.faq}
+              aside={
+                <div className="ss-aside-card">
+                  <h3>Turn any script into a timed budget</h3>
+                  <p>
+                    Paste your script into the{" "}
+                    <a href="/#tool">speech time calculator</a> and it applies the same
+                    pace-and-pause arithmetic to your own words. The count stays in
+                    your browser.
+                  </p>
+                </div>
+              }
+            />
+          ) : null}
           <DocRelated
             links={[
               { label: "Pricing", href: "/pricing/" },
