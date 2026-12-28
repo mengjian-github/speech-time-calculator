@@ -41,9 +41,7 @@ function PlanCards({ section }: { section: PageSection }) {
           >
             <h3 className="plan-name">{plan.title}</h3>
             <div className="plan-entitlements">
-              {renderBody(plan.body, `plan${index}.`).map((node, i) => (
-                <p key={`e${i}`}>{node}</p>
-              ))}
+              {plan.body ? renderBody(plan.body, `plan${index}.`) : null}
             </div>
             {index === 0 ? (
               <a className="btn btn-primary plan-cta" href="/#tool">
