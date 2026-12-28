@@ -22,7 +22,9 @@ export default function SpeechWordsGuidePage({ content }: { content: PageContent
                     Paste your script into the{" "}
                     <a href="/#tool">speech time calculator</a> and it applies the same
                     pace-and-pause arithmetic to your own words. The count stays in
-                    your browser.
+                    your browser. Working from an AI-generated PDF instead? Our{" "}
+                    <a href="/convert-ai-pdf-to-word/">guide to converting an AI PDF to Word</a>{" "}
+                    covers export, cleanup and timing the finished script.
                   </p>
                 </div>
               }
@@ -30,6 +32,7 @@ export default function SpeechWordsGuidePage({ content }: { content: PageContent
           ) : null}
           <DocRelated
             links={[
+              { label: "Convert AI PDF to Word guide", href: "/convert-ai-pdf-to-word/" },
               { label: "Pricing", href: "/pricing/" },
               { label: "Contact", href: "/contact/" },
             ]}

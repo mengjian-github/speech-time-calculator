@@ -221,6 +221,17 @@
       "navLabel": "5-Minute Speech Words",
       "lastModified": "2026-12-25",
       "canonical": "/how-many-words-is-a-5-minute-speech/"
+    },
+    {
+      "path": "/convert-ai-pdf-to-word/",
+      "contentKey": "convert-ai-pdf-to-word",
+      "role": "guide",
+      "title": "Convert AI PDF to Word: Clean It Up & Check Speech Time",
+      "description": "Turn an AI-generated PDF into an editable Word file, clean up headers and line breaks, then paste your script into a speech time calculator to check timing.",
+      "index": true,
+      "navLabel": "PDF to Word Guide",
+      "lastModified": "2026-12-28",
+      "canonical": "/convert-ai-pdf-to-word/"
     }
   ],
   "nav": [
@@ -1163,6 +1174,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "PDF to Word Guide",
+          "href": "/convert-ai-pdf-to-word/"
         }
       ]
     },

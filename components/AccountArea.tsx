@@ -311,8 +311,10 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
               setRetrying(true);
               try { await refreshAccount(); } finally { setRetrying(false); }
             }}>{words.retrySignIn}</button>
-        ) : account.status === "signed-out" && account.options?.google && ready ? (
-          // Google sign-in is ready: a direct, always visible anchor (the header and the phone menu alike).
+        ) : ready ? (
+          // Sign-in is ready: a direct, always visible anchor (the header and the phone menu alike),
+          // regardless of options — /api/auth/google/start works via the unified broker; the one-tap
+          // client id is only needed inside the ContinueHere modal, which keeps its own options guard.
           <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.signIn}</a>
         ) : account.status === "signed-out" && account.options ? <ContinueHere here={here} options={account.options} googleReady={ready} words={words}/> : <button type="button" disabled data-shipsite-google-login="true" onClick={loginStarted} style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
