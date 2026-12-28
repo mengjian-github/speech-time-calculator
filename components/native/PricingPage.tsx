@@ -32,7 +32,7 @@ function PlanCards({ section }: { section: PageSection }) {
   return (
     <section className="doc-section plans-section" id={section.id}>
       <h2>{section.title}</h2>
-      {section.body ? <p className="plans-lede">{renderBody(section.body)}</p> : null}
+      {section.body ? <div className="plans-lede">{renderBody(section.body)}</div> : null}
       <div className="plan-grid">
         {plans.map((plan, index) => (
           <article
@@ -88,7 +88,7 @@ function PlanTable({ section }: { section: PageSection }) {
   return (
     <section className="doc-section" id={section.id}>
       <h2>{section.title}</h2>
-      {section.body ? <p className="doc-body">{renderBody(section.body)}</p> : null}
+      {section.body ? <div className="doc-body">{renderBody(section.body)}</div> : null}
       {table.lastCheckedAt ? (
         <p className="table-checked">
           <time dateTime={table.lastCheckedAt}>Checked {table.lastCheckedAt}</time>

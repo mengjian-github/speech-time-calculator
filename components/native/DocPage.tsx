@@ -143,7 +143,7 @@ export function DocHeader({
     <header className="doc-header">
       <h1>{content.h1}</h1>
       {content.description ? <p className="doc-description">{content.description}</p> : null}
-      {content.heroText ? <p className="doc-lede">{renderBody(content.heroText)}</p> : null}
+      {content.heroText ? <div className="doc-lede">{renderBody(content.heroText)}</div> : null}
       {content.lastCheckedAt && checkedLabel ? (
         <p className="doc-checked">
           {checkedLabel}: <time dateTime={content.lastCheckedAt}>{content.lastCheckedAt}</time>
