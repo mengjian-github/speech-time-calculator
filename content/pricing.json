@@ -1,6 +1,6 @@
 {
   "title": "Pricing – Speech Time Calculator Pro",
-  "description": "Compare Free and Pro plans for Speech Time Calculator. Pro adds saved scripts, multi-script comparison and rehearsal history from $5/month.",
+  "description": "Compare Free and Pro plans for Speech Time Calculator. Pro adds saved scripts, multi-script comparison and rehearsal history on a paid plan.",
   "h1": "Speech Time Calculator Pro pricing",
   "heroText": "Free suits anyone who wants instant browser timing without an account. Pro is for speakers, voiceover creators and coaches who revisit drafts, compare delivery options and want rehearsal records kept with their account.",
   "ctas": [
@@ -26,7 +26,7 @@
           "body": "Browser speech-time calculations with no stated cap on usage; adjustable rate and pauses, live word count, mm:ss result, paragraph timecodes, TXT/CSV downloads and a rehearsal stopwatch. Keeps up to 3 scripts in this browser; no account needed. No subscription to cancel; see the [Terms](/terms/)."
         },
         {
-          "title": "Pro — $5/month",
+          "title": "Pro",
           "body": "Most popular. Never lose a rehearsal: scripts and stopwatch results stay in your account, with automatic per-script pace history. Up to 50 local scripts, 50 synced scripts, 5 scripts compared per view and 365 days of history. Cancel in your account, effective at the period's end; [refund rules](/refund/) and [Terms](/terms/) apply."
         },
         {
@@ -106,7 +106,37 @@
     {
       "id": "trust",
       "title": "Checkout and payment methods",
-      "body": "Payment connects before launch. When it does, checkout runs through Stripe-hosted checkout with card, Apple Pay, Google Pay or Link, and tax, when applicable, is stated there before you confirm. Until then nothing on this page can be bought."
+      "body": "Payment connects before launch. When it does, checkout runs through Stripe-hosted checkout with card, Apple Pay, Google Pay or Link, and tax, when applicable, is stated there before you confirm. Until then nothing on this page can be bought.",
+      "table": {
+        "caption": "What happens at checkout",
+        "columns": ["Step", "What happens"],
+        "rows": [
+          {
+            "cells": [
+              "Choose a plan",
+              "Press the plan's call to action above — monthly Pro or yearly Pro."
+            ]
+          },
+          {
+            "cells": [
+              "Hosted checkout",
+              "You pay on Stripe's own checkout page by card, Apple Pay, Google Pay or Link."
+            ]
+          },
+          {
+            "cells": [
+              "Before you confirm",
+              "The charge and any applicable tax are stated on that page first."
+            ]
+          },
+          {
+            "cells": [
+              "After payment",
+              "Pro features open on this site and the subscription renews for the same period until you cancel."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "faq",
