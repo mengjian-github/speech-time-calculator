@@ -46,10 +46,10 @@ export function stripeObjectMetadata(env, { orderId, tierId, interval }) {
   return meta;
 }
 
-async function readPrice(env, priceId) {
+export async function readPrice(env, priceId) {
   if (!priceId || !stripeSecretKey(env)) return null;
   const { status, data } = await stripeApi(env, `prices/${priceId}`, { method: "GET" });
-  if (status !== 200 || !data) return null;
+  if (status !== 200 || !data || data.object !== "price") return null;
   const amount = typeof data.unit_amount === "number" ? data.unit_amount : null;
   const currency = typeof data.currency === "string" ? data.currency.toLowerCase() : "";
   const interval = data.recurring?.interval === "month" ? "monthly" : data.recurring?.interval === "year" ? "annual" : "";
@@ -195,38 +195,90 @@ export async function fulfillStripeEvent(event, env) {
     const customerId = typeof obj.customer === "string" ? obj.customer : null;
     const subscriptionId = typeof obj.id === "string" ? obj.id : null;
     const priceId = obj.items?.data?.[0]?.price?.id ?? "";
+    const ackToken = subscriptionId || orderId || customerId || "";
+    // A subscription event must run in the environment its checkout ran in:
+    // preview takes test events, production live ones. Mismatch: no side effects.
+    const expectLive = env?.SHIPSITE_ENVIRONMENT === "production";
+    if (obj.livemode !== expectLive) return { received: true };
+    // Verify the price before granting: tierForPrice must resolve to a
+    // configured STRIPE_PRICE_PRO_* tier, or meta.shipsite_tier_id must be
+    // present (and consistent with the configured/read price). Offline tests
+    // with no Stripe key fall back to tierForPrice + metadata.
+    const configuredTier = tierForPrice(env, priceId);
+    const metaTier = typeof meta.shipsite_tier_id === "string" ? meta.shipsite_tier_id.trim() : "";
     const priceTier = await readPrice(env, priceId);
-    const tier = priceTier?.tierId || meta.shipsite_tier_id || tierForPrice(env, priceId) || "pro";
-    const interval = priceTier?.interval || (meta.shipsite_interval === "annual" ? "annual" : meta.shipsite_interval === "monthly" ? "monthly" : "");
-    const email =
+    const priceMetaTier = priceTier?.tierId || "";
+    if ((configuredTier && metaTier && configuredTier !== metaTier) ||
+        (priceMetaTier && ((configuredTier && priceMetaTier !== configuredTier) || (metaTier && priceMetaTier !== metaTier)))) {
+      await noteProcessed(`subscription_tiermismatch:${ackToken}`);
+      return { received: true };
+    }
+    const tier = configuredTier || metaTier;
+    if (!tier) {
+      await noteProcessed(`subscription_unpriced:${ackToken}`);
+      return { received: true };
+    }
+    // A trial is not a payment: only an active subscription grants Pro.
+    // A trialing subscription is recorded as trialing, preserving the trial
+    // period; the first paid cycle arrives as invoice.paid (subscription_cycle).
+    const status = obj.status === "active" ? "active" : obj.status === "trialing" ? "trialing" : "";
+    if (!status) {
+      await noteProcessed(`subscription_status:${ackToken}`);
+      return { received: true };
+    }
+    // Verify the local order before granting: an updated event with an order id
+    // our checkout never created must not invent an entitlement from scratch.
+    if (orderId) {
+      const localOrder = await db.prepare("SELECT id FROM orders WHERE id = ?").bind(orderId).first();
+      if (!localOrder && type === "customer.subscription.updated") {
+        await noteProcessed(`subscription_no_order:${ackToken}`);
+        return { received: true };
+      }
+    }
+    let email =
       (typeof obj.metadata?.email === "string" && obj.metadata.email) ||
       (typeof obj.customer_email === "string" && obj.customer_email) ||
       (customerId ? await emailForCustomer(db, customerId) : "") ||
       "";
-    const active = obj.status === "active" || obj.status === "trialing";
+    if (!email && orderId) {
+      // The checkout session created this order with the buyer's email; the
+      // subscription event may not carry it. Take it from the local row only —
+      // never invent an entitlement for an unknown buyer.
+      try {
+        const row = await db.prepare("SELECT email FROM orders WHERE id = ?").bind(orderId).first();
+        if (row && typeof row.email === "string" && row.email.trim()) email = row.email.trim();
+      } catch { /* order lookup failed; grant below stays blocked on empty email */ }
+    }
     const periodEnd = typeof obj.current_period_end === "number"
       ? new Date(obj.current_period_end * 1000).toISOString()
       : new Date(Date.now() + 30 * 86400000).toISOString();
-    if (email) {
-      await db
-        .prepare("INSERT INTO plans (email, tier, status, current_period_end) VALUES (?, ?, ?, ?) ON CONFLICT(email) DO UPDATE SET tier = excluded.tier, status = excluded.status, current_period_end = excluded.current_period_end")
-        .bind(email, tier, active ? "active" : "canceled", periodEnd)
-        .run();
-    }
+    // Write order: order row, then the entitlement, then the processed-event
+    // row — each awaited, so a failure throws and Stripe retries whole.
     if (orderId) {
       await upsertOrder({
         email: email || undefined,
         plan: tier,
-        status: active ? "paid" : "pending",
+        status: status === "active" ? "paid" : "trialing",
         stripe_customer_id: customerId ?? undefined,
         created_at: nowIso,
-        interval: interval || undefined,
+        interval: priceTier?.interval || undefined,
         amount_usd: priceTier?.amount != null ? priceTier.amount / 100 : undefined,
         currency: priceTier?.currency || undefined,
         livemode: obj.livemode === true ? 1 : 0,
       });
+      // Order rows keep the subscription id so renewal/cancel events can find
+      // the buyer without scanning a Stripe customer list.
+      if (subscriptionId) {
+        await db.prepare("UPDATE orders SET stripe_subscription_id = ? WHERE id = ?").bind(subscriptionId, orderId).run();
+      }
     }
-    await noteProcessed(`subscription:${subscriptionId || orderId || customerId || ""}`);
+    if (email) {
+      await db
+        .prepare("INSERT INTO plans (email, tier, status, current_period_end) VALUES (?, ?, ?, ?) ON CONFLICT(email) DO UPDATE SET tier = excluded.tier, status = excluded.status, current_period_end = excluded.current_period_end")
+        .bind(email, tier, status, periodEnd)
+        .run();
+    }
+    await noteProcessed(`subscription:${ackToken}`);
     return { received: true };
   }
 
@@ -327,24 +379,31 @@ export async function fulfillStripeEvent(event, env) {
   return { received: true };
 }
 
-async function emailForCustomer(db, customerId) {
-  if (!customerId) return "";
+/** Every distinct non-empty email the local orders record for this customer. */
+async function distinctEmailsFor(db, column, value) {
+  if (!value) return [];
   try {
-    const row = await db.prepare("SELECT email FROM orders WHERE stripe_customer_id = ? ORDER BY created_at DESC LIMIT 1").bind(customerId).first();
-    return typeof row?.email === "string" ? row.email : "";
+    const { results } = await db.prepare(`SELECT email FROM orders WHERE ${column} = ?`).bind(value).all();
+    const emails = new Set();
+    for (const row of results ?? []) {
+      if (typeof row?.email === "string" && row.email.trim()) emails.add(row.email.trim().toLowerCase());
+    }
+    return [...emails];
   } catch {
-    return "";
+    return [];
   }
 }
 
+/** An email only when exactly one distinct email matches: ambiguous ownership
+ *  never grants access (owner-accounts.md, webhook fulfillment). */
+async function emailForCustomer(db, customerId) {
+  const emails = await distinctEmailsFor(db, "stripe_customer_id", customerId);
+  return emails.length === 1 ? emails[0] : "";
+}
+
 async function emailForSubscription(db, subscriptionId) {
-  if (!subscriptionId) return "";
-  try {
-    const row = await db.prepare("SELECT email FROM orders WHERE stripe_subscription_id = ? ORDER BY created_at DESC LIMIT 1").bind(subscriptionId).first();
-    return typeof row?.email === "string" ? row.email : "";
-  } catch {
-    return "";
-  }
+  const emails = await distinctEmailsFor(db, "stripe_subscription_id", subscriptionId);
+  return emails.length === 1 ? emails[0] : "";
 }
 
 // Server-side calls (price reads, subscription lookups) use the live keys in

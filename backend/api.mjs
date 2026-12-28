@@ -12,7 +12,7 @@
 // the signed webhook, /api/pay/relay and the return path, deduped across all
 // three; worker.mjs mounts the relay with the same function, re-exported here.
 export { fulfillStripeEvent } from "./stripe.mjs";
-import { stripeApi as stripeApiShared } from "./stripe.mjs";
+import { stripeApi as stripeApiShared, readPrice, fulfillStripeEvent } from "./stripe.mjs";
 
 // Tiers the site sells (pricing contract). The checkout charges these.
 const TIER_LIMITS = {
@@ -55,7 +55,8 @@ async function stripeApi(env, path, params = {}, method = "POST") {
       ? env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY
       : env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY;
   const body = new URLSearchParams(params);
-  const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+  const base = typeof env.STRIPE_API_BASE === "string" && env.STRIPE_API_BASE ? env.STRIPE_API_BASE : "https://api.stripe.com/v1";
+  const response = await fetch(`${base}/${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${sk}`,
@@ -195,6 +196,18 @@ async function handleCheckout(request, env) {
   // price (the offline acceptance fixture maps pro-annual -> price_pro_year_49).
   const priceId = isAnnual ? env.STRIPE_PRICE_PRO_ANNUAL : env.STRIPE_PRICE_PRO_MONTHLY;
   if (!priceId) return json({ error: "missing_price", plan: isAnnual ? "pro-annual" : "pro" }, 503);
+  // The configured price must resolve on the provider (its metadata carries
+  // shipsite_tier_id) before we open a checkout session; otherwise nothing is
+  // chargeable and the caller gets missing_price, not a provider session.
+  let price = null;
+  try {
+    price = await readPrice(env, priceId);
+  } catch {
+    // An unreachable or unauthenticated provider is still "no chargeable price":
+    // refuse here instead of opening a session that cannot be verified.
+    price = null;
+  }
+  if (!price) return json({ error: "missing_price", plan: isAnnual ? "pro-annual" : "pro" }, 503);
   const origin = url.origin;
   const customer = await stripeCustomerId(env, session.user_email);
   const orderId = "ord_" + [...crypto.getRandomValues(new Uint8Array(8))]
@@ -241,11 +254,25 @@ async function handleCheckout(request, env) {
 async function handleReturn(request, env) {
   const url = new URL(request.url);
   const sessionId = url.searchParams.get("session_id");
+  const session = await sessionFor(request, env).catch(() => null);
   if (sessionId && stripeReady(env)) {
     const { data } = await stripeApi(env, `checkout/sessions/${sessionId}`, {}, "GET");
-    if (data?.payment_status === "paid" || data?.status === "complete") {
-      // Same shared, deduped fulfillment as the signed webhook; the event id is
-      // derived from the checkout session so a webhook retry stays idempotent.
+    const meta = data?.metadata && typeof data.metadata === "object" ? data.metadata : {};
+    const returnOrderId = typeof meta.order_id === "string" ? meta.order_id : "";
+    const returnEmail = String(data?.customer_details?.email || data?.customer_email || "").toLowerCase();
+    const expectLive = env.SHIPSITE_ENVIRONMENT === "production";
+    const projectOk = !meta.shipsite_project_id || meta.shipsite_project_id === env.SHIPSITE_PROJECT_ID;
+    const localOrder = returnOrderId
+      ? await env.DB.prepare("SELECT id, email, plan FROM orders WHERE id = ?").bind(returnOrderId).first()
+      : null;
+    const buyerOk =
+      localOrder &&
+      returnEmail &&
+      String(localOrder.email).toLowerCase() === returnEmail &&
+      (!session?.user_email || String(session.user_email).toLowerCase() === returnEmail);
+    // A completed session can still be unpaid: require payment_status=paid and
+    // match environment, project, local order and buyer before granting access.
+    if (data?.payment_status === "paid" && data?.livemode === expectLive && projectOk && buyerOk) {
       await fulfillStripeEvent(
         { id: `evt_return_${sessionId}`, type: "checkout.session.completed", data: { object: data } },
         env

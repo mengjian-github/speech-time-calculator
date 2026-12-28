@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-28 · QA keeps finding: commerce:google-sign-in: Sign in with Google did not reach Google (at /); the click received HTTP 302 from the sign-in start route; the separate /api/auth/google/start probe said status 200 — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_5b42e762-7c2)
 - 2026-12-26 · QA keeps finding: route-1:jtbd-e2e-failed:calculate:speech-time-calculator:tool-default-input-error:speech-time-calculator:the example the tool opens with (wpm, pause-seconds) ends in an error on the first click; make th — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_a52ac79d-418-infra-qa)
 - 2026-12-26 · QA keeps finding: build-gate:/:tool-sample-regressed:speech-time-calculator/pause-added: the previous version passed this acceptance sample and this build fails it (contains: expected output to include 02:15; saw: Estima — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_eb482df0-0e4-infra-qa)
 

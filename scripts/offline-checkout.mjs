@@ -27,8 +27,8 @@ const PORT = Number(ownArg("--port", process.env.DEV_WORKER_PORT || 8917));
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const PROJECT_ID = process.env.SHIPSITE_PROJECT_ID || "prj_offline_0000";
 const STRIPE_TEST_KEY = "sk_test_offline_no_network";
-const MOCK_PORT = 44990 + (process.pid % 100);
-const MOCK_BASE = `http://127.0.0.1:${MOCK_PORT}`;
+let MOCK_PORT = 44990 + (process.pid % 100);
+let MOCK_BASE = `http://127.0.0.1:${MOCK_PORT}`;
 const MOCK_LOG = resolve(root, ".cache/offline-checkout-mock.jsonl");
 
 const PRICE_IDS = { pro: "price_pro_month_5", "pro-annual": "price_pro_year_49" };
@@ -55,6 +55,26 @@ const provider = createServer((req, res) => {
     const entry = { method: req.method, path: req.url, body: parsed };
     captured.push(entry);
     appendFileSync(MOCK_LOG, JSON.stringify(entry) + "\n");
+    const priceMatch = req.method === "GET" ? req.url?.match(/\/prices\/([^?]+)/) : null;
+    if (priceMatch) {
+      const priceId = decodeURIComponent(priceMatch[1]);
+      if (priceId === PRICE_IDS.pro || priceId === PRICE_IDS["pro-annual"]) {
+        const isAnnual = priceId === PRICE_IDS["pro-annual"];
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify({
+          id: priceId,
+          object: "price",
+          unit_amount: isAnnual ? 4900 : 500,
+          currency: "usd",
+          recurring: { interval: isAnnual ? "year" : "month" },
+          metadata: { shipsite_tier_id: "pro", shipsite_project_id: PROJECT_ID },
+        }));
+        return;
+      }
+      res.writeHead(404, { "content-type": "application/json" });
+      res.end(JSON.stringify({ error: { message: "No such price", type: "invalid_request_error" } }));
+      return;
+    }
     const reply =
       req.url?.includes("checkout/sessions")
         ? { id: "cs_test_mock", object: "checkout.session", url: `${MOCK_BASE}/mock-hosted-checkout` }
@@ -63,6 +83,18 @@ const provider = createServer((req, res) => {
     res.end(JSON.stringify(reply));
   });
 });
+// A shared runner holds arbitrary listeners; a fixed MOCK_PORT in that range
+// collides (EADDRINUSE). Bind an ephemeral port and read the one the OS gave.
+let assignedPort = null;
+function listenProvider() {
+  return new Promise((resolveListen, rejectListen) => {
+    provider.once("error", rejectListen);
+    provider.listen(0, "127.0.0.1", () => {
+      assignedPort = provider.address().port;
+      resolveListen(assignedPort);
+    });
+  });
+}
 
 function devVarsText(withMonthlyPrice) {
   const vars = [
@@ -79,9 +111,23 @@ function devVarsText(withMonthlyPrice) {
 // through .dev.vars instead (unlinked on stop).
 function startDev(withMonthlyPrice) {
   writeFileSync(resolve(root, ".dev.vars"), devVarsText(withMonthlyPrice));
+  // .dev.vars does not override vars declared in wrangler.toml [env.preview]
+  // (the deployed price ids and provider base), so the fixtures travel as
+  // --var overrides: those beat config vars. A deliberately empty value makes
+  // the var falsy, which is how the missing-price rejection is exercised.
+  // Only the harness's own offline test key is used here, never a real secret.
+  const varArgs = [
+    "--var", `STRIPE_API_BASE=${MOCK_BASE}/v1`,
+    "--var", `PAYMENT_TEST_SECRET_KEY=${STRIPE_TEST_KEY}`,
+    "--var", `PAYMENT_SECRET_KEY=${STRIPE_TEST_KEY}`,
+    "--var", `STRIPE_PRICE_PRO_ANNUAL=${PRICE_IDS["pro-annual"]}`,
+    "--var", `STRIPE_PRICE_PRO_MONTHLY=${withMonthlyPrice ? PRICE_IDS.pro : "price_offline_missing"}`,
+    "--var", `SHIPSITE_PROJECT_ID=${PROJECT_ID}`,
+    "--var", "SHIPSITE_ENVIRONMENT=preview",
+  ];
   return spawn(
     "npx",
-    ["wrangler", "dev", "--port", String(PORT), "--local", "--config", "wrangler.toml", "--env", "preview"],
+    ["wrangler", "dev", "--port", String(PORT), "--local", "--config", "wrangler.toml", "--env", "preview", ...varArgs],
     {
       cwd: root,
       detached: true,
@@ -136,7 +182,8 @@ async function main() {
   mkdirSync(resolve(root, "dist"), { recursive: true });
   mkdirSync(resolve(root, ".cache"), { recursive: true });
   clearCaptured();
-  await new Promise((ok) => provider.listen(MOCK_PORT, "127.0.0.1", ok));
+  MOCK_PORT = await listenProvider();
+  MOCK_BASE = `http://127.0.0.1:${MOCK_PORT}`;
 
   const results = [];
   const expect = (name, actual, wanted) =>
