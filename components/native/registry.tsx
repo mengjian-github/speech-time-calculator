@@ -12,6 +12,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import SpeechWordsGuidePage from "./SpeechWordsGuidePage";
+import ConvertAiPdfGuidePage from "./ConvertAiPdfGuidePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -24,6 +25,7 @@ export type NativeRouteProps = {
 };
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+  "/convert-ai-pdf-to-word/": ConvertAiPdfGuidePage,
   "/": HomePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
