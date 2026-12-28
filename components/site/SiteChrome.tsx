@@ -103,6 +103,11 @@ export function SiteHeader({
               </a>
             );
           })}
+          {menuOpen ? (
+            <div className="header-nav-account">
+              <AccountArea layout="list" />
+            </div>
+          ) : null}
         </nav>
 
         <div className="header-account">

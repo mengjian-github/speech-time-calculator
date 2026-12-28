@@ -231,10 +231,6 @@ async function handleCheckout(request, env) {
     "subscription_data[metadata][shipsite_tier_id]": "pro",
     "subscription_data[metadata][shipsite_interval]": interval,
     "subscription_data[metadata][email]": session.user_email,
-    "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
-    "payment_intent_data[metadata][order_id]": orderId,
-    "payment_intent_data[metadata][shipsite_tier_id]": "pro",
-    "payment_intent_data[metadata][shipsite_interval]": interval,
   };
   if (customer) params.customer = customer;
   else params.customer_email = session.user_email;
