@@ -2,7 +2,7 @@
   "title": "How Many Words Is a 5-Minute Speech? Word Count by Pace",
   "description": "A 5-minute speech is 600–800 words depending on pace: 750 words at 150 WPM. See the math, how pauses cut the budget, and test your script in the calculator.",
   "h1": "How Many Words Is a 5-Minute Speech?",
-  "heroText": "The answer is a band, not one number: it is set by the words per minute you actually speak, and every pause you plan cuts it down. Below is the arithmetic, a table for every length from 1 to 10 minutes, and the way pauses quietly shave words off that budget.",
+  "heroText": "For five minutes of uninterrupted speaking, plan on 600 words at 120 words per minute, 700 at 140 or 800 at 160. At 150 words per minute with thirty seconds of pauses, aim for no more than 675 spoken words. Your own rehearsal is the best way to choose among those figures.",
   "ctas": [
     {
       "label": "Time your script now",
@@ -13,22 +13,22 @@
   "sections": [
     {
       "id": "the-answer",
-      "title": "The answer, as plain arithmetic",
-      "body": "The word count of a timed speech comes from one piece of multiplication, not from a survey or a rule of thumb:\n\n**5 minutes × 150 words per minute = 750 words**\n\nThat 150 WPM figure is a working average for prepared delivery — the pace most speakers settle into when reading or reciting a script they have rehearsed. Because real people range from deliberate to brisk, the useful answer is a band, and every point of the band is the same multiplication with a different rate:\n\n- **120 WPM (slow, formal, ceremonial):** 5 × 120 = **600 words**\n- **150 WPM (average prepared delivery):** 5 × 150 = **750 words**\n- **160 WPM (brisk, conversational):** 5 × 160 = **800 words**\n\nSo when someone asks how many words a 5-minute speech is, the honest reply is a range of roughly **600–800 words**, with 750 as the planning middle. The same three-way multiplication works for any rate you like: pick your words per minute, multiply by 5. The question is never really \"how many words fit in five minutes\" but \"how many words fit in five minutes at the pace you actually speak\" — which is why the rest of this page shows you how to find your own rate instead of trusting an average.",
+      "title": "Choose a count that matches your delivery",
+      "body": "How many words is a 5-minute speech at your usual pace? Multiply your words per minute by five if all five minutes are available for speech. If you have to wait for a slide, introduce an activity or leave room for a response, subtract those seconds before multiplying. Each minute of a five-minute talk represents a fifth of the whole slot, so even a short interruption can change the draft you need.",
       "items": [
         {
-          "title": "Why the average matters less than your pace",
-          "body": "Two speakers given the same 750-word script will not take the same five minutes. A slow, pause-heavy wedding toast can run a minute over what a podcast host delivers without breathing hard. The average is where planning starts; your measured pace is where planning should end. The [rehearsal stopwatch](/#tool) on this site measures your real rate from a timed read, and the [calculator](/#tool) then turns your drafts into times using that number instead of a generic one."
+          "title": "Find your rate with a minute of real material",
+          "body": "Read an excerpt at the pace you expect to use in the room. Start a timer when you begin speaking. Stop after a minute and count only the words you actually reached. If you got through 132, your uninterrupted allowance at that pace would be 660 words. Enter that rate in the [calculator](/#tool) to see what happens when you reserve time for a question."
         },
         {
-          "title": "What changes the number before you speak a word",
-          "body": "Three things move the budget inside that 600–800 band: how formal the occasion is (formal settings push speakers toward the slow end), how much of the script is dense information versus familiar storytelling (dense content reads slower), and how much of the slot you plan to give away to pauses, audience reaction or walking to and from the lectern. The first two are judgment calls. The third is arithmetic you can do exactly, and it is where most estimates quietly go wrong — so it gets its own worked example below."
+          "title": "Distinguish a target from a hard stop",
+          "body": "If a teacher asks for a speech of about five minutes, check whether a range is acceptable. If a stage manager will cut the microphone at five minutes, plan an earlier finish. At 140 words per minute, a target of four minutes forty seconds allows about 653 words before extra pauses. Keep the last twenty seconds as margin instead of filling them on the first draft."
         }
       ]
     },
     {
       "id": "conversion-table",
-      "title": "Word counts for speeches from 1 to 10 minutes",
+      "title": "Read the table as uninterrupted speaking time",
       "table": {
         "caption": "Word counts by slot length and pace",
         "columns": [
@@ -120,60 +120,185 @@
           }
         ]
       },
-      "body": "Every figure in the table beside this text is the same reproducible multiplication as the headline answer — minutes × words per minute — shown at three common rates. Find your slot length, read across at the pace that matches you, and you have a first-draft word budget.\n\nA few reading notes so the table does not mislead you. The rows are linear — double the minutes, double the words — because speaking pace does not change with slot length; a speaker who runs 140 WPM in a two-minute toast runs roughly 140 WPM in a ten-minute keynote. And the columns assume a straight read: no pause seconds subtracted, no applause, no questions taken mid-slot. Treat each figure as the ceiling for pure spoken content. The next section shows what happens to the 5-minute row once you budget real pauses, and the pattern applies to every row above."
+      "body": "The five-minute row is the quickest place to start. Read across it to compare 600, 700 and 800 words, then use the other rows to divide a talk into parts. A two-minute example at 140 words per minute takes 280 words. An introduction of one minute at the same pace takes another 140. Two remaining minutes give you 280 words for the explanation and close if there are no pauses.\n\nHow many words is a 5-minute speech at 150 words per minute? That pace lies halfway between the 140 and 160 columns. Halfway between 700 and 800 is 750 words. The same reasoning works for 130 words per minute. Halfway between 600 and 700 gives 650. These numbers describe the amount of speech possible at a steady pace, with no reserved time away from the script.",
+      "items": [
+        {
+          "title": "Check a draft that already exists",
+          "body": "Suppose you have 720 words and no room to speak beyond five minutes. Divide 720 by five. You need an average of 144 words per minute across the full slot. Reserve thirty seconds for a visual and you have four and a half minutes of speech left. The required pace rises to 160 words per minute. Try a short passage aloud at that rate before accepting it."
+        },
+        {
+          "title": "Identify the source of the range",
+          "body": "A recommendation of 600 words assumes the same slot as a recommendation of 800. The difference is forty spoken words every minute for five minutes. Numbers, unfamiliar names and invitations for an audience response may make the faster pace hard to sustain. Choose a column after trying the actual wording instead of treating the upper end as a writing target."
+        }
+      ]
     },
     {
       "id": "pause-example",
-      "title": "Worked example: what 30 seconds of pauses costs a 5-minute speech",
-      "body": "This site counts pauses as seconds removed from speaking time, using a formula stated openly on the [rules page](/#how-it-works): a pause second is a second in which no words are spoken, so it is subtracted from the slot before the rate is applied. Here is the calculation end to end, exactly as the tool performs it.**Read that against the table above.** At 150 WPM with no pauses, the 5-minute row budgets 750 words. Thirty seconds of planned silence cuts that to 675 — a loss of 75 words, a full paragraph and a half. Every pause second costs you 2.5 words at this rate. Generic answers ignore this entirely, which is why scripts built to the plain word-count answer run over: the words fit the clock on paper, then the speaker adds pauses on top of them, and the clock disagrees.\n\nThe example is fully editable in practice. Change any input and the same formula re-runs: 60 seconds of pauses at the same rate drops the budget to floor((300 − 60) × 150 ÷ 60) = 600 words, the entire slow-pace row. A slower 120 WPM speaker with the same 30 seconds of pauses gets floor((300 − 30) × 120 ÷ 60) = 540 words. You can reproduce every one of these in the [calculator](/#tool) by entering the word count, setting your rate and typing your pause seconds — the result appears as mm:ss the moment the inputs change, and the reverse mode converts a target time back into a word budget with the pauses already priced in. To apply your own rate and pause presets to a fixed slot with a full script loaded and timed section by section, use the [Script timer](/script-timer/).",
+      "title": "Reserve thirty seconds and see what changes",
+      "body": "How many words is a 5-minute speech with thirty seconds set aside? Five minutes is 300 seconds. Subtract 30 and divide the remaining 270 by 60 to get 4.5 minutes. At 120 words per minute that gives 540 words. At 140 the result is 630, at 150 it is 675 and at 160 it is 720. The [rules page](/#how-it-works) explains the clock calculation. Use the [calculator](/#tool) with your own allowance. To apply your own rate and pause presets to a fixed slot with a full script loaded and timed section by section, use the [Script timer](/script-timer/).",
       "items": [
         {
-          "title": "The arithmetic, exactly as the tool performs it",
-          "body": "**The arithmetic.**\n\n1. Convert the slot to seconds: 5:00 = 300 seconds.\n2. Subtract the pauses: 300 − 30 = 270 seconds of actual speaking.\n3. Apply the rate: 270 seconds × (150 words ÷ 60 seconds) = 270 × 2.5 = 675 words.\n4. The tool floors the result: floor((300 − 30) × 150 ÷ 60) = **675 words**."
+          "title": "Half a minute",
+          "body": "At 140 words per minute, thirty seconds of silence use the same time as seventy spoken words."
+        },
+        {
+          "title": "Make a pause plan",
+          "body": "A speaker might use ten seconds to let an audience examine a photograph, eight to wait after a question and twelve to demonstrate a movement. Those three waits use thirty seconds. At 150 words per minute the difference between speaking for five minutes and four and a half is seventy-five words. Removing one short anecdote might recover that time without forcing a rushed explanation."
+        },
+        {
+          "title": "Account for spoken directions",
+          "body": "Saying “Look at the top left corner of the image” consumes part of the word budget. The silent interval while people find it belongs in the pause allowance. Keep both when they are necessary. When you measure your pace from a rehearsal that already includes the silent interval, avoid adding that same pause again to the estimate."
+        },
+        {
+          "title": "Round down when planning a script",
+          "body": "Fifteen seconds reserved at 150 words per minute leaves 285 seconds. Multiply 285 by 150 and divide by 60 to get 712.5. Use a whole-word allowance of 712. A half-word difference is tiny. The larger uncertainty is how long you will hold the room after a question or how often you will look up from the page."
         }
       ]
     },
     {
       "id": "real-runs",
-      "title": "Why a real run differs from the arithmetic",
-      "body": "The formula is exact; the world it describes is not. Arithmetic tells you how long 675 words take at 150 WPM on a clean read. It cannot tell you how the run actually goes, and four gaps between the two show up in nearly every live delivery.\n\n**Rehearse with a stopwatch.** The single highest-value habit costs one run-through: read the finished script aloud, timed, at performance energy — not a mumbled desk read. Note the mm:ss. If your 675-word script times at 5:40 in rehearsal, you have learned more than any table can tell you, and you trim 40 seconds' worth rather than discovering it on stage. One timed rehearsal beats three rounds of word-count arithmetic.\n\n**Leave slack for walking to the lectern.** The clock usually starts before your first word: your name is announced, you cross to the mark, you find your place on the page. Ten to fifteen seconds can pass before you speak. In a 5:00 slot that is a real fraction of the budget — spend it deliberately by treating it as pause seconds in your calculation rather than pretending the delivery begins at zero.\n\n**Budget for applause or questions inside the same clock.** If your slot includes audience reaction — applause after a reveal, laughter over a joke, a raised hand you answer mid-speech — those seconds come out of the same 300. A humorous toast or an interactive talk should budget this explicitly, exactly like the pause seconds in the worked example above, or the clock will collect the debt at the end.\n\n**Treat the word count as an editing ceiling, not a target to fill.** The most common drafting mistake is writing up to the budget and then discovering that every hesitation, slide transition and breath pushes the total over. Write a little under the number your pace and pauses support, and let rehearsal tell you whether you have room to add. A script that finishes at 4:40 is a success; one that runs 5:20 gets cut, and cuts made under deadline pressure are worse than the words they remove."
+      "title": "Build a five-minute talk you can check at two points",
+      "body": "Imagine presenting a local history project with a thirty-second pause allowance. A sample outline at 140 words per minute can use 630 spoken words. Begin with the photograph that prompted the project, explain what you found in the archive and close with the change it made to your understanding. Give each part a job. A section that overruns then has a specific editing question.",
+      "items": [
+        {
+          "title": "First checkpoint",
+          "body": "Start the first finding at 01:00 and reserve the final minute for the conclusion."
+        },
+        {
+          "title": "First minute",
+          "body": "Use 105 words to describe the scene. At this pace the introduction takes forty-five seconds. Leave fifteen seconds for the audience to study the old street sign. The first minute should end with a clear question about the photograph. Mark the sentence that introduces your first finding so you can spot it quickly in rehearsal."
+        },
+        {
+          "title": "Middle three minutes",
+          "body": "Allow 385 words for the evidence. That takes 165 seconds, leaving fifteen seconds for people to compare the photograph with a newer map. By the four-minute mark you should have explained what changed. If you are still describing the original photograph, shorten the description before cutting the finding it was meant to explain."
+        },
+        {
+          "title": "Last minute",
+          "body": "Keep 140 words for the conclusion. You have used all thirty seconds of planned silence, so the full minute is available for speech. A shorter ending might be safer. For example, trimming twenty-one words saves nine seconds at 140 words per minute. Choose a final sentence that still works if a preceding example has to go."
+        },
+        {
+          "title": "Rehearse the outline in order",
+          "body": "Write down the time you actually reach the first finding and the time you start the conclusion. A run can finish on time because you hurried through the final minute. Checking the two intermediate points reveals a problem that the finish time alone would hide. Repeat the run with the same image changes and gestures."
+        }
+      ]
+    },
+    {
+      "id": "joint",
+      "title": "Share five minutes between two speakers",
+      "items": [
+        {
+          "title": "Shared cue",
+          "body": "Time the change of speakers in the room. A remote presentation can need extra time to change who shares the screen."
+        },
+        {
+          "title": "Recheck the dividing line",
+          "body": "Ask both speakers to point to the moment the second person should take over. If both plan to introduce the demonstration, choose one introduction and remove the duplicate. Decide whether the first person stays on stage for questions. A late handover can consume time the second person needs for the conclusion even when both individual practice runs meet their targets."
+        },
+        {
+          "title": "Rehearse the moment the microphone moves",
+          "body": "Let the first speaker have 110 seconds, leave ten seconds for the handover and give the second speaker 180 seconds. At 132 words per minute the first section allows 242 words. At 150 the second allows 450. That makes 692 words together. Include the line introducing the next speaker in the first section, then walk the microphone across the room while someone times the gap."
+        }
+      ],
+      "body": "Start with the total slot and agree on the changeover before assigning a word count. Give the first speaker two minutes for an explanation, the second two and a half minutes for a demonstration and the remaining thirty seconds to move the microphone and display the result. At 130 words per minute the first presenter can use 260 words. At 140 the second can use 350. The pair have 610 words together."
     },
     {
       "id": "scripted-vs-offscript",
-      "title": "Scripted vs. off-script delivery",
-      "body": "Word counts predict time only under one condition: that you deliver a verbatim script — every word on the page comes out of your mouth in order. That is the assumption the whole calculation rests on, and it is worth being honest about when it holds and when it does not.\n\n**Fully scripted delivery.** Read or memorized verbatim — a conference talk from a teleprompter, a eulogy read from the page, a recorded voiceover — matches the arithmetic closely, especially after one timed rehearsal. Here the word count is genuinely predictive, and tools like the [calculator](/#tool) and the paragraph-level timecodes it exports are accurate planning instruments.\n\n**Bullet-point or improvised delivery.** The moment you speak from notes, the relationship between words and time inverts. You will not say a fixed number of words; you will talk until the idea is landed, then move on. Some points expand, some collapse, and your effective pace drifts with the material. Counting the words on your outline cards tells you almost nothing about the mm:ss.\n\n**What to do instead when you are off-script.** Time rehearsals, not words. Run the talk from the outline two or three times with a stopwatch, note where each section lands, and adjust the outline — not a word count. The [rehearsal stopwatch](/#tool) exists for exactly this: start it, deliver the section, read the time, and compare runs. Word budgets are a scripting tool. Timing is the delivery tool. Use each for the job it actually does."
+      "title": "Estimate a talk from notes instead of a manuscript",
+      "body": "How many words is a 5-minute speech if you are speaking from cue cards? The text on the cards gives you the topics. Your spoken sentences determine the count. Record a practice run if that is suitable, or time each section with a separate timer. Use the [calculator](/#tool) for a passage you have written in full, such as a quotation or a closing statement.",
+      "items": [
+        {
+          "title": "Variable passages",
+          "body": "Use the slower of two complete runs when you need a conservative estimate."
+        },
+        {
+          "title": "Measure the longest variable section",
+          "body": "If the story takes ninety seconds on one run and two minutes on another, allow for the longer version until you can tell it consistently. The extra thirty seconds would occupy seventy words at 140 words per minute. Choose one detail you can omit without changing the story’s meaning. Practice making that cut at the same place each time."
+        },
+        {
+          "title": "Time a question realistically",
+          "body": "A rhetorical question may need only a brief beat. A request for a show of hands can involve waiting, scanning the room and commenting on what you see. Include your comment in the spoken part. If the audience can answer at length, agree on a limit with the organizer or arrange to take replies after the five-minute portion."
+        },
+        {
+          "title": "Keep a route to the last point",
+          "body": "Put a visible cue at the point where you can skip an optional section. For a talk about two prototypes, you might keep the first demonstration and replace the second with one sentence describing the difference. Rehearse the transition both ways. A clean shorter route is easier to use under pressure than improvising a cut in the final seconds."
+        },
+        {
+          "title": "Set a limit for one audience response",
+          "body": "Suppose you want a show of hands and can spare 20 seconds. Write an exit line you can use even if nobody responds. Try it aloud, then try the version where a participant answers at length. At 135 words per minute, an extra twenty seconds of discussion uses the same time as 45 scripted words. Choose a sentence you can omit before the next slide."
+        }
+      ]
     },
     {
       "id": "spoken-not-reading",
-      "title": "Spoken time, not reading time",
-      "body": "One clarification that prevents a common mix-up: every figure on this page measures **speaking aloud**, not silent reading. If you read a 750-word script in your head, you will finish well under five minutes, because silent reading runs several times faster than speech. The numbers here answer \"how long will it take to deliver this out loud,\" which is the question a speech slot actually poses.\n\nThe second clarification is about whose rate to trust. The 120, 140, 150 and 160 WPM figures are averages — useful for a first draft, no better than that. Your own measured rate, taken from one timed read of a few hundred words, beats any average you can look up, because it is the rate your mouth actually produces under rehearsal conditions. Measure it once, redo the multiplication, and your word budget stops being borrowed from a stranger and becomes yours. That measured pace is also what the [calculator](/#tool) accepts as a custom rate, so every subsequent estimate runs on your number instead of a generic preset."
+      "title": "Count what will be spoken aloud",
+      "body": "A document can include a heading, slide references, citations and staging directions. Remove silent material from the timing copy. Write out a number or acronym as you intend to pronounce it. For a rough estimate, paste the spoken version into the [calculator](/#tool). Its count follows spaces between groups of characters, so a long code presented as one string can take much longer to say than the count suggests.",
+      "items": [
+        {
+          "title": "Count by sound",
+          "body": "A single acronym on a page can take several beats to pronounce. Write a difficult passage as you intend to say it."
+        },
+        {
+          "title": "Try a sentence with figures",
+          "body": "“Sales rose 12% in Q3” contains five groups separated by spaces. “Sales rose twelve percent in the third quarter” contains eight. The point is the same, yet the second version is closer to one way of saying it. Repeat that difference across a page of figures and the effect on the final minute can become noticeable."
+        },
+        {
+          "title": "Avoid using page count as a clock",
+          "body": "Increasing a font size or spacing the text for a lectern can turn a two-page script into four pages without adding a word. Enlarging the script can still help if it lets you look up and find your place. Time a rehearsal with the version you will actually carry, including any page turns."
+        },
+        {
+          "title": "Decide who reads a quotation",
+          "body": "A slide carries a quotation of 36 words. At 120 words per minute, reading every word out loud costs eighteen seconds. Letting people read silently for twelve seconds and then saying a twelve-word summary also takes eighteen seconds at that pace. Listen to both versions. The second may give listeners a clearer reason to remember the passage without saving any time."
+        }
+      ]
     },
     {
       "id": "use-the-tool",
-      "title": "Run your own script through the calculator",
-      "body": "The tables and formulas above get you a defensible first budget. The calculator turns your actual draft into an actual time, and it takes two forms of input — use whichever you have.\n\n**If you have the script:** paste the full text into the [calculator on the homepage](/#tool). It counts the words live, applies your rate and pause seconds, and shows the total as mm:ss, plus a timecode per paragraph so you can see which sections are eating the clock. Export the timecodes as TXT or CSV if you rehearse in sections.\n\n**If you only have a word count:** type the number into the same tool — for example 675 — and set rate and pauses to match your plan. The result appears immediately, and the reverse mode works the other direction: give it a target time and it returns the word budget with your pauses already subtracted, the same floor((seconds − pauses) × rate ÷ 60) arithmetic as the worked example above.\n\n**Set your own numbers.** The rate presets are starting points, not authority. Enter the pace you measured from a timed rehearsal, enter the pause seconds you actually plan, and the mm:ss you see is an estimate of your run, not of a hypothetical average speaker's.\n\n**Your text stays in your browser.** The calculation runs locally in the page — the script text never leaves your browser, and no account or sign-in is needed. Paste a draft of a confidential eulogy or an unreleased product talk with the same confidence as a homework assignment. When you are ready, the whole loop — count, time, trim, re-time, then rehearse against the [stopwatch](/#tool) — happens on this one site."
+      "title": "Check your draft against the actual slot",
+      "body": "Open the [calculator on the homepage](/#tool) and replace the example. Clear the manual count if you want the page to use your pasted words. First time the draft at a measured pace with the planned silence included. Then switch to a target of 300 seconds and enter the same rate and pauses. Compare the word budget with your actual count.",
+      "items": [
+        {
+          "title": "From estimate to delivery",
+          "body": "Run the complete draft once after the edit. Transitions and last-minute corrections can change the timing."
+        },
+        {
+          "title": "Turn the difference into an editing task",
+          "body": "A 750-word draft at 150 words per minute with thirty seconds of pauses reaches 05:30. The budget for 05:00 is 675. Look for seventy-five words to remove. A repeated introduction of twenty-five words and a fifty-word aside would meet the target. Read the revised paragraphs together to make sure the transition still makes sense."
+        },
+        {
+          "title": "Check how much margin remains",
+          "body": "With the same pace and silence, a 650-word revision takes 290 seconds, or 04:50. You have ten seconds left. Run the whole speech aloud without stopping the clock after a stumble. If the slower rehearsal still fits, keep the shorter version. Preserve the margin for the real room instead of restoring words just to reach the limit."
+        },
+        {
+          "title": "Decide what to put back",
+          "body": "If the revised run ends at 04:20, ask a listener which moment needed more explanation. At 150 words per minute an extra forty words add sixteen seconds. The new draft would reach about 04:36 at the same pace. That gives you room to clarify the central point without losing your margin. Check the full run once more after making the change."
+        },
+        {
+          "title": "Keep the ending when a host signals early",
+          "body": "Practise a closing thought of 52 words at 130 words per minute. That takes 24 seconds of speech. Add a six-second pause for the final slide and you have a thirty-second ending. If the host signals at 04:30, go straight to those lines. A rehearsal with that cue tells you whether the last sentence sounds complete even when the example before it is missing."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "How many words is a 3-minute speech?",
-      "answer": "Apply the same multiplication to three minutes: 360 words at 120 WPM, 420 words at the moderate 140 WPM used in the table above, 480 words at 160 WPM. At the 150 WPM average, 3 × 150 = 450 words. Subtract pause seconds the same way as the 5-minute worked example: 20 seconds of pauses at 150 WPM lowers the budget to 420 words."
+      "question": "Is 500 words enough for five minutes?",
+      "answer": "At 100 words per minute it lasts five minutes. At 125 it lasts four, leaving a minute for demonstrations or silence."
     },
     {
-      "question": "How many words is a 10-minute speech?",
-      "answer": "1,200 words at 120 WPM, 1,400 words at 140 WPM, 1,600 words at 160 WPM — the bottom row of the conversion table. At 150 WPM it is 1,500 words. Long slots usually carry more pauses, transitions and audience moments than short ones, so budget those seconds explicitly rather than scaling a short speech's pause allowance up."
+      "question": "Can I fit 900 words into five minutes?",
+      "answer": "That requires 180 words per minute without extra pauses. Try the most difficult part aloud before choosing that pace."
     },
     {
-      "question": "What counts as a slow talker versus a fast talker?",
-      "answer": "In this page's terms, slow is around 120 WPM — formal, ceremonial, or pause-heavy delivery — and brisk is around 160 WPM, typical of conversational or experienced presenters moving quickly through familiar material. The difference between the two is a third again as many words in the same slot: 600 versus 800 words for five minutes. One timed read of your own tells you which column you are actually in."
+      "question": "Do I count the introduction?",
+      "answer": "Include any introduction you deliver during your slot. Confirm whether the host’s remarks use the same clock."
     },
     {
-      "question": "Can I just speak faster to fit more words into five minutes?",
-      "answer": "You can, and it usually backfires. Pushing past your natural pace raises the word budget on paper but costs you clarity, pauses that let points land, and the composure that keeps delivery from rushing. The better trade is the opposite: fewer words, well paced, finishing with slack rather than gasping at the buzzer."
+      "question": "How many words should be on the slides?",
+      "answer": "Count the words you actually say. Allow extra time for any slide the audience needs to examine independently."
     },
     {
-      "question": "Does the word count change if my speech has slides?",
-      "answer": "The arithmetic of words-to-minutes does not change, but slides add pause seconds — time to advance, for the audience to read or react, and for you to glance at the screen. Price those seconds into the pause field of the calculation exactly as the worked example does, and the word budget adjusts itself accordingly."
+      "question": "Should I finish at exactly five minutes?",
+      "answer": "Check the instructions for your event. For a hard cutoff, use a shorter target and rehearse with the actual transitions."
     }
   ]
 }

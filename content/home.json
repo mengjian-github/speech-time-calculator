@@ -2,7 +2,7 @@
   "title": "Speech Time Calculator – Words to Minutes, Pauses & Word Budget",
   "description": "Free Speech Time Calculator for speech time, words to minutes and pause time. Check mm:ss results, compare speaking rates and plan word budgets locally.",
   "h1": "Speech Time Calculator",
-  "heroText": "Speech Time Calculator turns a script or word count, your chosen speaking rate and pause time into a clear mm:ss result. Use this free speech time calculator directly in your browser with no account, and keep every script on your device rather than sending it for analysis.",
+  "heroText": "Time a draft or work backward from a speaking slot. The speech time calculator accepts pasted text or a word count, adds the pauses you choose and shows the result in minutes and seconds. Replace the opening example with your own words, then compare the estimate with a full rehearsal.",
   "ctas": [
     {
       "label": "Calculate speech time",
@@ -18,38 +18,137 @@
   "sections": [
     {
       "id": "how-it-works",
-      "body": "The calculator combines speaking time and planned pauses, then rounds only the displayed result to the nearest second. Its arithmetic stays visible so you can check the mm:ss figure against your draft.",
+      "body": "A speaker gets five minutes to explain a project. The draft contains 750 words. At 150 words per minute, the words alone take five minutes. Add thirty seconds to show a photograph and thank a contributor, and the same talk ends at 05:30. The speech time calculator helps you decide which part of that plan can change before you reach the microphone.",
       "steps": [
         {
-          "body": "Paste your spoken text or enter the number of words you expect to say. Live word count gives you a quick check when you edit or paste a revised version.",
-          "title": "Enter the script or word count"
+          "title": "Choose the input you trust",
+          "body": "Select the text already in the box and replace it with your script. A sample toast occupies the field when the page first opens. If the opening line still belongs to the toast, you may have added your words to the example. Check the live count and keep the separate word count field clear when you want the pasted text to determine the duration."
         },
         {
-          "body": "Choose a words-per-minute rate that matches your delivery and add the total pause seconds you expect. The rate describes speech, while the pause figure covers planned silence separately.",
-          "title": "Set your speaking rate and pauses"
+          "title": "Enter a speaking rate",
+          "body": "Start with a measured pace if you have one. Read 240 words aloud in two minutes and you have averaged 120 words per minute over that interval. Enter 120 for the rate. Choose a passage that sounds like the rest of the talk. A rapid list of familiar names can give a very different result from a paragraph explaining an unfamiliar diagram."
         },
         {
-          "body": "Seconds equal words multiplied by 60, divided by words per minute, plus pause seconds. For example, 400 words at 160 WPM takes 150 seconds, or 2:30; 15 extra pause seconds brings it to 2:45.",
-          "title": "Read the formula and final mm:ss"
+          "title": "Allow for time away from the script",
+          "body": "Enter the total extra time in seconds. A ten-second clip and two five-second waits add twenty seconds. Count a pause only once. If a timed rehearsal already includes those same waits and you calculate a pace from the entire run, adding them again in the speech time calculator will make the projected duration too long."
         },
         {
-          "body": "A zero or negative speaking rate, a negative pause value or a non-numeric entry is invalid. Correct that field first rather than relying on an old result left on screen.",
-          "title": "Check rejected entries before trusting a result"
+          "title": "Read the clock and check the units",
+          "body": "The calculation takes the word count, divides by words per minute, multiplies by sixty and adds the extra seconds. The display rounds to a whole second. At 135 words per minute a 600-word draft takes about 266.67 seconds, shown as 04:27. The number after the colon is seconds. Treating 04:27 as a decimal number of minutes would give a different answer."
         }
       ],
-      "title": "How the timing works"
+      "title": "Time the words you plan to say"
     },
     {
-      "body": "To work backward by hand, subtract pauses from the target duration in seconds, multiply by your speaking rate and divide by 60. Round down to a whole word so the plan does not overrun on paper.",
+      "id": "budget-test",
+      "title": "How many words can I fit in my slot?",
+      "items": [
+        {
+          "title": "Compare a toast with a sales pitch",
+          "body": "For a three-minute toast, allow twenty seconds for a laugh and a glass to be raised. At 150 words per minute you have room for 400 words. For a ten-minute proposal at 140 words per minute, allowing forty-five seconds for silence gives 1,295 words. The speech time calculator uses the same rule for each task, even though the right opening and ending can sound very different."
+        },
+        {
+          "title": "Check a result near the boundary",
+          "body": "At 145 words per minute and 23 seconds of pauses, a 300-second limit leaves 277 seconds for speech. That works out to just over 669 words. The speech time calculator returns 669. If you raise pauses to the full 300 seconds, the budget becomes zero. Shorten the activity, change the slot or ask for more time before adding narration."
+        },
+        {
+          "title": "Keep questions and introductions separate",
+          "body": "Imagine a ten-minute conference slot that includes two minutes of questions and a thirty-second introduction by a host. You have 450 seconds left before accounting for your own pauses. Enter that smaller target if the host and questions are already excluded. When you time the actual draft later, compare it with seven minutes and thirty seconds."
+        }
+      ],
+      "body": "The speech time calculator also works backwards. Use the target option to convert a time limit to a maximum whole-word count. Put your slot in seconds, select a realistic pace and set aside time that belongs to music, questions or a demonstration. The result is a ceiling under the assumptions you entered. A shorter first draft gives you room to discover which parts deserve more time."
+    },
+    {
+      "id": "rehearse",
+      "title": "Find a pace you can sustain",
+      "items": [
+        {
+          "title": "Combine two different rates",
+          "body": "A 120-word opening at 120 words per minute and a 480-word story at 160 take sixty and 180 seconds respectively. The combined four minutes happen to equal one 600-word reading at 150. Averaging the two rates by themselves would give 140. The sections have different lengths, so add their times when you need a combined estimate."
+        },
+        {
+          "title": "Measure a new passage",
+          "body": "Read a 180-word section into a recorder or use a separate timer. A seventy-two-second run gives 150 words per minute. Repeat it in the style you expect to use on stage. If it takes eighty seconds the second time, try 135 in the speech time calculator as a slower scenario. Keep both times beside the script until you have rehearsed the whole thing."
+        },
+        {
+          "title": "Compare the cost of a cut",
+          "body": "Removing sixty words at 150 words per minute saves twenty-four seconds of speaking. Removing an entire slide demonstration may also save its setup and waiting time. Estimate those seconds separately. A smaller edit that removes a difficult transition can be easier to deliver than a large cut that leaves the audience wondering how two ideas connect."
+        }
+      ],
+      "body": "Pick one passage that needs clarity and another that you know almost by heart. Give them separate trial runs. Use a timer outside the speech time calculator to measure each passage from the first sound to the last. If you stumble, mark the difficult words. A sentence that reads smoothly on a screen can require a breath in a different place when delivered aloud."
+    },
+    {
+      "id": "timestamps",
+      "title": "Check where the next idea should start",
+      "steps": [
+        {
+          "title": "Try a twelve-word script",
+          "body": "Paste three lines. Use “Try one short test.” for the first, “Say the second sentence slowly.” for the second and “Does it fit?” for the third. The lines contain four, five and three words. Set the rate to 120 and pauses to eight seconds. With the manual field empty, the speech time calculator should show fourteen seconds in total."
+        },
+        {
+          "title": "Reconstruct the middle marker",
+          "body": "Four words take two seconds at this pace. Eight seconds divided between two gaps adds four seconds before the next line. The second starts at 00:06. Its five words take two and a half seconds. Add the next four-second gap and the third starts at twelve and a half seconds, displayed as 00:13. The final clock still uses the full unrounded calculation."
+        },
+        {
+          "title": "Make the markers useful",
+          "body": "Place each important change of subject on its own line and keep accidental line breaks out of the text. If nearly all your silence belongs to one demonstration, an equal split will put some markers too late and others too early. Measure the sections separately and write the actual demonstration length beside its cue. A single paragraph can include extra time in its total without showing where a pause occurs."
+        }
+      ],
+      "body": "A total tells you when to finish. A few well-chosen paragraph markers tell you whether you are falling behind while there is still time to adjust. In the speech time calculator, keep the opening, example and conclusion on separate lines. Try this short passage before committing a long script to a rehearsal plan."
+    },
+    {
+      "id": "revision",
+      "title": "Turn the estimate into a rehearsal sheet",
+      "items": [
+        {
+          "title": "Choose the right file",
+          "body": "After a duration calculation with pasted paragraphs, the CSV contains passage text, counts and estimated starting times. The text file includes the total and the timing explanation. For a count with an empty script, the CSV instead records the inputs and total. Open the download and check a line before sharing it. A rehearsal sheet can contain the exact wording of an unpublished talk."
+        },
+        {
+          "title": "Save a useful comparison",
+          "body": "Record the draft date, count, pace, planned pauses and your actual finish in a notebook. If the estimate is four minutes and a full run takes four minutes twenty, identify the largest source of the extra time. Check a slide transition or a passage where you stumbled before changing the overall rate. Repeat the rehearsal after a significant edit."
+        },
+        {
+          "title": "Prepare a short ending",
+          "body": "Imagine reaching the start of a 90-word closing paragraph with thirty seconds left. At 150 words per minute it would take thirty-six seconds, even before a final pause. Mark a version of the closing that uses sixty words. It needs twenty-four seconds at that pace and leaves six seconds to land the final thought."
+        },
+        {
+          "title": "Mark a cue that survives a rewrite",
+          "body": "A line number can shift when a colleague changes the font. Write down the first few words of the paragraph as well as the clock reading. For example, attach 01:20 to the phrase “Here is the first result.” If a fresh reading reaches those words at 01:31, check the eleven seconds before that cue before making the closing section shorter."
+        }
+      ],
+      "body": "Use two or three checkpoints that you can find at a glance. Your opening sentence, the first word after a demonstration and the first line of the close are useful markers. The speech time calculator can estimate all three from the script. During practice, ask a listener to jot down the actual times without interrupting you."
+    },
+    {
+      "id": "handoff",
+      "title": "Time a handover between speakers",
+      "items": [
+        {
+          "title": "Assign each pause once",
+          "body": "When the first presenter includes the handover in the measured run, the next person should start the clock at the first spoken line. Timing both segments from the moment the slide changes can count the same ten seconds twice. Agree on one cue and mark it in both copies."
+        },
+        {
+          "title": "Check the last line",
+          "body": "The last presenter may have to wait for a final slide to appear. Measure that wait on the actual equipment. If it consumes fifteen seconds, the pair have only five seconds of margin left. Removing a redundant introduction to the slide could give the audience more time to read the result."
+        },
+        {
+          "title": "Leave room for an interpreter",
+          "body": "For a short bilingual welcome, budget the two voices separately. Your 90 words at 135 words per minute take 40 seconds. A translation of 110 words at 120 takes 55 seconds. Allow five seconds to change speakers. The welcome needs a minute and forty seconds. In a two-minute slot you have twenty seconds left for an introduction or an unexpected delay."
+        }
+      ],
+      "body": "A pair of presenters share a four-minute briefing. The first has 240 words and speaks at 120 words per minute. The second has 225 words and speaks at 150. Those parts take 120 and 90 seconds. Leave ten seconds for the microphone to change hands. The total comes to 220 seconds, or 03:40. Keep the remaining twenty seconds available until both speakers have practiced in the room."
+    },
+    {
+      "body": "Switch to the budget option in the speech time calculator when you know the limit but have no draft yet. Enter the target in seconds, reserve any pauses and select a pace. Subtract the reserved seconds from the target, multiply the remaining seconds by the rate and divide by sixty. A partial word is rounded down. Leave a little space below that maximum for a natural ending.",
       "id": "word-budget-planning",
       "items": [
         {
-          "body": "This tool calculates custom slot lengths and pause allowances for any budget you set. For the full pace-by-pace 5-minute benchmark (600–800 words at typical speaking rates), use the dedicated [5-minute speech word count guide](/how-many-words-is-a-5-minute-speech/) and return here to test your own draft and pauses.",
-          "title": "Five-minute benchmarks live on their own reference page"
+          "title": "Turn a five-minute slot into a draft length",
+          "body": "Enter 300 seconds for the slot, 150 for the rate and 30 for pauses. The result is 675 words. A possible outline gives 75 words to the opening, 450 to two examples and 150 to the conclusion. If you need to introduce yourself during the slot, those words come from the same allowance. The [5-minute speech word count guide](/how-many-words-is-a-5-minute-speech/) compares shorter outlines at different rates."
         },
         {
-          "body": "A budget tells you how much text fits the arithmetic, not how many ideas your audience can absorb. If a section carries dense figures or technical names, leave room beneath the calculated ceiling.",
-          "title": "Treat the budget as an editing ceiling"
+          "title": "Plan for a slide that needs a quiet look",
+          "body": "Try a ninety-second briefing in the speech time calculator at 140 words per minute. A slide with two lines of figures might need twelve seconds of silence. Your 78 speaking seconds now hold 182 words. Ask a listener to find the larger number during a dry run. If they need six more seconds, cut fourteen words or simplify the slide."
         }
       ],
       "table": {
@@ -87,27 +186,19 @@
           }
         ]
       },
-      "title": "Plan a target word budget"
+      "title": "Find a word budget before writing"
     },
     {
-      "body": "The words to minutes relationship changes with delivery speed, so compare a few plausible rates before settling on one. In this fixed 600-word example, pause time is excluded to show how the average speaking rate alone moves the result.",
+      "body": "The table uses the same 600 words at each pace with no extra silence. Use it to see how much the rate matters before you decide to cut a paragraph. A speech time calculator can show the difference in seconds. To decide whether the faster delivery works, listen for words your audience needs time to absorb.",
       "id": "pace-comparison",
       "items": [
         {
-          "body": "A lower rate often gives listeners time to follow a new argument or read a slide. It is useful for technical briefings where a rush of figures would be harder to retain.",
-          "title": "Slower delivery changes emphasis"
+          "title": "Test a slower opening",
+          "body": "A scene-setting paragraph of 120 words takes a minute at 120 words per minute. At 150 it takes forty-eight seconds. That twelve-second difference may be worth keeping if listeners need to find a place on a map. Time the rest of the draft separately instead of forcing the map explanation to match the rest of the talk."
         },
         {
-          "body": "A brisk rate can suit a short social video hook, but rushing every paragraph flattens emphasis. Compare the pace you can sustain clearly, not the shortest time the chart can produce.",
-          "title": "Faster delivery still has limits"
-        },
-        {
-          "body": "Changing the pause allowance adds the same planned silence at every speaking rate. That separation helps you decide whether an overrun comes from too many words or from time reserved for silence.",
-          "title": "Pauses shift the whole chart"
-        },
-        {
-          "body": "Original worked check you can reproduce above: 400 words at 160 WPM equal 400 × 60 ÷ 160 = 150 seconds of speech (2:30). Add 18 seconds of planned pauses and the total is 168 seconds, which rounds to a displayed result of 2:48. Enter 400 words, 160 WPM and 18 pause seconds to verify it directly.",
-          "title": "Worked example: 400 words, 160 WPM, 18 s pause = 2:48"
+          "title": "Find the cost of a pronunciation change",
+          "body": "A route number, a model name and a string of initials can slow down one sentence. Read the paragraph aloud twice, once with the full names and once with a short description. If the clearer version takes four extra seconds, keep it and trade ten words elsewhere at 150 words per minute. Run the whole passage again to check the transition."
         }
       ],
       "table": {
@@ -155,100 +246,90 @@
           }
         ]
       },
-      "title": "Compare speaking rates"
+      "title": "Compare a slow run with a brisk one"
     },
     {
-      "body": "Paragraph-level timecodes place local markers along the calculated timeline, turning one long duration into manageable segment timecodes. Use those markers to check a section with slides, hand off cues to an editor or spot where a rehearsal starts to drift.",
+      "body": "In a pasted script, a line break starts another passage. Empty lines contribute no words. The speech time calculator distributes the estimated speaking time according to each passage’s share of the count and divides the pause allowance equally between adjacent passages. The first marker is zero. Later markers are estimates derived from that model, so compare them with a separate clock during practice.",
       "id": "paragraph-timecodes",
-      "steps": [
-        {
-          "body": "Keep each paragraph focused on a distinct point or cue rather than joining unrelated ideas into one block. Meaningful divisions make the resulting markers easier to rehearse and revise.",
-          "title": "Shape paragraphs around delivery beats"
-        },
-        {
-          "body": "Work through a segment from its start marker, notice where you naturally slow down and adjust either the wording or the planned pause allowance before repeating the run.",
-          "title": "Rehearse one segment at a time"
-        },
-        {
-          "body": "Save the breakdown as a TXT file for a clean script note or as CSV for a spreadsheet. Both downloads happen locally, giving you a portable record without uploading the draft.",
-          "title": "Download a time breakdown"
-        }
-      ],
-      "title": "Use paragraph timecodes"
+      "title": "Use paragraph starts as rehearsal cues"
     },
     {
-      "body": "Reliable timing starts with a consistent script text. Clean delivery notes and spoken-number conventions before comparing versions, and keep the words you actually intend to say in the text you measure.",
+      "body": "The speech time calculator counts groups of nonblank characters separated by whitespace. Two spaces between words count the same as one. “Follow-up” occupies one group, and a dash surrounded by spaces occupies a group on its own. This explains many small differences from a writing app. To estimate spoken time, shape the text around the sounds you intend to make.",
       "id": "counting-rules",
       "items": [
         {
-          "body": "Bracketed camera notes, slide cues and reminders to yourself should not count as spoken words. Move them outside the measured passage if you will not say them aloud.",
-          "title": "Remove silent directions"
+          "title": "Write out important numbers",
+          "body": "A figure such as 50% takes one place in the count. “Fifty percent” takes two. A time such as 4:30 may become “four thirty” or “half past four” depending on your script. Expanding a single figure rarely changes a long talk much. Expanding the figures in a financial summary or a sequence of dates can make a noticeable difference."
         },
         {
-          "body": "A short string of digits can become a long spoken phrase. Write dates, money amounts and measurements in the words you plan to pronounce when preparing a timing draft.",
-          "title": "Expand numbers you read aloud"
+          "title": "Move production directions out",
+          "body": "“Show photo and wait” contributes four words when left in the text. If the audience will simply look at a picture for ten seconds, remove those words and add ten seconds to the pause allowance. Keep the direction in the copy you use on stage. This way you can change the waiting time without rewriting the sentence before it."
         },
         {
-          "body": "Keep an aside in the measured text only when it belongs in the spoken version. Otherwise, edit it out so the count reflects the script your audience will hear.",
-          "title": "Decide on parenthetical asides"
+          "title": "Clear an old manual count",
+          "body": "A positive whole number in the manual field takes precedence over the pasted words. Enter 300 beside the twelve-word example and the speech time calculator estimates 02:38 at 120 words per minute with eight seconds of pauses. Select Use pasted count to return to 00:14. For a count-only estimate, clear the sample text so its unrelated paragraph cues will stay out of the result."
         },
         {
-          "body": "Reserve silence for breaths, slide changes or emphasis, then rehearse those beats aloud; [Toastmasters on purposeful pauses](https://www.toastmasters.org/magazine/magazine-issues/2023/aug/power-pauses) explains how pauses give words weight without filling every gap.",
-          "title": "Use pause seconds deliberately"
+          "title": "Choose where a pause earns its place",
+          "body": "A short pause can separate a question from the answer, or give people a moment to look up from a slide. [Toastmasters on purposeful pauses](https://www.toastmasters.org/magazine/magazine-issues/2023/aug/power-pauses) offers ways to think about delivery. Decide which pauses belong in your script and measure them. The tool cannot infer their length from commas or line breaks."
         }
       ],
-      "title": "Counting and pause rules"
+      "title": "Get the same count twice"
     },
     {
-      "body": "Speech Time Calculator is an independent site run by its owner. Timing arithmetic runs on your device; read how local storage and optional accounts work in the [Privacy Policy](/privacy/) and [Cookie Policy](/cookies/), or review the [Terms of Service](/terms/) for service boundaries.",
+      "body": "The speech time calculator performs the timing arithmetic in your browser. Keep your own copy of the draft. If the words are sensitive, enter only a total and clear the pasted text. Read the [Privacy Policy](/privacy/), [Cookie Policy](/cookies/) and [Terms of Service](/terms/) before working with material subject to a confidentiality requirement.",
       "id": "local-and-honest",
       "items": [
         {
-          "body": "Your draft is processed in the browser for timing, and script text is never included in analytics events. That keeps unreleased talks, client copy and private rehearsal notes on your device.",
-          "title": "No transmission for calculation"
+          "title": "Start with the shortest useful test",
+          "body": "A total is enough to estimate the whole speech. Paragraph cues require text. Use an invented excerpt first if you need to inspect the layout before deciding which material to include."
         },
         {
-          "body": "Real delivery varies with breath, emphasis, audience response and room acoustics. Rehearse aloud with the final script before treating the estimated duration as a fixed running time.",
-          "title": "A planning estimate, not a promise"
+          "title": "Check your output location",
+          "body": "A browser download can remain in a shared folder. Review the file name and contents before forwarding the notes to another speaker."
         },
         {
-          "body": "For one-off checks, stay with the free browser tool. If you regularly save scripts and compare drafts, you can [review the Pro workflow](/pricing/) or [report a calculation problem](/contact/) with the input and expected result.",
-          "title": "Keep the workflow that fits"
+          "title": "Know when you need help",
+          "body": "For options beyond a local estimate, [review the Pro workflow](/pricing/) and check which features are available. To [report a calculation problem](/contact/), send a short invented example with the rate, pause allowance, count source and expected result. You can demonstrate most counting differences with one or two sentences without exposing your original speech."
+        },
+        {
+          "title": "Check one quiet and one noisy take",
+          "body": "The same introduction can run differently in a quiet room and in a hall. Read it once while standing at a desk, then repeat it facing a listener at a distance. Use the slower comfortable result in the speech time calculator. A longer breath before a key name may help the listener hear it. Keep that breath in the final rehearsal."
         }
       ],
-      "title": "Local scripts, clear limits"
+      "title": "Keep a rehearsal record you can use"
     },
     {
-      "body": "These answers cover situations where a simple word-count conversion needs practical context.",
+      "body": "Use the answers below to reconcile a surprising result with the words and settings that produced it.",
       "id": "faq",
       "title": "Speech timing questions"
     },
     {
-      "body": "Return to the calculator above and use Calculate speech time with your latest draft and pause allowance.",
+      "body": "Return to the speech time calculator with the revised wording. Check the count source, measure one last run aloud and mark a safe place to shorten the talk if the start is delayed.",
       "id": "try-again",
-      "title": "Ready to time your script?"
+      "title": "Check your final draft"
     }
   ],
   "faq": [
     {
-      "question": "Is the calculated duration guaranteed to match my live delivery?",
-      "answer": "No duration estimate can guarantee a live delivery time. It gives a consistent planning figure from your words, chosen rate and pause allowance, while actual pace shifts with emphasis, breath, room conditions and audience response. Use the result to edit and rehearse, then measure an aloud run before committing to a strict slot."
+      "question": "Does the page listen to my voice?",
+      "answer": "The estimate uses words and settings you supply. Use a separate timer to measure your delivery."
     },
     {
-      "question": "Does this tool estimate silent reading time as well as reading aloud?",
-      "answer": "The calculation is built around speaking rate and speaking pauses, so its output answers how long spoken delivery takes. Silent reading is a different activity and often runs faster because readers do not vocalize every word or pause for listeners. Use a speaking-rate estimate for scripts, presentations and voiceovers rather than for quiet reading targets."
+      "question": "How do I time a speech without pasting it?",
+      "answer": "Clear the sample text, enter a positive whole word count, select the rate and set planned pauses in seconds."
     },
     {
-      "question": "Does a comma or period add pause time automatically?",
-      "answer": "Punctuation alone does not tell the calculator how long you will stay silent, because a comma can mean a brief breath or a longer rhetorical beat. Set your speaking rate for the words and enter total pause seconds for the silence you intend. That keeps punctuation style from silently changing the timing arithmetic."
+      "question": "Can I reserve time for a video?",
+      "answer": "Yes. Add the clip and any setup time to the pauses if they occur during the slot and are excluded from your measured pace."
     },
     {
-      "question": "How should two co-presenters calculate a shared script?",
-      "answer": "For a reliable shared estimate, time each speaker's spoken passages with that speaker's own delivery rate, then combine those passage durations with the pauses and handovers between them. A single combined word count cannot reflect two different speaking speeds. Include applause or audience questions in the event plan only if they sit inside the allocated slot."
+      "question": "Why is a paragraph marker different from my recording?",
+      "answer": "The model shares extra seconds equally between passages. Real pauses can have different lengths and positions."
     },
     {
-      "question": "What can I change when a rehearsal runs over the target?",
-      "answer": "Start by checking whether you added unplanned pauses, repeated an explanation or spoke a passage more slowly than the selected rate. Then trim low-value words, simplify sentences that force a slower delivery or move nonessential detail to a handout. Changing only the rate setting on paper shortens the estimate without making the spoken delivery faster."
+      "question": "Can I use the estimate for a bilingual talk?",
+      "answer": "Time sections with different delivery speeds separately. Whitespace counting may work poorly for languages that do not separate words with spaces."
     }
   ],
   "schema": {

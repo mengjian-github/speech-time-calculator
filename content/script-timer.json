@@ -2,112 +2,136 @@
   "title": "Script Timer – Fit Your Script to Its Time Slot",
   "description": "Time a whole or sectioned script against a fixed slot. Set words per minute and pause seconds to get mm:ss, section time points and a checked 675-word example.",
   "h1": "Script Timer: Fit Your Script to Its Time Slot",
-  "heroText": "Paste a whole or sectioned script, or enter a word count, and see how long it takes at your rehearsal pace. The editable preset is already loaded, with the result and section time points shown below the tool.",
+  "heroText": "Paste your lines or change the pace below. The script timer updates as you type.",
   "ctas": [],
   "sections": [
     {
       "id": "how-words-and-pauses-set-the-clock",
       "title": "How words and planned pauses set the clock",
-      "body": "The timer uses one formula for a forward estimate:\n\n**seconds = words × 60 ÷ words per minute + pause seconds**\n\nThe multiplication converts a word count into speaking time at the selected rate. The pause term is added because those seconds are part of the slot even though no words are being spoken. The result is displayed as mm:ss, while the underlying calculation stays in seconds until the display is prepared.\n\nOnly the displayed result is rounded to the nearest second. That keeps display rounding within half a second of the calculated value; it does not change the words, rate or pause inputs. This matters when a script lands close to a boundary: the visible time can be rounded, but the calculation has not silently altered the script or the pace you entered.\n\nThe applicable source is the site's counting and pause rule, reproduced here as a formula rather than taken from a dated pace table. The [site's how-it-works section](/#how-it-works) gives the same rule its wider context. No edition is involved because the operation is arithmetic: words are counted, the rate is expressed in words per minute, pauses are entered in seconds, and the output is expressed as minutes and seconds.",
+      "body": "A useful first question is whether the problem lies in your words or in the seconds between them. Imagine a sixty-second voice-over with 120 spoken words and a six-second product reveal. Enter 120 words at 120 words per minute. The script timer gives you a full minute of speech before the reveal starts. To leave those six seconds quiet, cut twelve words or practise delivering the same message more briefly.\n\nFor a quick check on paper, multiply your word count by sixty and divide by your speaking rate. Add the seconds you plan to spend in silence. The result is in seconds. The [site's how-it-works section](/#how-it-works) walks through the same calculation for a general speech.",
       "items": [
         {
-          "title": "Required inputs and derived values",
-          "body": "The required inputs are the script or its word count, the speaking rate, and the planned pause seconds. A whole script and a sectioned script use the same calculation; sectioning changes what you can inspect in the result, not the formula for the total. The derived values are the speaking seconds, the total seconds after pauses, the mm:ss display, and the time points shown for sections. A section time point is read from the result details rather than entered as a separate timing assumption."
+          "title": "Choose what the timer counts",
+          "body": "Paste the lines you intend to read, keeping each new cue on its own line. If you just need a rough duration, enter a positive whole number as a manual count. Look below the field to see which count is in use. A manual number takes priority, even after you change the text. Clear it to let the script timer follow your edits again."
         },
         {
-          "title": "What happens when an input is missing or invalid",
-          "body": "A blank word count, a missing rate, a zero rate, a negative value or another unusable entry does not produce a derived result. The tool should show a readable message instead of NaN, an invented time or the result from an earlier calculation. The previous output must clear when the input becomes invalid, so a visitor never mistakes stale timing for the current script."
+          "title": "Check the units before you edit",
+          "body": "A six-second music break belongs in the pause field as 6. An entry of 0.1 would allow one tenth of a second. In the speaking-rate field use words per minute, the rate you can deliver comfortably for this material. If the rate is zero, there is no speaking time to display. Enter a positive rate to see the clock again."
         },
         {
-          "title": "A quick keyboard check",
-          "body": "You can check the live behaviour without leaving the page: start with the valid loaded preset, replace the rate with zero, then enter a different positive rate. The first change should remove the earlier result; the final change should produce a new result from the new inputs. Repeat the same valid → invalid → different valid sequence on desktop and mobile. If you arrive through a supported query string, treat its values as inputs to the same check rather than as a second result. At 320×568 and on desktop, the script input remains visible and usable while the result is read below the tool."
+          "title": "Try a two-line recording",
+          "body": "Type “Please take your seats now.” Press Return and add “The doors will close shortly.” Clear the manual count. Those ten words at 120 words per minute take five seconds. Give the listener three seconds to respond between lines. The script timer now shows 00:08. Say the lines with an actual pause to hear how much room that gives your audience."
+        },
+        {
+          "title": "Move a line from the page to the microphone",
+          "body": "A character name on its own line can become an extra spoken cue. Keep a production copy with names and directions, then make a reading copy for the script timer. Read a scene out loud while a partner follows that second version. When your partner hears a greeting or a repeated line that is missing from the page, write it in. Those little additions explain why a take often runs long."
         }
       ]
     },
     {
       "id": "checked-example",
       "title": "Checked example: 675 words, 150 WPM and 30s pauses",
-      "body": "The loaded example is worked in full:\n\n**675 words × 60 seconds ÷ 150 words per minute = 270 seconds of speech**\n\n**270 seconds of speech + 30 pause seconds = 300 seconds**\n\n**300 seconds = 5:00**\n\nWith the preset untouched, the live result is 5:00. The result details below the tool also provide the section time points for the script, so the total is not the only thing you can check. A whole script can be timed as one item; a sectioned script gives you marks to use while rehearsing.\n\nThe example is checked in the other direction as well. Starting with a 5:00 slot, the same pause total and the same rate gives:\n\n**floor((300 − 30) × 150 ÷ 60) = floor(675) = 675 words**\n\nThat reverse check is independent because it begins with the available slot rather than the word count. It confirms that the forward estimate and the word-budget mode agree on the same inputs. The floor is intentional in reverse mode: a budget is a whole number of words, so a fractional final word is not promised.",
+      "body": "The opening example is a short talk about a workshop. It gives you a reference result before you paste confidential or unfinished material. With the preset loaded, the script timer counts 675 words. At 150 words per minute that is four and a half minutes, or 270 seconds. The planned pauses use another thirty seconds. Together they occupy exactly 05:00.\n\nTry reducing the pace to 135 words per minute. The script now takes five minutes to speak and the pauses take the duration to 05:30. That small change in pace is enough to lose the time you wanted for the entire closing demonstration. Which part of the story could you leave out?",
       "items": [
         {
-          "title": "What to compare in the live result",
-          "body": "Compare the entered word count, rate and pause seconds with the displayed mm:ss, then inspect the section time points underneath. The output is not a second script or a suggested rewrite; it is the result of the current inputs. Change one input and the result should be recalculated from that change. If the old value remains visible, clear the invalid or outdated state before trusting the new reading."
+          "title": "Work out the size of the cut",
+          "body": "At the slower pace you still have 270 speaking seconds. That gives you room for 607.5 words. The script timer rounds a word budget down, so the longest whole-word draft within that allowance is 607 words. Mark 68 words to remove from the original. Test that shorter count first, then edit the passage itself and read it through with the manual field cleared."
         },
         {
-          "title": "Why the reverse check is useful",
-          "body": "A forward estimate answers how long a draft takes. The reverse check answers whether that draft fits a slot after planned pauses have been reserved. Using both directions catches a common planning error: a word count that looks reasonable for the speaking rate can still be too long once the silent time is added. The checked example makes that relationship visible without requiring a separate spreadsheet."
+          "title": "Why two drafts can show the same clock",
+          "body": "At 150 words per minute a word takes four tenths of a second. With thirty seconds reserved, both 675 and 676 words display 05:00 when rounded to the nearest second. The longer draft actually takes 300.4 seconds. When an event ends on a hard cue, use the whole-word budget and leave a little breathing room. A rounded display cannot promise a precise finish."
+        },
+        {
+          "title": "Try the same passage with a shorter break",
+          "body": "Return to 675 words and 150 words per minute. Replace the thirty pause seconds with twelve. The new total is 04:42. That leaves eighteen seconds for a spoken introduction. At the current pace you could fit 45 words there. Test a 30-word introduction instead. The six seconds left over give the presenter time to look up and wait for the room to settle."
         }
       ]
     },
     {
       "id": "build-to-a-fixed-slot",
       "title": "Build a script to a fixed time slot",
-      "body": "When the slot is fixed before the script is finished, use the tool's reverse mode. Enter the slot length, pause seconds and speaking rate. The tool first finds the usable speaking seconds by removing the planned pauses from the slot, then applies the rate and floors the result:\n\n**word budget = floor(usable seconds × words per minute ÷ 60)**\n\nThe budget is the largest whole-word count supported by those inputs. It is a drafting ceiling, not a requirement to fill every word. Leave room for the pauses you have not planned, and treat the result as a target to revise against rather than a guarantee of delivery time.\n\nFor pace benchmarks across common speech lengths, see [how many words is a 5-minute speech](/how-many-words-is-a-5-minute-speech/). That page is useful when you need a starting rate or a comparison band; this page is where you apply your own rate and pause total to the actual slot. If a draft has been extracted from a PDF or another document, [clean up the drafted script](/convert-ai-pdf-to-word/) before counting it, so headers, page furniture and broken spacing do not become part of your word total.",
+      "body": "An editor has given you a ninety-second slot. The first eight seconds carry a title, the final six show a web address, and a demonstration in the middle needs four silent seconds. Write the three numbers down. There are 72 seconds left for narration. At 140 words per minute that gives you a draft of 168 words.\n\nIn the script timer choose Word budget. Enter 01:30 for the slot, 18 for the pauses and 140 for the rate. The same slot can be entered as 90 seconds. Treat the figure on screen as a ceiling for the voice track. Leave out any title that nobody says aloud. For a longer event, see [how many words is a 5-minute speech](/how-many-words-is-a-5-minute-speech/).",
       "items": [
         {
-          "title": "Why the budget is floored",
-          "body": "The reverse calculation can produce a fraction of a word. Since a script cannot be delivered as a fraction of a word, the tool rounds down. Rounding down is conservative: it never promises more words than the entered slot can hold under the stated rate and pauses. The forward mode has a different job, which is why its displayed time is rounded to the nearest second rather than flooring a word count."
+          "title": "Split the allowance across scenes",
+          "body": "Give twelve speaking seconds to the opening question, 42 to the demonstration and eighteen to the ending. At the same rate those are 28, 98 and 42 words. The three figures add up to 168. If the presenter needs more time on the last slide, try moving seven words back to the middle instead of rushing through the web address."
         },
         {
-          "title": "When the slot cannot cover the pauses",
-          "body": "If the pause total is longer than the slot, there are no usable speaking seconds and no word budget should be derived. The same principle applies to a missing slot, a missing rate or an invalid rate. A readable error is more useful than a negative budget or an apparently precise result built from impossible inputs."
+          "title": "Handle a slot shorter than the pauses",
+          "body": "Try a fifteen-second bumper while leaving eighteen seconds of silence in place. The script timer has no speaking interval to divide up. Check whether the title and logo appear during the voice-over. Count only the seconds that genuinely need quiet. If each picture needs its own silent beat, ask for a longer cut or remove a scene before drafting."
         },
         {
-          "title": "A practical drafting loop",
-          "body": "Set the slot and pauses first, choose the rate you can sustain in rehearsal, and use the resulting budget to shape the draft. After editing, paste the new script into the forward mode and compare its mm:ss with the slot. If the draft is over, trim words or revisit the rate assumption; do not solve an overlong script by entering a pace you have not tested."
+          "title": "Bring a written draft back to the clock",
+          "body": "Switch to Estimate time and paste the proposed narration. Remove scene numbers, editing notes and repeated captions from the spoken text. If the copy came from a document with running headers, [clean up the drafted script](/convert-ai-pdf-to-word/) first. Read the first line and the last one from your pasted version. A missing line can make the timing look deceptively comfortable."
+        },
+        {
+          "title": "Make four lines fit a fifteen-second spot",
+          "body": "A radio producer wants the last three seconds clear for a sound mark. With twelve seconds left and a voice delivering 140 words per minute, the script timer gives you 28 words. Try five for the opening, ten for the offer, six for the deadline and seven for the next action. Read the name and web address carefully. A listener who misses the address cannot replay a live announcement."
         }
       ]
     },
     {
       "id": "rehearse-section-by-section",
       "title": "Rehearse section by section with target times",
-      "body": "The result details give each section a time point. Read those marks before you practise and use them as per-section targets: start the rehearsal stopwatch, begin the first section, and note whether you reach the next mark when the section ends. The marks turn one total into a sequence you can correct while the script is still editable.\n\nA section that runs past its mark is not automatically a speaking-rate problem. It may contain denser wording, an explanation that needs more time, or a transition you have not yet learned to deliver. Adjust the rate when your measured pace is genuinely different from the planning rate. Trim words when the content is simply too long for the mark. Keeping those two remedies separate prevents a faster rehearsal from hiding an oversized section.\n\nThe pasted script is processed in the browser, so the page can calculate the timing without sending the script text elsewhere. That local workflow is useful during repeated revisions: edit the section, read the new time point, and rehearse again without rebuilding a separate timing sheet.",
+      "body": "A single total can hide a missed cut. An interview intro might finish on time even though the name of the guest arrives after their photograph disappears. Put a line break before the guest's introduction. Read the start time beside that passage in the script timer. A clock mark means the planned beginning of the paragraph, so use the next mark when checking where the current paragraph ends.\n\nTry three lines containing 20, 40 and 60 words. At 120 words per minute they occupy ten, twenty and thirty seconds. With six pause seconds divided between the two gaps, the starts are 00:00, 00:13 and 00:36. The last line ends at 01:06.",
       "items": [
         {
-          "title": "Set the marks before the first run",
-          "body": "Read the section time points from the result details and write them beside the corresponding parts of your working script or keep them visible in the tool. A mark is a target for comparison, not a command to rush. Begin with the total, then use the section marks to locate where the run departs from the plan."
+          "title": "When one transition has to be longer",
+          "body": "The script timer shares your pause allowance across paragraph gaps. In a real edit, the first transition might take five seconds and the second just one. Mark the actual starts of the three passages as 00:00, 00:15 and 00:36 on your working sheet. The total stays at 01:06. Only the second cue needs to move."
         },
         {
-          "title": "Choose the correction that matches the cause",
-          "body": "If a section is late because the whole delivery is slower than the entered rate, measure a representative read and update the rate. If the rate is sound but one section still passes its mark, remove or condense words there. If pauses are the issue, revise the planned pause total rather than pretending the extra silence is speech. Each change should be made in the input that actually describes the problem."
+          "title": "Separate a late cue from a slow reading",
+          "body": "During rehearsal, write your stopwatch time beside each estimated start. If you are four seconds behind at the second paragraph and four seconds behind at every later cue, look at the opening. If the difference grows at every cue, measure a longer sample. A different speaking rate in the script timer may give you a closer plan than cutting every paragraph."
         },
         {
-          "title": "Use the total as a final check",
-          "body": "After section-level corrections, return to the total mm:ss. A script can meet every local mark and still miss the slot if the marks were read from an outdated result, so recalculate after edits. The final total and the section time points should describe the same current draft."
+          "title": "Keep cue names easy to spot",
+          "body": "Begin each passage with a distinctive phrase. “Open the small envelope” is easier to locate in a list of cues than a fourth line starting with “Next, we are going to.” The TXT file keeps a short excerpt from each paragraph. Put the recognizable words near the beginning, especially if two presenters take turns using one printed page."
+        },
+        {
+          "title": "Plan a pickup without recording the whole track",
+          "body": "Mark the start of the line you need to replace and the first sound you want to keep after it. Say the available window runs from 00:41 to 00:49. Type eight seconds into Word budget and reserve one for the join. At 120 words per minute you have space for fourteen words. Keep the same microphone distance and listen to the sentence either side of the new take."
         }
       ]
     },
     {
       "id": "where-timed-runs-differ",
       "title": "Where timed runs differ from the estimate",
-      "body": "The estimate is a planning figure to check a timed run against, not a measurement of the run itself. Real pace drifts: a speaker may slow down for unfamiliar wording, numbers, emphasis or a difficult transition, then speed up again when the material becomes familiar. Unplanned pauses accumulate as well, including breaths, hesitation, audience response, movement and the small gaps that do not appear in the script's word count.\n\nThat is why a clean arithmetic result and a rehearsal result answer different questions. The arithmetic tells you what the entered words, rate and planned pauses imply. A timed run tells you what happened in that particular delivery. Use the difference to calibrate the next estimate, but do not treat one run as a permanent pace for every section or every audience.\n\nThe tool's rehearsal stopwatch and measured-pace comparison are there for that calibration. Record a representative run, compare it with the planning rate, and update the rate when the evidence supports it. If a run is unusually slow, inspect the passage and the pauses before changing the whole script. If it is consistently faster, the original rate may be too conservative. The useful output is the comparison, not a claim that the estimate predicted the live event exactly.",
+      "body": "Watch a full run once without making edits. Start the rehearsal stopwatch when the first spoken word begins. Pause it at the final word. The pace shown after a stop uses the selected word count and elapsed time. If your script timer still holds a 675-word example while you read a single paragraph, that rate describes the wrong amount of speech. Paste just the passage you are timing and clear the manual count first.\n\nPay particular attention to which delays the stopwatch already includes. A reading of 300 words in two minutes and thirty seconds averages 120 words per minute across the entire take. If thirty seconds of that take were quiet, the voice itself delivered 150 words per minute.",
       "items": [
         {
-          "title": "Pace drift",
-          "body": "A single words-per-minute value compresses a changing delivery into one planning input. Dense explanations, quotations, technical terms and deliberate emphasis can take longer than familiar sentences. Measure more than one kind of passage when you need a rate that represents the script rather than its easiest paragraph."
+          "title": "Avoid counting the silence twice",
+          "body": "For that 300-word recording, try 150 words per minute with thirty pause seconds in the script timer. Then try 120 words per minute with zero additional seconds. Both give 02:30. Entering 120 and thirty together would show 03:00 because the silence is already included in your slower average. The first approach is easier to adjust when the next take uses a different break."
         },
         {
-          "title": "Unplanned pauses",
-          "body": "Planned pause seconds belong in the formula because you know they are part of the slot. Unplanned pauses do not appear until the run, so they create a gap between the estimate and the stopwatch. A rehearsal is the place to notice them, decide which are intentional, and add only the recurring ones to the planning total."
+          "title": "Time the words a listener actually hears",
+          "body": "A line such as “Meet at 9:45 in Room 204” is compact on the page. Say the time and room number aloud and write the version you intend to record. Decide whether the final number sounds like “two hundred and four” or “two oh four.” Run the line in context. The more natural pronunciation matters more than a difference of a single written word."
         },
         {
-          "title": "What the estimate can and cannot tell you",
-          "body": "The estimate can tell you whether the current inputs belong near the slot, where the section marks fall, and which direction a revision should move. It cannot measure your breathing, audience, room, nerves or the exact length of a live run. Treat a timed run as evidence for the next calculation, not as proof that the formula is wrong."
+          "title": "Keep one change between takes",
+          "body": "Save a copy of the first duration. Leave the script timer at the same rate while you shorten one sentence. Read the revision from the sentence before it to the one after it, so you hear the joins. If you still stumble over the transition, change the phrasing. A shorter script can take longer when you have to slow down to make sense of it."
+        },
+        {
+          "title": "Account for a silent action in a tutorial",
+          "body": "Say “Choose Export” and actually make the selection. If the next panel usually takes five seconds to open, include that delay in the script timer only when you intend to wait silently. If you explain a file setting while the panel opens, the clock is already running during the explanation. Try the slower device you expect viewers to use and decide whether a pause helps them follow you."
         }
       ]
     },
     {
       "id": "run-the-loaded-example",
       "title": "Run the loaded example, then time your own script",
-      "body": "The checked example gives you a known starting point: the preset is editable, the forward result is shown as mm:ss, and the section time points sit below the tool. Change the script, rate or planned pauses and watch the result replace the earlier one. When the draft is ready, use the same page to move from the total to section-by-section rehearsal.\n\nThe home page carries the site's calculator as well, so you can return to the [calculator on the home page](/#tool) for the same core task. For a broader pace reference before choosing a rate, use the [5-minute speech word-count guide](/how-many-words-is-a-5-minute-speech/). If your source is a document that needs tidying before counting, use the [PDF-to-Word cleanup guide](/convert-ai-pdf-to-word/) first. The links are optional steps around the timing task; the loaded tool remains the place to test the current script.\n\nWhen you are ready to check the example or your own draft, [time the loaded script](#tool).",
+      "body": "Use the example button to restore the five-minute talk, then try one change that matters to your recording. Add twelve seconds for applause. At the starting pace the script timer now reads 05:12. Keeping the original slot calls for a cut of thirty words. In the manual field enter 645, leave the pauses at 42 seconds and check for 05:00. Clear that field once you are ready to make the cut in the actual text.\n\nIf all you need is a quick duration from a count, the [calculator on the home page](/#tool) is a convenient starting point. The [5-minute speech word-count guide](/how-many-words-is-a-5-minute-speech/) helps you plan a talk. The [PDF-to-Word cleanup guide](/convert-ai-pdf-to-word/) explains how to remove running headers. For the next run, [time the loaded script](#tool) with your revised copy.",
       "items": [
         {
-          "title": "Keep the inputs and the result together",
-          "body": "Read the script or word count, rate and pause total together with the mm:ss result. If the result looks wrong, check the current inputs before changing the script. A cleared result after an invalid entry is intentional; it protects you from carrying an old time into a new draft."
+          "title": "Read the downloaded file before handing it over",
+          "body": "Select Download TXT in the script timer. Open the file and check the first line for the word count, speaking rate, pause seconds and total. The lines underneath give paragraph starts, word counts and short excerpts. They can reveal the opening of a private passage. Send the cue file only to people who need it and keep the full script separately."
         },
         {
-          "title": "A final rehearsal habit",
-          "body": "Run the script once for the total, then once for the section marks. Note where the stopwatch differs from the estimate, decide whether pace or wording caused the difference, and make the next edit in the input that addresses that cause. Return to the tool after each meaningful change so the marks and the total describe the same version."
+          "title": "Run one final check with the pictures",
+          "body": "Put the cue sheet beside the actual video or slide deck. Rehearse from the first frame through the last transition without stopping to correct yourself. Circle the first cue that misses its picture. Use the script timer to try a shorter line at that point. When the speaker can reach the picture twice at a comfortable pace, keep that wording in the recording copy."
+        },
+        {
+          "title": "Share a precise note with the next reader",
+          "body": "Send the revision date, the cue you checked and the action you want to see. A note such as “At 01:06, the chart has to be fully visible before the next line” gives another reader a clear test. Attach a recording or a transcript only with permission. The text file from the script timer contains cue excerpts and timings, so a colleague still needs the final reading copy to perform the full passage."
         }
       ]
     }
