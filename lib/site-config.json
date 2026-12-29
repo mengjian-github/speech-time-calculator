@@ -232,6 +232,17 @@
       "navLabel": "PDF to Word Guide",
       "lastModified": "2026-12-28",
       "canonical": "/convert-ai-pdf-to-word/"
+    },
+    {
+      "path": "/script-timer/",
+      "contentKey": "script-timer",
+      "role": "tool_variant",
+      "title": "Script Timer – Fit Your Script to Its Time Slot",
+      "description": "Time a whole or sectioned script against a fixed slot. Set words per minute and pause seconds to get mm:ss, section time points and a checked 675-word example.",
+      "index": true,
+      "navLabel": "Script timer",
+      "lastModified": "2026-12-29",
+      "canonical": "/script-timer/"
     }
   ],
   "nav": [
@@ -246,6 +257,10 @@
     {
       "label": "5-Minute Speech Words",
       "href": "/how-many-words-is-a-5-minute-speech/"
+    },
+    {
+      "label": "Script timer",
+      "href": "/script-timer/"
     }
   ],
   "navGroups": [],

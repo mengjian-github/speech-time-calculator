@@ -12,6 +12,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import SpeechWordsGuidePage from "./SpeechWordsGuidePage";
+import ScriptTimerPage from "./ScriptTimerPage";
 import ConvertAiPdfGuidePage from "./ConvertAiPdfGuidePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -34,5 +35,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/terms/": TermsPage,
   "/how-many-words-is-a-5-minute-speech/": SpeechWordsGuidePage,
+  "/script-timer/": ScriptTimerPage,
 };
 

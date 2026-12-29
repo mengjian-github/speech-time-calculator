@@ -1,0 +1,115 @@
+{
+  "title": "Script Timer – Fit Your Script to Its Time Slot",
+  "description": "Time a whole or sectioned script against a fixed slot. Set words per minute and pause seconds to get mm:ss, section time points and a checked 675-word example.",
+  "h1": "Script Timer: Fit Your Script to Its Time Slot",
+  "heroText": "Paste a whole or sectioned script, or enter a word count, and see how long it takes at your rehearsal pace. The editable preset is already loaded, with the result and section time points shown below the tool.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-words-and-pauses-set-the-clock",
+      "title": "How words and planned pauses set the clock",
+      "body": "The timer uses one formula for a forward estimate:\n\n**seconds = words × 60 ÷ words per minute + pause seconds**\n\nThe multiplication converts a word count into speaking time at the selected rate. The pause term is added because those seconds are part of the slot even though no words are being spoken. The result is displayed as mm:ss, while the underlying calculation stays in seconds until the display is prepared.\n\nOnly the displayed result is rounded to the nearest second. That keeps display rounding within half a second of the calculated value; it does not change the words, rate or pause inputs. This matters when a script lands close to a boundary: the visible time can be rounded, but the calculation has not silently altered the script or the pace you entered.\n\nThe applicable source is the site's counting and pause rule, reproduced here as a formula rather than taken from a dated pace table. The [site's how-it-works section](/#how-it-works) gives the same rule its wider context. No edition is involved because the operation is arithmetic: words are counted, the rate is expressed in words per minute, pauses are entered in seconds, and the output is expressed as minutes and seconds.",
+      "items": [
+        {
+          "title": "Required inputs and derived values",
+          "body": "The required inputs are the script or its word count, the speaking rate, and the planned pause seconds. A whole script and a sectioned script use the same calculation; sectioning changes what you can inspect in the result, not the formula for the total. The derived values are the speaking seconds, the total seconds after pauses, the mm:ss display, and the time points shown for sections. A section time point is read from the result details rather than entered as a separate timing assumption."
+        },
+        {
+          "title": "What happens when an input is missing or invalid",
+          "body": "A blank word count, a missing rate, a zero rate, a negative value or another unusable entry does not produce a derived result. The tool should show a readable message instead of NaN, an invented time or the result from an earlier calculation. The previous output must clear when the input becomes invalid, so a visitor never mistakes stale timing for the current script."
+        },
+        {
+          "title": "A quick keyboard check",
+          "body": "You can check the live behaviour without leaving the page: start with the valid loaded preset, replace the rate with zero, then enter a different positive rate. The first change should remove the earlier result; the final change should produce a new result from the new inputs. Repeat the same valid → invalid → different valid sequence on desktop and mobile. If you arrive through a supported query string, treat its values as inputs to the same check rather than as a second result. At 320×568 and on desktop, the script input remains visible and usable while the result is read below the tool."
+        }
+      ]
+    },
+    {
+      "id": "checked-example",
+      "title": "Checked example: 675 words, 150 WPM and 30s pauses",
+      "body": "The loaded example is worked in full:\n\n**675 words × 60 seconds ÷ 150 words per minute = 270 seconds of speech**\n\n**270 seconds of speech + 30 pause seconds = 300 seconds**\n\n**300 seconds = 5:00**\n\nWith the preset untouched, the live result is 5:00. The result details below the tool also provide the section time points for the script, so the total is not the only thing you can check. A whole script can be timed as one item; a sectioned script gives you marks to use while rehearsing.\n\nThe example is checked in the other direction as well. Starting with a 5:00 slot, the same pause total and the same rate gives:\n\n**floor((300 − 30) × 150 ÷ 60) = floor(675) = 675 words**\n\nThat reverse check is independent because it begins with the available slot rather than the word count. It confirms that the forward estimate and the word-budget mode agree on the same inputs. The floor is intentional in reverse mode: a budget is a whole number of words, so a fractional final word is not promised.",
+      "items": [
+        {
+          "title": "What to compare in the live result",
+          "body": "Compare the entered word count, rate and pause seconds with the displayed mm:ss, then inspect the section time points underneath. The output is not a second script or a suggested rewrite; it is the result of the current inputs. Change one input and the result should be recalculated from that change. If the old value remains visible, clear the invalid or outdated state before trusting the new reading."
+        },
+        {
+          "title": "Why the reverse check is useful",
+          "body": "A forward estimate answers how long a draft takes. The reverse check answers whether that draft fits a slot after planned pauses have been reserved. Using both directions catches a common planning error: a word count that looks reasonable for the speaking rate can still be too long once the silent time is added. The checked example makes that relationship visible without requiring a separate spreadsheet."
+        }
+      ]
+    },
+    {
+      "id": "build-to-a-fixed-slot",
+      "title": "Build a script to a fixed time slot",
+      "body": "When the slot is fixed before the script is finished, use the tool's reverse mode. Enter the slot length, pause seconds and speaking rate. The tool first finds the usable speaking seconds by removing the planned pauses from the slot, then applies the rate and floors the result:\n\n**word budget = floor(usable seconds × words per minute ÷ 60)**\n\nThe budget is the largest whole-word count supported by those inputs. It is a drafting ceiling, not a requirement to fill every word. Leave room for the pauses you have not planned, and treat the result as a target to revise against rather than a guarantee of delivery time.\n\nFor pace benchmarks across common speech lengths, see [how many words is a 5-minute speech](/how-many-words-is-a-5-minute-speech/). That page is useful when you need a starting rate or a comparison band; this page is where you apply your own rate and pause total to the actual slot. If a draft has been extracted from a PDF or another document, [clean up the drafted script](/convert-ai-pdf-to-word/) before counting it, so headers, page furniture and broken spacing do not become part of your word total.",
+      "items": [
+        {
+          "title": "Why the budget is floored",
+          "body": "The reverse calculation can produce a fraction of a word. Since a script cannot be delivered as a fraction of a word, the tool rounds down. Rounding down is conservative: it never promises more words than the entered slot can hold under the stated rate and pauses. The forward mode has a different job, which is why its displayed time is rounded to the nearest second rather than flooring a word count."
+        },
+        {
+          "title": "When the slot cannot cover the pauses",
+          "body": "If the pause total is longer than the slot, there are no usable speaking seconds and no word budget should be derived. The same principle applies to a missing slot, a missing rate or an invalid rate. A readable error is more useful than a negative budget or an apparently precise result built from impossible inputs."
+        },
+        {
+          "title": "A practical drafting loop",
+          "body": "Set the slot and pauses first, choose the rate you can sustain in rehearsal, and use the resulting budget to shape the draft. After editing, paste the new script into the forward mode and compare its mm:ss with the slot. If the draft is over, trim words or revisit the rate assumption; do not solve an overlong script by entering a pace you have not tested."
+        }
+      ]
+    },
+    {
+      "id": "rehearse-section-by-section",
+      "title": "Rehearse section by section with target times",
+      "body": "The result details give each section a time point. Read those marks before you practise and use them as per-section targets: start the rehearsal stopwatch, begin the first section, and note whether you reach the next mark when the section ends. The marks turn one total into a sequence you can correct while the script is still editable.\n\nA section that runs past its mark is not automatically a speaking-rate problem. It may contain denser wording, an explanation that needs more time, or a transition you have not yet learned to deliver. Adjust the rate when your measured pace is genuinely different from the planning rate. Trim words when the content is simply too long for the mark. Keeping those two remedies separate prevents a faster rehearsal from hiding an oversized section.\n\nThe pasted script is processed in the browser, so the page can calculate the timing without sending the script text elsewhere. That local workflow is useful during repeated revisions: edit the section, read the new time point, and rehearse again without rebuilding a separate timing sheet.",
+      "items": [
+        {
+          "title": "Set the marks before the first run",
+          "body": "Read the section time points from the result details and write them beside the corresponding parts of your working script or keep them visible in the tool. A mark is a target for comparison, not a command to rush. Begin with the total, then use the section marks to locate where the run departs from the plan."
+        },
+        {
+          "title": "Choose the correction that matches the cause",
+          "body": "If a section is late because the whole delivery is slower than the entered rate, measure a representative read and update the rate. If the rate is sound but one section still passes its mark, remove or condense words there. If pauses are the issue, revise the planned pause total rather than pretending the extra silence is speech. Each change should be made in the input that actually describes the problem."
+        },
+        {
+          "title": "Use the total as a final check",
+          "body": "After section-level corrections, return to the total mm:ss. A script can meet every local mark and still miss the slot if the marks were read from an outdated result, so recalculate after edits. The final total and the section time points should describe the same current draft."
+        }
+      ]
+    },
+    {
+      "id": "where-timed-runs-differ",
+      "title": "Where timed runs differ from the estimate",
+      "body": "The estimate is a planning figure to check a timed run against, not a measurement of the run itself. Real pace drifts: a speaker may slow down for unfamiliar wording, numbers, emphasis or a difficult transition, then speed up again when the material becomes familiar. Unplanned pauses accumulate as well, including breaths, hesitation, audience response, movement and the small gaps that do not appear in the script's word count.\n\nThat is why a clean arithmetic result and a rehearsal result answer different questions. The arithmetic tells you what the entered words, rate and planned pauses imply. A timed run tells you what happened in that particular delivery. Use the difference to calibrate the next estimate, but do not treat one run as a permanent pace for every section or every audience.\n\nThe tool's rehearsal stopwatch and measured-pace comparison are there for that calibration. Record a representative run, compare it with the planning rate, and update the rate when the evidence supports it. If a run is unusually slow, inspect the passage and the pauses before changing the whole script. If it is consistently faster, the original rate may be too conservative. The useful output is the comparison, not a claim that the estimate predicted the live event exactly.",
+      "items": [
+        {
+          "title": "Pace drift",
+          "body": "A single words-per-minute value compresses a changing delivery into one planning input. Dense explanations, quotations, technical terms and deliberate emphasis can take longer than familiar sentences. Measure more than one kind of passage when you need a rate that represents the script rather than its easiest paragraph."
+        },
+        {
+          "title": "Unplanned pauses",
+          "body": "Planned pause seconds belong in the formula because you know they are part of the slot. Unplanned pauses do not appear until the run, so they create a gap between the estimate and the stopwatch. A rehearsal is the place to notice them, decide which are intentional, and add only the recurring ones to the planning total."
+        },
+        {
+          "title": "What the estimate can and cannot tell you",
+          "body": "The estimate can tell you whether the current inputs belong near the slot, where the section marks fall, and which direction a revision should move. It cannot measure your breathing, audience, room, nerves or the exact length of a live run. Treat a timed run as evidence for the next calculation, not as proof that the formula is wrong."
+        }
+      ]
+    },
+    {
+      "id": "run-the-loaded-example",
+      "title": "Run the loaded example, then time your own script",
+      "body": "The checked example gives you a known starting point: the preset is editable, the forward result is shown as mm:ss, and the section time points sit below the tool. Change the script, rate or planned pauses and watch the result replace the earlier one. When the draft is ready, use the same page to move from the total to section-by-section rehearsal.\n\nThe home page carries the site's calculator as well, so you can return to the [calculator on the home page](/#tool) for the same core task. For a broader pace reference before choosing a rate, use the [5-minute speech word-count guide](/how-many-words-is-a-5-minute-speech/). If your source is a document that needs tidying before counting, use the [PDF-to-Word cleanup guide](/convert-ai-pdf-to-word/) first. The links are optional steps around the timing task; the loaded tool remains the place to test the current script.\n\nWhen you are ready to check the example or your own draft, [time the loaded script](#tool).",
+      "items": [
+        {
+          "title": "Keep the inputs and the result together",
+          "body": "Read the script or word count, rate and pause total together with the mm:ss result. If the result looks wrong, check the current inputs before changing the script. A cleared result after an invalid entry is intentional; it protects you from carrying an old time into a new draft."
+        },
+        {
+          "title": "A final rehearsal habit",
+          "body": "Run the script once for the total, then once for the section marks. Note where the stopwatch differs from the estimate, decide whether pace or wording caused the difference, and make the next edit in the input that addresses that cause. Return to the tool after each meaningful change so the marks and the total describe the same version."
+        }
+      ]
+    }
+  ]
+}

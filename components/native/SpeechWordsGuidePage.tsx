@@ -32,6 +32,7 @@ export default function SpeechWordsGuidePage({ content }: { content: PageContent
           ) : null}
           <DocRelated
             links={[
+              { label: "Script timer: fit your script to its time slot", href: "/script-timer/" },
               { label: "Convert AI PDF to Word guide", href: "/convert-ai-pdf-to-word/" },
               { label: "Pricing", href: "/pricing/" },
               { label: "Contact", href: "/contact/" },
