@@ -37,7 +37,10 @@ export default function ContactPage({ content }: { content: PageContent }) {
       <SiteHeader />
       <main id="main" className="page-main">
         <DocShell>
-          <DocHeader content={content} />
+          <DocHeader
+            content={content}
+            checkedLabel={uiStringsFor(content.language ?? "en").lastUpdated}
+          />
           <div className="contact-layout">
             <div className="contact-form-col">
               <ContactForm
