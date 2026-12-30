@@ -196,7 +196,116 @@ function Section({
             />
           </figure>
         ) : null}
+        {section.id === "paragraph-timecodes" && section.table ? (
+          <ParagraphTimeline rows={section.table.rows} />
+        ) : null}
       </div>
     </section>
+  );
+}
+
+function parseTime(value: string): number {
+  const [minutes, seconds] = value.split(":").map(Number);
+  return (minutes || 0) * 60 + (seconds || 0);
+}
+
+function formatTime(total: number): string {
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+/** A code-drawn timeline of the paragraph start markers in the section's own
+ *  table: one coral bar per passage's speaking time, a pale block for its
+ *  pause, and the start marker above each bar. */
+function ParagraphTimeline({ rows }: { rows: { cells: string[] }[] }) {
+  const passages = rows.map((row) => {
+    const [n, , speaks, pause, starts] = row.cells;
+    return {
+      n: n ?? "",
+      speaks: parseTime(speaks ?? "00:00"),
+      pause: parseTime(pause ?? "00:00"),
+      start: parseTime(starts ?? "00:00"),
+    };
+  });
+  const last = passages[passages.length - 1];
+  const total = last ? last.start + last.speaks : 0;
+  if (!passages.length || total <= 0) return null;
+
+  const left = 24;
+  const right = 796;
+  const scale = (right - left) / total;
+  const x = (seconds: number) => left + seconds * scale;
+  const ticks = Array.from({ length: Math.floor(total / 30) + 1 }, (_, i) => i * 30);
+  const startsLabel = passages.map((p) => formatTime(p.start)).join(" · ");
+  const endLabel = formatTime(total);
+
+  return (
+    <figure className="timeline-figure">
+      <div className="ss-scroll timeline-scroll">
+      <svg
+        viewBox="0 0 820 128"
+        role="img"
+        aria-label={`Paragraph timeline: start markers at ${startsLabel}; the run ends at ${endLabel}. Each coral bar is one passage's speaking time and each pale block is the pause after it.`}
+      >
+        {passages.map((p) => {
+          const speakX = x(p.start);
+          const speakW = Math.max(p.speaks * scale, 1);
+          const pauseW = p.pause * scale;
+          const labelX = Math.min(speakX, right);
+          const anchor = speakX + 110 > right ? "end" : "start";
+          return (
+            <g key={p.n}>
+              <text x={labelX} y={36} textAnchor={anchor} className="timeline-label">
+                {`P${p.n} · ${formatTime(p.start)}`}
+              </text>
+              <rect x={speakX} y={48} width={speakW} height={32} rx={3} className="timeline-seg" />
+              {p.pause > 0 ? (
+                <>
+                  <rect
+                    x={speakX + speakW}
+                    y={48}
+                    width={pauseW}
+                    height={32}
+                    rx={3}
+                    className="timeline-pause"
+                  />
+                  {pauseW > 28 ? (
+                    <text
+                      x={speakX + speakW + pauseW / 2}
+                      y={64}
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      className="timeline-pause-text"
+                    >
+                      {`${p.pause}s`}
+                    </text>
+                  ) : null}
+                </>
+              ) : null}
+            </g>
+          );
+        })}
+        <line x1={left} y1={92} x2={right} y2={92} className="timeline-axis" />
+        {ticks.map((t) => (
+          <g key={t}>
+            <line x1={x(t)} y1={88} x2={x(t)} y2={96} className="timeline-axis" />
+            <text
+              x={x(t)}
+              y={114}
+              textAnchor={t === 0 ? "start" : t === total ? "end" : "middle"}
+              className="timeline-tick"
+            >
+              {formatTime(t)}
+            </text>
+          </g>
+        ))}
+      </svg>
+      </div>
+      <figcaption>
+        Start markers at {startsLabel}. Each coral bar is one passage’s speaking time, the pale blocks
+        are the pauses after it, and the run ends at {endLabel}.
+      </figcaption>
+    </figure>
   );
 }
