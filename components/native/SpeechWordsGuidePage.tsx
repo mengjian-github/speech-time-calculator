@@ -24,7 +24,10 @@ export default function SpeechWordsGuidePage({ content }: { content: PageContent
                     pace-and-pause arithmetic to your own words. The count stays in
                     your browser. Working from an AI-generated PDF instead? Our{" "}
                     <a href="/convert-ai-pdf-to-word/">guide to converting an AI PDF to Word</a>{" "}
-                    covers export, cleanup and timing the finished script.
+                    covers export, cleanup and timing the finished script. If you
+                    already have a draft and only want its runtime, our{" "}
+                    <a href="/script-timer/">script timer</a> gives you the
+                    timing and timecodes without changing a word.
                   </p>
                 </div>
               }

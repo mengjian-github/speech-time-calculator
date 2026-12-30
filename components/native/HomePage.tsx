@@ -54,6 +54,10 @@ export default function HomePage({ content }: NativeRouteProps) {
             <Section key={section.id} section={section} faq={faq} closingLabel={closingLabel} tone={index % 2 === 1} />
           ))}
           <div className="chrome-width home-inner">
+            <p>
+              Already have a script and need it to fit a fixed slot? Paste it into the{" "}
+              <a href="/script-timer/">script timer</a> to check its timing and paragraph timecodes.
+            </p>
             <p className="home-updated">
               Last updated: <time dateTime={updatedAt}>{updatedLabel}</time>
             </p>
