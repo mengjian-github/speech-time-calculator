@@ -822,7 +822,7 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
 .doc-section li,
 .doc-col > h2,
 .doc-col > .doc-items,
-.doc-col > .doc-faq { max-width: 74ch; line-height: 1.7; }
+.doc-col > .doc-faq { max-width: 68ch; line-height: 1.7; }
 
 .doc-section p { margin-block: 0 14px; }
 
@@ -904,6 +904,8 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
 .section-items h3 { font-size: 16.5px; margin: 0 0 6px; }
 
 .section-items p { margin: 0; color: var(--text-muted); font-size: 15px; }
+
+.section-items li p + p { margin-top: 0.6em; }
 
 .section-table-wrap { overflow-x: auto; margin-top: 18px; }
 
@@ -1314,6 +1316,6 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
 .doc-col > ul,
 .doc-col > ol,
 .doc-faq,
-.doc-faq dd { max-width: 76ch; }
+.doc-faq dd { max-width: 68ch; }
 .timing-figure { margin: 16px 0; }
 .contact-summary-table { margin-top: 16px; font-size: 0.9rem; }

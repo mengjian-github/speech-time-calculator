@@ -160,15 +160,23 @@ function stripEvidenceMarkers(value: string): string {
   return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
-function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
-  if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+function sanitizeParagraph(paragraph: string): string {
+  return (paragraph.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())
     .filter(Boolean)
     .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
     .join(" ")
     .trim();
+}
+
+function sanitizeProse(value: string): string {
+  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+  if (!normalized) return "";
+  return normalized
+    .split(/\n\s*\n/)
+    .map((paragraph) => sanitizeParagraph(paragraph.replace(/\s*\n\s*/g, " ")))
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 export function sanitizePageContent(page: PageContent): PageContent {

@@ -31,7 +31,7 @@
     {
       "id": "checked-example",
       "title": "Checked example: 675 words, 150 WPM and 30s pauses",
-      "body": "The opening example is a short talk about a workshop. It gives you a reference result before you paste confidential or unfinished material. With the preset loaded, the script timer counts 675 words. At 150 words per minute that is four and a half minutes, or 270 seconds. The planned pauses use another thirty seconds. Together they occupy exactly 05:00.\n\nTry reducing the pace to 135 words per minute. The script now takes five minutes to speak and the pauses take the duration to 05:30. That small change in pace is enough to lose the time you wanted for the entire closing demonstration. Which part of the story could you leave out?",
+      "body": "The opening example is a short talk about a workshop. It gives you a reference result before you paste confidential or unfinished material. With the preset loaded, the script timer counts 675 words. Checking the spoken word count apart from the pause allowance keeps both halves of the budget easy to verify on your own. The planned pauses use another thirty seconds. Together they occupy exactly 05:00.\n\nTry reducing the pace to 135 words per minute. The script now takes five minutes to speak and the pauses take the duration to 05:30. That small change in pace is enough to lose the time you wanted for the entire closing demonstration. Which part of the story could you leave out?",
       "items": [
         {
           "title": "Work out the size of the cut",

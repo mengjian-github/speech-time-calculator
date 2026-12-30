@@ -45,15 +45,15 @@
       "items": [
         {
           "title": "Compare a toast with a sales pitch",
-          "body": "For a three-minute toast, allow twenty seconds for a laugh and a glass to be raised. At a conversational pace you have room for 400 words. For a ten-minute proposal at 140 words per minute, allowing forty-five seconds for silence gives 1,295 words. The speech time calculator uses the same rule for each task, even though the right opening and ending can sound very different."
+          "body": "For a three-minute toast, allow twenty seconds for a laugh and a glass to be raised. At a conversational pace you have room for 400 words.\n\nFor a ten-minute proposal at 140 words per minute, allowing forty-five seconds for silence gives 1,295 words.\n\nThe speech time calculator uses the same rule for each task, even though the right opening and ending can sound very different."
         },
         {
           "title": "Check a result near the boundary",
-          "body": "At 145 words per minute and 23 seconds of pauses, a 300-second limit leaves 277 seconds for speech. That works out to just over 669 words. The speech time calculator returns 669. If you raise pauses to the full 300 seconds, the budget becomes zero. Shorten the activity, change the slot or ask for more time before adding narration."
+          "body": "At 145 words per minute and 23 seconds of pauses, a 300-second limit leaves 277 seconds for speech. That works out to just over 669 words. The speech time calculator returns 669.\n\nIf you raise pauses to the full 300 seconds, the budget becomes zero. Shorten the activity, change the slot or ask for more time before adding narration."
         },
         {
           "title": "Keep questions and introductions separate",
-          "body": "Imagine a ten-minute conference slot that includes two minutes of questions and a thirty-second introduction by a host. You have 450 seconds left before accounting for your own pauses. Enter that smaller target if the host and questions are already excluded. When you time the actual draft later, compare it with seven minutes and thirty seconds."
+          "body": "Imagine a ten-minute conference slot that includes two minutes of questions and a thirty-second introduction by a host. You have 450 seconds left before accounting for your own pauses.\n\nEnter that smaller target if the host and questions are already excluded. When you time the actual draft later, compare it with seven minutes and thirty seconds."
         }
       ],
       "body": "The speech time calculator also works backwards. Use the target option to convert a time limit to a maximum whole-word count. Put your slot in seconds, select a realistic pace and set aside time that belongs to music, questions or a demonstration. The result is a ceiling under the assumptions you entered. A shorter first draft gives you room to discover which parts deserve more time."
@@ -133,7 +133,7 @@
         },
         {
           "title": "Leave room for an interpreter",
-          "body": "For a short bilingual welcome, budget the two voices separately. Your 90 words at 135 words per minute take 40 seconds. A translation of 110 words at 120 takes 55 seconds. Allow five seconds to change speakers. The welcome needs a minute and forty seconds. In a two-minute slot you have twenty seconds left for an introduction or an unexpected delay."
+          "body": "For a short bilingual welcome, budget the two voices separately. Time the 90-word greeting and the 110-word translation as two passages, then add five seconds to change speakers. The welcome needs a minute and forty seconds. In a two-minute slot you have twenty seconds left for an introduction or an unexpected delay. If the slot tightens, shorten the greeting first: listeners already expect it to be brief."
         }
       ],
       "body": "A pair of presenters share a four-minute briefing. The first has 240 words and speaks at 120 words per minute. The second has 225 words and speaks at 150. Those parts take 120 and 90 seconds. Leave ten seconds for the microphone to change hands. The total comes to 220 seconds, or 03:40. Keep the remaining twenty seconds available until both speakers have practiced in the room."
@@ -251,7 +251,55 @@
     {
       "body": "In a pasted script, a line break starts another passage. Empty lines contribute no words. The speech time calculator distributes the estimated speaking time according to each passage’s share of the count and divides the pause allowance equally between adjacent passages. The first marker is zero. Later markers are estimates derived from that model, so compare them with a separate clock during practice.",
       "id": "paragraph-timecodes",
-      "title": "Use paragraph starts as rehearsal cues"
+      "title": "Use paragraph starts as rehearsal cues",
+      "table": {
+        "caption": "Paragraph start markers for a 300-word script at 150 words per minute with 30 seconds of pauses: the 30 seconds is split equally across the three gaps between passages, so each gap adds 10 seconds and the whole run ends at 02:30.",
+        "columns": [
+          "Passage",
+          "Words",
+          "Speaks for",
+          "Pause after",
+          "Starts at"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "60",
+              "00:24",
+              "00:10",
+              "00:00"
+            ]
+          },
+          {
+            "cells": [
+              "2",
+              "90",
+              "00:36",
+              "00:10",
+              "00:34"
+            ]
+          },
+          {
+            "cells": [
+              "3",
+              "100",
+              "00:40",
+              "00:10",
+              "01:20"
+            ]
+          },
+          {
+            "cells": [
+              "4",
+              "50",
+              "00:20",
+              "00:00",
+              "02:10"
+            ]
+          }
+        ]
+      }
     },
     {
       "body": "The speech time calculator counts groups of nonblank characters separated by whitespace. Two spaces between words count the same as one. “Follow-up” occupies one group, and a dash surrounded by spaces occupies a group on its own. This explains many small differences from a writing app. To estimate spoken time, shape the text around the sounds you intend to make.",

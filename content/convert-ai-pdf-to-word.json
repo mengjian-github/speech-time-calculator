@@ -2,7 +2,7 @@
   "title": "Convert AI PDF to Word: Clean It Up & Check Speech Time",
   "description": "Turn an AI-generated PDF into an editable Word file, clean up headers and line breaks, then paste your script into a speech time calculator to check timing.",
   "h1": "Convert AI PDF to Word and Get Your Script Ready to Time",
-  "heroText": "Convert the PDF in Word first. Use the timer for your spoken lines.",
+  "heroText": "The cleanest route is usually to go back to the tool that made the PDF and export Word or plain text directly. When you only have the PDF, Microsoft Word can open and convert it, or you can use a reputable converter. This guide walks through those routes in order, then shows how to remove page artifacts before timing the script. The conversion happens in Word, another application, or a conversion service — not on this page.",
   "ctas": [
     {
       "label": "Open the Speech Time Calculator",
@@ -13,171 +13,81 @@
   "sections": [
     {
       "id": "scope-and-route",
-      "title": "Choose the route that keeps your script intact",
-      "body": "“Convert AI PDF to Word” can describe two jobs. You may need a document an editor can revise, or you may simply want the words you will say aloud. For editing, keep headings, references and any notes the editor needs. For timing, work from a separate reading copy containing only spoken lines. Using one file for both jobs makes it easy to delete a source note or count a page number as narration.",
-      "items": [
-        {
-          "title": "First check",
-          "body": "Can you select a complete sentence? A picture of a page and a page containing text can look identical."
-        },
-        {
-          "title": "Check what you actually received",
-          "body": "Open the PDF in a reader and try selecting a sentence. Paste that sentence into a blank local document. If you see the right words in the right order, text extraction may be straightforward. If the entire page selects as a picture, investigate whether you have an image-only page. A PDF can also contain a mixture of pictures and selectable text. Sample a middle page and the final page as well."
-        },
-        {
-          "title": "Keep a reference copy",
-          "body": "Save the original PDF under a name you will recognize, including its date or draft number. Work on a separate copy. Mark the first words of the opening, the last sentence, a line containing a number and the heading of each major section. These give you quick places to check for a missing page, a duplicate passage or an accidental switch to an older draft."
-        }
-      ]
+      "title": "First, know what this guide does — and where conversion happens",
+      "body": "This is a step-by-step guide for people who already have an AI-generated PDF and need an editable script. It is **not** an on-page PDF converter, file-upload widget, or PDF-to-Word tool. There is no PDF upload box here, and nothing you do in this guide converts a document on this site. You will convert the file in one of three places: the AI application that produced it, Microsoft Word, or a separate desktop or web converter. Afterward, this site’s calculator handles a different job: estimating how long the cleaned text will take to speak.\n\nChoose your route by looking at what you still control:\n\n1. **You can return to the original AI conversation or project:** try its native export first. A direct export does not have to reconstruct the document from a finished page description.\n2. **You only have a born-digital PDF and desktop Word:** open the PDF in Word and let Word make an editable copy.\n3. **The PDF is scanned, Word produces unusable ordering, or you do not have desktop Word:** consider a converter with OCR or document-layout features, after checking its privacy terms.\n\nKeep the original PDF unchanged. Save every conversion as a new working file so you can compare doubtful passages against the source. That comparison matters even when the conversion looks tidy: a fluent-looking paragraph can still be missing a footnote, split at a column boundary, or ordered incorrectly around a text box."
     },
     {
       "id": "method-1-source-export",
-      "title": "Start with the document that produced the PDF",
-      "body": "Go back to the original writing workspace if you still have access. Find the version that matches the PDF and look for a Word document or plain text export. Some tools offer a document download while others let you copy the generated response. Check what your tool actually provides. A command labeled “Convert AI PDF to Word” is unnecessary when you can already save the editable draft directly.",
+      "title": "Method 1: Export from the source AI tool",
+      "body": "If the AI tool that created the PDF offers a native Word, DOCX, rich-text, or plain-text export, use that before attempting PDF conversion. Exporting from the source avoids PDF reflow because you are not asking another program to infer sentences, paragraphs, and reading order from positioned marks on a page. Copying the answer text directly into a new Word document is the fallback when the tool offers copying but no document export.\n\nAI products change their menus and supported exports, so confirm the steps in that product’s current official help pages rather than following a screenshot from an old tutorial. Look in the product’s help center for terms such as **export**, **download**, **DOCX**, **Word**, or **copy response**, and follow only the procedure documented for your app and account interface. Do not assume that a tool can export DOCX merely because it can generate text, or that the export will match a PDF generated separately.\n\nA practical source-export sequence is:\n\n1. Open the original conversation, document, or project in the AI tool.\n2. Check its documented export or download menu for a Word or text option.\n3. If no document export exists, select the response text, copy it, and paste it into a blank Word document.\n4. Compare the beginning, middle, and end with the AI tool’s displayed answer. Include any tables or lists you intend to speak from.\n5. Save a working `.docx` copy, then continue to the cleanup section. Source exports can still contain AI preambles, markdown-like symbols, citations, or formatting you do not want to read aloud.",
       "items": [
         {
-          "title": "Version check",
-          "body": "Compare the last revision to the PDF before making a fresh edit. A convenient source can still be an older version."
-        },
-        {
-          "title": "Compare before editing",
-          "body": "Match the first and last lines against the PDF. Look for edits added after the original response was generated, especially a replacement ending or a correction to a name. An editable source can be easier to work with and still be the wrong version. Where the PDF contains comments or adjustments made later, bring those changes across deliberately and keep a note of any uncertainty."
-        },
-        {
-          "title": "Use plain text when layout is disposable",
-          "body": "If the end product is a spoken introduction, copy the final prose into a new Word document and apply your own speaking layout. Use a larger font and paragraph breaks where you need breathing room. Compare the order of the lines with the reference PDF. Check whether a copied list lost a number or a label that you intend to read aloud."
+          "title": "Why this route still needs a read-through",
+          "body": "Avoiding PDF reflow does not prove that you exported the complete or latest version. A regenerated answer, an edited conversation branch, or a PDF made from a different prompt can leave you with the right-looking file and the wrong script. Use the document title, opening sentence, and final paragraph as identity checks, then skim headings against your intended outline."
         }
       ]
     },
     {
       "id": "method-2-word-open",
-      "title": "Open a text-heavy PDF in desktop Word",
-      "body": "Microsoft’s support article “Opening PDFs in Word” explains how a supported desktop version reconstructs an editable document from a PDF. Use File, then Open, and choose your working copy. Read the conversion message and proceed if the file is appropriate to open. Save the converted result as a separate Word document in DOCX format. The menu wording can vary with the release and operating system.",
+      "title": "Method 2: Open and convert the PDF in Word",
+      "body": "Microsoft’s official Word support documentation describes opening a PDF directly in Word so Word can convert it into an editable document. The source to check is Microsoft Support’s **“Edit PDF content in Word”** article on support.microsoft.com, which covers Microsoft Word for Microsoft 365 and the desktop Word releases listed in that article. Menu wording and dialog buttons can vary slightly by release, so match them to the version named on the support page you are viewing.\n\nFollow this sequence in desktop Word:\n\n1. Open Word and choose **File > Open**. In versions that show the **Open** dialog directly, use that dialog and browse to the PDF.\n2. Select the PDF. If the file dialog filters by document type, make sure PDF files are visible rather than assuming the file is missing.\n3. Open it and allow Word to convert the document. Word may tell you that it will make a copy and convert it to an editable Word document; confirm that operation.\n4. Review the converted document before editing extensively. Check page order, columns, lists, tables, footnotes, and paragraphs near page breaks against the original PDF.\n5. Choose **File > Save As**, select a new location or filename, and save as **Word Document (.docx)**. Keep the PDF as your reference copy.\n\nOpening a PDF in Word is not the same as placing the PDF as a non-editable object in a document. You want Word’s conversion result, with text you can select and revise. If you only need one paragraph, selecting and copying that paragraph after conversion can be cleaner than repairing the entire document.",
       "items": [
         {
-          "title": "Format check",
-          "body": "Choose DOCX as the saved format and verify that individual words respond to an edit."
-        },
-        {
-          "title": "Test that the text is editable",
-          "body": "Click inside a sentence, select three words and type a temporary replacement. Undo the edit. Save, close and reopen the new document. If a whole page moves as a single object, the text on it may still be an image. Changing a file extension from PDF to DOCX would leave the underlying page unchanged."
-        },
-        {
-          "title": "Find the hardest page first",
-          "body": "When you convert AI PDF to Word, a clean cover can hide a serious error later in the document. Open a page with a quotation, a table or a sidebar. Read from the sentence above that element through the sentence below it. Check that a caption has not landed in the middle of a quotation. Inspect the reading order before spending time on fonts and margins."
+          "title": "What to inspect immediately after Word converts it",
+          "body": "Start where conversions fail most visibly: a page containing two columns, a table, an image with a caption, or a footnote. Read one sentence across a page break and confirm it continues in the right place. If the document is mostly prose with simple headings, Word’s output may need only light cleanup. If the pages are dense layouts, budget time for reconstruction or try a different route."
         }
       ]
     },
     {
       "id": "conversion-limitations",
-      "title": "Handle pictures, columns and difficult page breaks",
-      "body": "PDF records how elements sit on a page. An editable document needs to decide which characters form a line, which lines belong together and where a list begins. Word can infer a structure from the layout. A visually convincing page may still read in the wrong order when you select its text. A plain-looking reconstruction can be a better starting point for a spoken script.",
+      "title": "Plain limitations: reflow, scans, and altered layout",
+      "body": "PDF-to-Word conversion **reflows content rather than preserving exact page design**. A PDF commonly describes where glyphs and images sit on pages; it does not necessarily contain the clean paragraph structure a Word document needs. Consequently, shifted paragraphs, broken columns, font substitutions, moved images, and altered tables are normal conversion outcomes, not proof that you clicked the wrong menu.\n\nScans and image-only PDFs have a further limitation: they contain **pictures of pages, not selectable text characters**. Opening such a file in a program that performs ordinary PDF import will not magically turn every letter into reliable editable prose. You need OCR — optical character recognition — either through a conversion tool that explicitly provides it or by obtaining a text-bearing original. After OCR, proof names, numbers, headings, and similar-looking characters by eye. OCR can produce real words that are nevertheless the wrong words.\n\nLayout damage also changes what a script sounds like when read straight through. A two-column article can become an alternating line from each column. A caption can land in the middle of a sentence. A sidebar can interrupt the main argument. These are reading-order problems, and a word counter will not detect them.",
       "items": [
         {
-          "title": "Recognition check",
-          "body": "Names and measurements deserve a separate pass. Read them aloud beside the original page."
+          "title": "Born-digital text versus scanned pages",
+          "body": "Try selecting a sentence in a PDF viewer. If individual words highlight, the PDF contains a text layer, although that layer can still be imperfect or oddly ordered. If an entire page selects as one rectangle, treat it as scanned or image-based and look for OCR. Selection alone does not prove reading order is correct."
         },
         {
-          "title": "Recover an image-only scan",
-          "body": "If no text is available, use an approved optical character recognition tool or look for an accessible source document. Microsoft Support’s “Scan and edit a document” describes a workflow for scanned material. Recognition quality depends on the input. Inspect names, decimal marks, dates and units against the image. A missing decimal or a mistaken zero can survive an otherwise fluent reading."
-        },
-        {
-          "title": "Rebuild a two-column passage",
-          "body": "Draw a simple reading path on a copy of the PDF. Follow the left column to its end, then the right, unless the design clearly indicates otherwise. In Word, select the first paragraph and the next one. A line from the opposite column appearing after every sentence signals a reading-order problem. Recover each column separately if you can. Keep the original beside you as you join the paragraphs."
-        },
-        {
-          "title": "Check words broken across lines",
-          "body": "A line-ending hyphen may only indicate that the rest of the word continues on the next line. Compare the intended spelling with the original and join the parts when appropriate. Keep real compounds and minus signs. Replacing every hyphen in a long document can change a product name, a numerical range or the meaning of a comparison."
+          "title": "Tables, figures, and references are editorial decisions",
+          "body": "Do not automatically read every converted element aloud. Decide whether a table becomes a spoken summary, whether a caption belongs in your talk, and whether citations should be pronounced, shortened, or removed. Make those decisions before timing; otherwise you will time material your audience will never hear."
         }
       ]
     },
     {
       "id": "method-3-third-party",
-      "title": "Decide whether to use another converter",
-      "body": "Before you convert AI PDF to Word with an outside service, check whether the document is suitable to share there. A talk might include student information, an unpublished announcement, client figures or notes meant only for the presenter. Use an approved workflow for sensitive material. If you cannot confirm where a copy will go, stay with a local method or ask the document owner for the source.",
-      "items": [
-        {
-          "title": "Privacy check",
-          "body": "Before sharing a document with a service, establish where the file goes and whether your organization permits that transfer."
-        },
-        {
-          "title": "Test the shape with invented text",
-          "body": "Create a short sample containing a heading, two columns, a quotation and a figure caption using fictional details. Check whether another converter preserves the intended order and produces actual editable paragraphs. Try editing a sentence near a page break. A file made of individual text boxes can be awkward to revise even if the first page resembles the original."
-        },
-        {
-          "title": "Compare the amount of repair",
-          "body": "Time how long it takes to repair one representative page. If every sentence needs to be moved, copying a clean source paragraph by paragraph may be faster. For a short introduction, typing the words again while reading the original aloud can also expose a missing transition. Verify the result against the source a second time before using it."
-        }
-      ]
+      "title": "Method 3: Use a reputable third-party converter",
+      "body": "A reputable desktop or web PDF-to-DOCX converter is worth considering when Word’s conversion produces unusable reading order, when you need OCR for scanned pages, or when you do not have access to desktop Word. “Reputable” is something you check from primary evidence, not a badge inferred from search position or a long list of testimonials.\n\nJudge a candidate using its **official help and privacy pages**. Its help documentation should clearly describe PDF-to-DOCX conversion, OCR availability and language support, and any limits on document size, page count, conversions, or export features that apply to the option you intend to use. Its privacy documentation should explain what is uploaded, why it is processed, how long files or account data are retained, and how deletion works. If those answers are vague, missing, or contradictory, choose another route. Check current terms directly rather than relying on claims in reviews, because plans and policies can change.\n\n**Do not upload confidential or unpublished scripts to a third-party web service.** That includes unreleased presentations, client material, private research, personal information, and scripts under embargo or contract. Use an approved local desktop tool where your organization’s policy permits it, return to the source AI export, or use Word locally. For public material with no sensitivity, uploading may still be undesirable if you do not need a third party to process it.\n\nAfter conversion, download the DOCX to your own machine and perform the same source-comparison and cleanup checks described elsewhere on this page. A converter’s claim of editable output does not establish accurate text or correct reading order."
     },
     {
       "id": "clean-up-word-text",
-      "title": "Make a separate copy for spoken delivery",
-      "body": "Once the editable version is correct, duplicate it and name the new copy for rehearsal. Keep a third place for production notes, slide cues and source references. When you convert AI PDF to Word for timing, the important question is which text will reach the audience. A document meant for reading can include several kinds of text that should stay out of that count.",
+      "title": "Clean up the Word text before pasting it anywhere",
+      "body": "Cleanup is easier in a deliberate order. Work on a saved copy, and turn on visible formatting marks with Word’s **Home > ¶** button so you can distinguish paragraph marks from manual line breaks.\n\n1. **Delete repeated running matter.** Open **Header & Footer** view by double-clicking the header or footer area, then remove repeated document titles, AI-tool labels, and page numbers that should not be spoken. Use **Different First Page** or section-specific settings only if you understand the document’s sections; otherwise inspect every section after deleting. Close the header and footer before checking the body. If stray repeated lines remain in the body, use **Find & Replace** with an exact string and inspect each match rather than replacing a common word globally.\n2. **Separate manual line breaks from paragraph breaks.** In Word’s Find & Replace, `^l` represents a manual line break and `^p` represents a paragraph mark. A hard line break inserted mid-sentence often produces text like `Our research shows^lthat the second option works.` Replacing that specific break with a space restores `Our research shows that the second option works.` Do not replace every `^l` indiscriminately: line breaks inside addresses, verse, or labels may be intentional. Use **Find Next** for a short document, or target recurring patterns for a long one.\n3. **Preserve genuine paragraph breaks.** Two distinct ideas separated by a paragraph mark should usually stay separate. Converting every `^p` into a space can create a huge block and merge headings into sentences. Remove empty spacer paragraphs selectively, and retain the breaks you will use to breathe, pause, or navigate a rehearsal.\n4. **Repair hyphenation and page-boundary artifacts.** Join words broken across lines, such as `informa-` followed by `tion`, but only when the hyphen is a wrap artifact. A real hyphenated compound must keep its hyphen. Delete page numbers or running headers that interrupted a sentence, then check that the sentence reads continuously.\n5. **Restore reading order.** Move text-box and sidebar text only after deciding where it belongs. For tables, either rewrite the content as spoken sentences or remove it from the script. Copying into a plain-text editor can strip formatting for a final check, but it will not repair scrambled order or missing text.\n6. **Remove non-spoken scaffolding.** Delete prompts such as “Here is your revised speech,” editorial notes, bracketed stage directions you do not plan to voice, reference lists, and word-count annotations. Keep a separate production copy if you still need them.\n\nFor a final pass, read the cleaned script from beginning to end without looking at the PDF. Anywhere your eyes jump to find the next phrase is a place the audience may hear a stumble.",
       "items": [
         {
-          "title": "Delivery check",
-          "body": "Imagine speaking the line into a microphone. Keep a visible instruction in the stage copy even if it makes no sound."
-        },
-        {
-          "title": "Recognize repeated furniture",
-          "body": "Search for the event name or draft date if it appears at the top of every page. Remove repeated headers and footers from the timing copy after checking that each match belongs to the page layout. Keep a spoken welcome that happens to contain the same event name. Read the sentence on either side of each former page boundary to catch a duplicated or missing line."
-        },
-        {
-          "title": "Prepare a figure for speech",
-          "body": "A caption might read “Fig. 2. Attendance rose 15%.” Decide whether you will say the figure number. If the spoken line is “Attendance rose fifteen percent,” use those four words. Keep a separate cue to show the chart. Give the audience time to see it by including the wait in your pause allowance instead of pasting a stage direction into the speech."
-        },
-        {
-          "title": "Choose meaningful paragraph breaks",
-          "body": "A PDF may break a line after every few words to fit a narrow column. Join lines that belong to a single thought. Start a new paragraph where you want a timing marker, such as a transition to a second example. Consecutive spaces have little effect on the total count here. Unwanted line breaks can create many unnecessary timing rows in a downloaded rehearsal sheet."
+          "title": "Mini example: from converted lines to spoken prose",
+          "body": "**Converted text, including page furniture:**\n\n`AI Presentation Draft^l3^lOur pilot reduced preparation time^lby giving speakers a shared brief.^lQuarterly Review  |  3`\n\n**After cleanup:**\n\n`Our pilot reduced preparation time by giving speakers a shared brief.`\n\nHere the footer and page number were removed, the manual breaks became spaces where the sentence continued, and the surrounding paragraph break was preserved. Nothing in this cleanup changed the claim of the sentence; it only restored the text a speaker can read."
         }
       ]
     },
     {
       "id": "check-speech-time",
-      "title": "Time the words you recovered",
-      "body": "Open the [Speech Time Calculator](/), select the sample toast and replace it with the rehearsal text. Clear any manual word count left from a previous estimate. Check that the first and last lines match your reading copy. The timing explanation below the tool shows how the page combines a speaking rate with extra seconds of silence.",
+      "title": "Paste the cleaned script into the Speech Time Calculator",
+      "body": "Once the text reads cleanly, open the [Speech Time Calculator](/). This page’s role ends at producing clean spoken text; the calculator on the homepage is where you time it. You do not need to convert the PDF again, and you should not paste raw PDF layout if you have already cleaned it in Word.\n\nUse the homepage tool in this order:\n\n1. Paste the cleaned script as **spoken text** in the text input, or switch to direct word-count entry when you only want to test a budget. Choose one method at a time so you are clear what is being counted.\n2. Set **words per minute (WPM)** to the pace you intend to deliver. A preset can be a starting point, but your rehearsed rate is more useful than a generic label.\n3. Enter planned **pause seconds** according to the control’s meaning on the page. These are deliberate non-speaking seconds, not a guess added to compensate for messy source text.\n4. Read the live **mm:ss** result. If you have a fixed slot instead, use the calculator’s target-time direction to derive a word budget, with the page’s current pause setting reflected in the result.\n5. Rehearse a real aloud read and compare it with the estimate. Arithmetic assumes a pace; delivery supplies the actual pace, emphasis, and audience interaction.\n\nThe site’s public rule is formula-based rather than a black-box estimate. For speaking time with zero pause seconds, the arithmetic is `minutes = words ÷ WPM`, and `seconds = minutes × 60`. The calculator’s broader counting and pause rules are explained on its [rules section](/#how-it-works). Your own timing remains dependent on what you paste: extra headers, references, and unspoken notes all add words, while omitted table narration leaves words out.",
       "items": [
         {
-          "title": "Clock check",
-          "body": "At 150 words per minute, a minute of typed narration occupies 150 spoken words before you allow for unspoken action."
+          "title": "An independently checked example",
+          "body": "Use a clean script of **300 spoken words** and enter **150 WPM**, with pause seconds set to **0**. Independent arithmetic gives `300 ÷ 150 = 2 minutes`, or **2:00**. The homepage calculator should display **2:00** for that input and setting. Now add planned silence only by changing the pause control and check that the displayed total changes accordingly; keep a separate note of the zero-pause value so you can tell speaking time from added pause time. This is a calculation check, not a prediction that your live delivery will be exact."
         },
         {
-          "title": "Run a short conversion check",
-          "body": "Imagine that the original PDF repeats a six-word header on each of five pages. Those thirty extra words add twelve seconds at 150 words per minute. A paste of 780 words would occupy 05:12 without pauses. After removing the five headers, the 750 words take 05:00. If the count falls by much more than thirty, look for an omitted paragraph before trusting the shorter result."
-        },
-        {
-          "title": "Put silence back into the estimate",
-          "body": "Suppose the cleaned 750-word speech has a fifteen-second clip and a fifteen-second wait for a response. The spoken portion still takes five minutes at 150 words per minute. Enter thirty extra seconds to see a total of 05:30. With a firm five-minute limit, use the word budget option for 300 seconds, thirty seconds of pauses and the same rate. The result is 675 words."
-        },
-        {
-          "title": "Check the resulting cues",
-          "body": "Open the downloaded timing sheet and find a phrase near the middle of the talk. If each row contains a fragment that ends mid-sentence, check for line breaks left by the page layout. If the rows show the sample toast, replace the sample and run the calculation again. If the total is unexpectedly fixed after a large edit, check the manual count field first."
-        },
-        {
-          "title": "Check a page break with a stopwatch",
-          "body": "Find the first complete sentence after the longest page of the script. Rehearse from the previous paragraph into that sentence. If you naturally stop to turn the page, time the interruption. A two-second pause repeated at four page boundaries consumes eight seconds. Add that total once or reformat the speaking copy so the turns happen at breaks you have already planned."
+          "title": "If the time looks wrong, diagnose text before pace",
+          "body": "A result far above expectation usually starts with extra text: repeated headers, reference entries, or duplicated pages. A result far below expectation can mean missing paragraphs, unscanned image pages, or columns that failed to copy. Check the pasted word count against Word’s count for the spoken portion, then adjust WPM. Changing WPM to hide a bad paste produces a precise-looking answer to the wrong question."
         }
       ]
     },
     {
       "id": "related-pages-and-qa",
-      "title": "Keep an editable master and a rehearsal copy",
-      "body": "Before handing the file to another person, reopen the DOCX and test a real edit. Check the passage that was hardest to convert, the figures and the conclusion. Keep the PDF for visual reference and the rehearsal text for delivery. A last-minute revision to the master should be reflected in both the working script and the next timed run.",
-      "items": [
-        {
-          "title": "Final check",
-          "body": "Match the rehearsal text with the approved script before passing it to another presenter."
-        },
-        {
-          "title": "Plan a shorter version",
-          "body": "For a strict event limit, [How Many Words Is a 5-Minute Speech?](/how-many-words-is-a-5-minute-speech/) compares different rates and pause allowances. Mark a passage that can be shortened without changing the main point. A spoken rehearsal with the actual images and page turns is the final check on whether the script fits."
-        },
-        {
-          "title": "Know when to stop converting",
-          "body": "If you only need a duration and cannot share the text, count the spoken words in your local document. Clear the calculator’s sample and enter the count without pasting the script. You can still estimate the overall time. Individual paragraph starts require the text, so keep your own cues beside the printed copy."
-        }
-      ]
+      "title": "Keep the workflow connected, and run reproducible QA",
+      "body": "For planning a fixed slot rather than timing this document, use [How Many Words Is a 5-Minute Speech?](/how-many-words-is-a-5-minute-speech/) to compare word budgets at different paces. Its link back to this conversion guide should be present in the site’s fixed internal linking so a reader can move in either direction. The homepage at `/` should likewise link to `/convert-ai-pdf-to-word/`; those links are build requirements for the site maintainer, not claims that a reader can perform conversion here.\n\nBefore release, run the following checks on the live pages rather than treating a preview or a spreadsheet as proof.\n\n**Fixed-link check.** From `/` and from `/how-many-words-is-a-5-minute-speech/`, follow the visible link whose destination is `/convert-ai-pdf-to-word/`. Confirm each arrives on this guide and that this guide’s prominent calculator link returns to `/`. Check with mouse and with keyboard focus plus Enter.\n\n**Calculator valid → invalid → different valid check.** On the live homepage, clear previous text and settings first. Enter **400 words** at **160 WPM** with **0 pause seconds**: the independent formula is `400 ÷ 160 = 2.5 minutes = 150 seconds`, so the expected display is **2:30**. Next enter an invalid speaking rate of **0 WPM** and confirm the previous **2:30** is cleared rather than left visible as though it still applied; the tool should show its readable validation message and produce no derived result from an impossible rate. Then enter a different valid case: **600 words** at **150 WPM** with **0 pause seconds**, independently `600 ÷ 150 = 4 minutes`, and confirm the new result replaces the error state and displays **4:00**. Also test an empty required input and confirm that missing input does not produce a number.\n\nRepeat the sequence with the keyboard alone, tabbing through fields and using standard typing and editing keys, on both desktop and mobile widths. Confirm the page remains usable without horizontal scrolling and that changing focus does not submit a stale result. If the build documents supported query-string parameters, load a valid query string and verify it produces the same output as entering those values manually; do not invent parameter names. Then replace its values with invalid ones and verify old output clears. Finally, watch network requests while pasting a distinctive test passage: the site’s local-processing design means the script text itself should not be sent to a server."
     }
   ]
 }

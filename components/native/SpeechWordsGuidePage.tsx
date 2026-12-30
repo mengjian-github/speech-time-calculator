@@ -1,6 +1,19 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import siteConfig from "@/lib/site-config.json";
 import type { PageContent } from "@/lib/content";
 import { DocFaq, DocHeader, DocRelated, DocSections, DocShell } from "./DocPage";
+
+/** Last-updated date for this guide, from its route's lastModified in site-config. */
+const updatedAt =
+  (siteConfig.routes.find((r) => r.path === "/how-many-words-is-a-5-minute-speech/") as
+    | { lastModified?: string }
+    | undefined)?.lastModified ?? "2026-12-25";
+const updatedLabel = new Date(`${updatedAt.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
 
 /** "How Many Words Is a 5-Minute Speech?" guide: the same reading column,
  *  sections, FAQ and related-links close as the site's other content pages. */
@@ -11,6 +24,9 @@ export default function SpeechWordsGuidePage({ content }: { content: PageContent
       <main id="main" className="page-main">
         <DocShell>
           <DocHeader content={content} />
+          <p className="home-updated">
+            Last updated: <time dateTime={updatedAt}>{updatedLabel}</time>
+          </p>
           <DocSections sections={content.sections} />
           {content.faq?.length ? (
             <DocFaq

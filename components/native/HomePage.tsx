@@ -130,7 +130,7 @@ function Section({
           {section.items.map((item) => (
             <li key={item.title}>
               <h3>{item.title}</h3>
-              <p>{renderCopy(item.body, "it.")}</p>
+              {renderBody(item.body, "it.")}
             </li>
           ))}
         </ul>
