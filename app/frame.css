@@ -645,6 +645,19 @@
   /* A field label needs its native chooser even when styled. Only the kit
      controls, explicit upload actions and legacy drop/pick labels replace it. */
   :where(label) :where(input[type="file"]) { box-sizing: border-box; min-inline-size: 0; max-inline-size: 100%; }
+  /* In a row of actions a flex label can be wider than the whole row.
+     Let a native picker move below its caption when they cannot share a line. */
+  :where(.ss-cluster > label:has(> input[type="file"]):not(.ss-file, .ss-primary, .ss-secondary, .drop, .pick, [data-primary-upload], [role="button"])) {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+    /* A single caption may have flex: none, even when the site keeps
+       the row unwrapped. Leave room for the browser's chooser button. */
+    & > :where(span:first-child:has(+ input[type="file"]:last-child)) {
+      max-inline-size: max(50%, 100% - 6rem);
+      overflow-wrap: anywhere;
+    }
+  }
   :where(label:is(.ss-file, .ss-primary, .ss-secondary, .drop, .pick), label[data-primary-upload], label[role="button"], .ss-drop:not([data-native-file]):has(label, button)) :where(input[type="file"]) {
     position: absolute;
     inline-size: 1px;
