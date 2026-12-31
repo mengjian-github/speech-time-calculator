@@ -45,15 +45,15 @@
       "items": [
         {
           "title": "Compare a toast with a sales pitch",
-          "body": "For a three-minute toast, allow twenty seconds for a laugh and a glass to be raised. At a conversational pace you have room for 400 words.\n\nFor a ten-minute proposal at 140 words per minute, allowing forty-five seconds for silence gives 1,295 words.\n\nThe speech time calculator uses the same rule for each task, even though the right opening and ending can sound very different."
+          "body": "For a three-minute toast, allow twenty seconds for a laugh and a glass to be raised. At a conversational pace you have room for 400 words.\n\n- For a ten-minute proposal at 140 words per minute, allowing forty-five seconds for silence gives 1,295 words.\n- The speech time calculator uses the same rule for each task, even though the right opening and ending can sound very different."
         },
         {
           "title": "Check a result near the boundary",
-          "body": "At 145 words per minute and 23 seconds of pauses, a 300-second limit leaves 277 seconds for speech. That works out to just over 669 words. The speech time calculator returns 669.\n\nIf you raise pauses to the full 300 seconds, the budget becomes zero. Shorten the activity, change the slot or ask for more time before adding narration."
+          "body": "At 145 words per minute and 23 seconds of pauses, a 300-second limit leaves 277 seconds for speech.\n\n- That works out to just over 669 words. The speech time calculator returns 669.\n- If you raise pauses to the full 300 seconds, the budget becomes zero.\n- Shorten the activity, change the slot or ask for more time before adding narration."
         },
         {
           "title": "Keep questions and introductions separate",
-          "body": "Imagine a ten-minute conference slot that includes two minutes of questions and a thirty-second introduction by a host. You have 450 seconds left before accounting for your own pauses.\n\nEnter that smaller target if the host and questions are already excluded. When you time the actual draft later, compare it with seven minutes and thirty seconds."
+          "body": "Imagine a ten-minute conference slot that includes two minutes of questions and a thirty-second introduction by a host.\n\n- You have 450 seconds left before accounting for your own pauses.\n- Enter that smaller target if the host and questions are already excluded.\n- When you time the actual draft later, compare it with seven minutes and thirty seconds."
         }
       ],
       "body": "The speech time calculator also works backwards. Use the target option to convert a time limit to a maximum whole-word count. Put your slot in seconds, select a realistic pace and set aside time that belongs to music, questions or a demonstration. The result is a ceiling under the assumptions you entered. A shorter first draft gives you room to discover which parts deserve more time."
@@ -68,7 +68,7 @@
         },
         {
           "title": "Measure a new passage",
-          "body": "Read a 180-word section into a recorder or use a separate timer. A seventy-two-second run works out to that same conversational pace. Repeat it in the style you expect to use on stage. If it takes eighty seconds the second time, try 135 in the speech time calculator as a slower scenario. Keep both times beside the script until you have rehearsed the whole thing."
+          "body": "Read a 180-word section into a recorder or use a separate timer. A seventy-two-second run works out to that same conversational pace.\n\nRepeat it in the style you expect to use on stage. If it takes eighty seconds the second time, try 135 in the speech time calculator as a slower scenario.\n\nKeep both times beside the script until you have rehearsed the whole thing."
         },
         {
           "title": "Compare the cost of a cut",
