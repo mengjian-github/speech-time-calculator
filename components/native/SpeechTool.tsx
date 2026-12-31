@@ -66,6 +66,9 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
   const [wpm, setWpm] = useState("150");
   const [pause, setPause] = useState("0");
   const [target, setTarget] = useState("180");
+  // which sample is currently loaded, so the sample select reflects the choice
+  // the visitor made (empty = none chosen / text edited away from the sample)
+  const [sampleId, setSampleId] = useState("");
   const [result, setResult] = useState<Result>({ kind: "idle" });
   const [busy, setBusy] = useState(false);
   const scriptRef = useRef<HTMLTextAreaElement>(null);
@@ -178,6 +181,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
     // reads the words actually in the box (a leftover manual count from an
     // earlier script would otherwise stand in for it)
     setText(sample);
+    setSampleId(key);
     setWordCount("");
     setPause("0");
     setResult({ kind: "idle" });
@@ -188,6 +192,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
 
   function startOver() {
     setText("");
+    setSampleId("");
     setWordCount("");
     setWpm("150");
     setPause("0");
@@ -243,6 +248,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
       data-instrument="speech-time-calculator"
       data-state={state}
     >
+      <div className="wb-grid">
       <div className="wb-controls">
         <fieldset className="wb-mode" data-tool-input="target-mode">
           <legend className="wb-legend">{t.labelMode}</legend>
@@ -280,7 +286,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
               className="wb-textarea"
               placeholder={t.placeholderScript}
               value={text}
-              onChange={(e) => { setText(e.target.value); setResult({ kind: "idle" }); }}
+              onChange={(e) => { setText(e.target.value); setSampleId(""); setResult({ kind: "idle" }); }}
               rows={7}
             />
             <div className="wb-fields">
@@ -421,8 +427,12 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
               name="try-sample"
               data-tool-input="try-sample"
               className="wb-select"
-              value=""
-              onChange={(e) => { if (e.target.value) useSample(e.target.value); }}
+              value={sampleId}
+              onChange={(e) => {
+                const v = e.target.value;
+                if (v) useSample(v);
+                else setSampleId("");
+              }}
             >
               <option value="">{t.sampleNone}</option>
               <option value="toast">{t.sampleToast}</option>
@@ -432,6 +442,7 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
           </div>
         </div>
         <p className="wb-privacy">{t.statusLocal}</p>
+      </div>
       </div>
 
       <div className="wb-result capability-output" data-tool-output aria-live="polite">
@@ -517,6 +528,8 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
         )}
       </div>
 
+      </div>
+
       {(result.kind === "duration" || result.kind === "budget") && (
         <ReviewInvitation
           delivery="own-delivered"
@@ -529,7 +542,6 @@ export default function SpeechTool({ strings: t }: { strings: UiStrings }) {
           </p>
         </ReviewInvitation>
       )}
-      </div>
     </section>
   );
 }
