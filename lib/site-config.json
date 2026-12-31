@@ -230,7 +230,7 @@
       "description": "Turn an AI-generated PDF into an editable Word file, clean up headers and line breaks, then paste your script into a speech time calculator to check timing.",
       "index": true,
       "navLabel": "PDF to Word Guide",
-      "lastModified": "2026-12-28",
+      "lastModified": "2026-12-31",
       "canonical": "/convert-ai-pdf-to-word/"
     },
     {

@@ -760,8 +760,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .doc-section:first-of-type { padding-block-start: 0; }
 
 /* breathing room per list point (A16, A23, A28: 0px between items) */
-.doc-items li,
-.section-items li { margin-block-start: 0.75em; }
+.doc-items > li,
+.section-items > li { margin-block-start: 0.75em; }
 
 /* a list of long points scans as points, not a wall (A5, A6, A20, A21) */
 .section-steps,
@@ -771,13 +771,23 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .section-items li { padding-block: 0; }
 
 /* the odd third item spans the row (A7) */
-.section-items li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.section-items > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* scannable bullet points inside rendered copy (post-launch items 1-2) */
+.copy-list {
+  margin: 0.6em 0 0;
+  padding-inline-start: 1.25em;
+  list-style: disc;
+  display: grid;
+  gap: 0.4em;
+}
+.copy-list > li { margin-block: 0; }
 
 /* text-wrap on every reading block the owner's rhythm principle names */
 p, li { text-wrap: pretty; }
 h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
 
-.doc-header .doc-lede { max-inline-size: 880px; }
+.doc-header .doc-lede { max-inline-size: 68ch; }
 
 /* the page title reads as a title, not body copy (post-launch item 6) */
 .doc-header h1 {
@@ -893,19 +903,21 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
   list-style: none;
 }
 
-.section-items li {
+.section-items > li {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 16px 18px;
 }
 
-.home-section:nth-child(even) .section-items li { background: var(--background); }
+.home-section:nth-child(even) .section-items > li { background: var(--background); }
 
 .section-items h3 { font-size: 16.5px; margin: 0 0 6px; }
 
 .section-items p { margin: 0; color: var(--text-muted); font-size: 15px; }
 
-.section-items li p + p { margin-top: 0.6em; }
+.section-items > li p + p { margin-top: 0.6em; }
+
+.section-items .copy-list { color: var(--text-muted); font-size: 15px; }
 
 .section-table-wrap { overflow-x: auto; margin-top: 18px; }
 
@@ -1346,3 +1358,31 @@ h1, h2, h3, .doc-description, .doc-lede { text-wrap: balance; }
 .doc-faq dd { max-width: 68ch; }
 .timing-figure { margin: 16px 0; }
 .contact-summary-table { margin-top: 16px; font-size: 0.9rem; }
+
+/* Three columns cannot fit in a sticky side note. Use the full article width. */
+#payments-processors > .ss-aside[data-reading-aside="table"] {
+  grid-column: 1 / -1;
+  position: static;
+}
+#payments-processors .doc-table {
+  width: 100%;
+  table-layout: fixed;
+}
+#payments-processors .doc-table caption {
+  white-space: normal;
+}
+@media (max-width: 620px) {
+  #payments-processors .doc-table {
+    min-width: 20.375rem;
+  }
+  #payments-processors .doc-table thead th:nth-child(2) {
+    width: 31%;
+  }
+  #payments-processors .doc-table :is(th, td) {
+    min-inline-size: 0;
+    padding-inline: .25rem;
+    font-size: .875rem;
+    white-space: normal;
+    hyphens: auto;
+  }
+}

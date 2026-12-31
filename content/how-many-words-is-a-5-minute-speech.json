@@ -133,6 +133,102 @@
       ]
     },
     {
+      "id": "five-to-seven-minutes",
+      "title": "How many words is a 5 to 7 minute speech?",
+      "body": "A longer slot buys spoken time, not extra slack. Subtract the seconds you will not be speaking first, then multiply the rest by your own pace. Each additional minute of speech adds your words per minute: 150 words at 150 words per minute. A reserved pause costs the same in a seven-minute talk as in a five-minute one, so the same thirty seconds takes a larger share of the shorter slot.",
+      "table": {
+        "caption": "Words for a 5, 6 or 7 minute slot after reserving pause time",
+        "columns": [
+          "Slot",
+          "Pause time reserved",
+          "120 WPM",
+          "140 WPM",
+          "150 WPM",
+          "160 WPM"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "5 minutes",
+              "30 seconds",
+              "540 words",
+              "630 words",
+              "675 words",
+              "720 words"
+            ]
+          },
+          {
+            "cells": [
+              "5 minutes",
+              "60 seconds",
+              "480 words",
+              "560 words",
+              "600 words",
+              "640 words"
+            ]
+          },
+          {
+            "cells": [
+              "6 minutes",
+              "30 seconds",
+              "660 words",
+              "770 words",
+              "825 words",
+              "880 words"
+            ]
+          },
+          {
+            "cells": [
+              "6 minutes",
+              "60 seconds",
+              "600 words",
+              "700 words",
+              "750 words",
+              "800 words"
+            ]
+          },
+          {
+            "cells": [
+              "7 minutes",
+              "30 seconds",
+              "780 words",
+              "910 words",
+              "975 words",
+              "1,040 words"
+            ]
+          },
+          {
+            "cells": [
+              "7 minutes",
+              "60 seconds",
+              "720 words",
+              "840 words",
+              "900 words",
+              "960 words"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Worked example: seven minutes with one minute reserved",
+          "body": "Seven minutes is 420 seconds. Reserve 60 seconds for a clip and 360 seconds remain for speech. Multiply 360 by 140 and divide by 60 to get 840 spoken words at 140 words per minute. Keep the same seven-minute slot at 150 words per minute, reserve only 30 seconds, and the remaining 390 seconds allow 975 words. The [calculator](/#tool) shows the full result in minutes and seconds."
+        },
+        {
+          "title": "Recount a six-minute talk at your own pace",
+          "body": "At 132 words per minute, a full six minutes allows 792 words. Reserve forty-five seconds for a demonstration and 315 seconds of speech remain. Multiply 315 by 132 and divide by 60 to get 693 words. Round a fractional result down when you write the draft, and treat that whole number as the ceiling rather than the target."
+        },
+        {
+          "title": "See what the extra pauses do to a longer slot",
+          "body": "At 150 words per minute with 30 seconds reserved, a five-minute slot allows 675 words and a seven-minute slot allows 975, a gain of 300 words. If the longer talk also needs more silence, say 60 seconds in total, the seven-minute slot drops to 900 words. The extra half minute of pauses costs 75 words at that pace."
+        },
+        {
+          "title": "Time the sections you already wrote",
+          "body": "Paste the whole draft into the [calculator](/#tool) for its total, or open the [script timer](/script-timer/) to give each section its own pace and pause presets and read the timecodes paragraph by paragraph."
+        }
+      ]
+    },
+    {
       "id": "pause-example",
       "title": "Reserve thirty seconds and see what changes",
       "body": "How many words is a 5-minute speech with thirty seconds set aside? Five minutes is 300 seconds. Subtract 30 and divide the remaining 270 by 60 to get 4.5 minutes. At 120 words per minute that gives 540 words. At 140 the result is 630, at 150 it is 675 and at 160 it is 720. The [rules page](/#how-it-works) explains the clock calculation. Use the [calculator](/#tool) with your own allowance. To apply your own rate and pause presets to a fixed slot with a full script loaded and timed section by section, use the [Script timer](/script-timer/).",

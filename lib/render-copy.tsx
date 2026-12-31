@@ -26,7 +26,20 @@ export function renderCopy(text: string, keyPrefix = ""): ReactNode[] {
   return nodes;
 }
 
-/** Render a body of copy split on blank lines into paragraphs. */
+/** Render a body of copy split on blank lines into paragraphs. A block whose
+ *  lines all start with "- " becomes a scannable bullet list. */
 export function renderBody(text: string, keyPrefix = ""): ReactNode[] {
-  return text.split("\n\n").map((para, i) => <p key={`${keyPrefix}p${i}`}>{renderCopy(para, `${keyPrefix}p${i}.`)}</p>);
+  return text.split("\n\n").map((para, i) => {
+    const lines = para.split("\n").filter((line) => line.trim().length > 0);
+    if (lines.length > 0 && lines.every((line) => line.startsWith("- "))) {
+      return (
+        <ul key={`${keyPrefix}p${i}`} className="copy-list">
+          {lines.map((line, j) => (
+            <li key={`${keyPrefix}p${i}l${j}`}>{renderCopy(line.slice(2), `${keyPrefix}p${i}l${j}.`)}</li>
+          ))}
+        </ul>
+      );
+    }
+    return <p key={`${keyPrefix}p${i}`}>{renderCopy(para, `${keyPrefix}p${i}.`)}</p>;
+  });
 }
