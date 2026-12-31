@@ -347,6 +347,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   gap: 22px;
 }
 
+/* once a result is shown, the answer keeps the full workbench width so the
+   summary and its timecode table stay side by side */
+.wb-grid:has(.wb-answer) { grid-template-columns: 1fr; }
+
 .wb-panel { display: grid; gap: 14px; align-content: start; }
 
 .wb-mode {
