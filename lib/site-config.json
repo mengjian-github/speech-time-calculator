@@ -243,6 +243,17 @@
       "navLabel": "Script timer",
       "lastModified": "2026-12-29",
       "canonical": "/script-timer/"
+    },
+    {
+      "path": "/how-speech-time-is-calculated/",
+      "contentKey": "how-speech-time-is-calculated",
+      "role": "guide",
+      "title": "How Speech Time Is Calculated: Words, Pace and Pauses",
+      "description": "Speech time = words ÷ words-per-minute + planned pause seconds. See the counting rules for words and pauses, a worked 675-word example at 150 WPM, and the sources.",
+      "index": true,
+      "navLabel": "How Time Is Calculated",
+      "lastModified": "2027-01-02",
+      "canonical": "/how-speech-time-is-calculated/"
     }
   ],
   "nav": [

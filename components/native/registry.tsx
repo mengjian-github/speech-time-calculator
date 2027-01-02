@@ -14,6 +14,7 @@ import TermsPage from "./TermsPage";
 import SpeechWordsGuidePage from "./SpeechWordsGuidePage";
 import ScriptTimerPage from "./ScriptTimerPage";
 import ConvertAiPdfGuidePage from "./ConvertAiPdfGuidePage";
+import HowSpeechTimeIsCalculatedGuidePage from "./HowSpeechTimeIsCalculatedGuidePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -36,5 +37,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/how-many-words-is-a-5-minute-speech/": SpeechWordsGuidePage,
   "/script-timer/": ScriptTimerPage,
+  "/how-speech-time-is-calculated/": HowSpeechTimeIsCalculatedGuidePage,
 };
 
