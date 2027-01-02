@@ -1,0 +1,76 @@
+{
+  "title": "How Speech Time Is Calculated: Words, Rate & Pauses",
+  "description": "How speech time is calculated, step by step: duration = words ÷ words per minute + pause seconds. Word-count rules, a checked 675-word example and cited speaking rates.",
+  "h1": "How Speech Time Is Calculated",
+  "heroText": "How speech time is calculated comes down to one line: divide your word count by your words-per-minute rate, then add the seconds you plan to stay silent. At 150 words per minute, 675 spoken words take exactly 4 minutes 30 seconds, and thirty reserved pause seconds bring the total to 5:00. This page shows the formula, the counting conventions behind it and a worked example you can check by hand. It is a reference companion to the [Speech Time Calculator](/).",
+  "ctas": [
+    {
+      "label": "Check a script in the calculator",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-formula",
+      "title": "The formula: duration = words ÷ rate + pause seconds",
+      "body": "How speech time is calculated, in words per minute terms, is a two-part sum. First, speaking time in seconds equals the word count multiplied by sixty, divided by the rate in words per minute. Second, any planned silence — a beat after a question, a wait while a slide loads — is added on top, in seconds. Written as one line:\n\nduration (seconds) = words × 60 ÷ words per minute + pause seconds\n\nEquivalently, minutes = words ÷ words per minute, then convert the remainder to seconds. The units are fixed: words are a count, the rate is words per minute, so the division yields minutes; multiplying by sixty converts those minutes to seconds so the pause term can be added without unit mixing. Round the final total to the nearest second for display.\n\nHere is how speech time is calculated for the page's running example: 675 words at 150 words per minute gives 675 × 60 ÷ 150 = 270 seconds, which displays as 04:30. Add zero pause seconds and the answer stays 04:30. Add thirty planned pause seconds and the answer becomes 300 seconds, displayed as 05:00. Both lines use the same formula; only the pause term changes.\n\nEvery figure above is an estimate for planning. Real delivery varies with nerves, emphasis and audience reaction, so treat the result as a starting budget and confirm it against a rehearsal."
+    },
+    {
+      "id": "what-you-enter",
+      "title": "Decoded values versus the inputs you must supply",
+      "body": "It helps to separate what a calculation decodes from what it requires. How speech time is calculated requires three inputs: a word count, a rate in words per minute and a total of pause seconds. The word count is either counted from pasted text or typed in as a number. The rate is a property of the speaker and the material — no formula can derive it for you. The pause total is a scheduling decision only you can make.\n\nThe duration is the derived output. Because it is derived, it only exists when every input is known and valid. If the rate is missing, zero or negative, there is no speaking time to divide by and no duration can be produced — the calculator reports that the speaking rate must be a number above zero rather than inventing a figure. If pauses are negative, the entry is rejected, because subtracting planned silence has no meaning here. A blank word count is not zero words of speech; it is an unknown, and an unknown input yields no result.\n\nThis is deliberate: how speech time is calculated never guesses at a missing value. Changing one valid input to an invalid one must clear the old answer, and supplying a different valid input must replace the previous result with the new one — the readout always describes the inputs currently on screen.\n\nIf you want the reverse direction — a word budget from a fixed slot — the same formula rearranges to words = (target seconds − pause seconds) × rate ÷ 60. The [script timer](/script-timer/) runs both directions against a sectioned script."
+    },
+    {
+      "id": "rates",
+      "title": "Where the words-per-minute number comes from",
+      "body": "The rate is the least standard of the three inputs, which is why how speech time is calculated works only when you measure your own pace. Two primary sources anchor the common figures.\n\nFor conversation, the [National Center for Voice and Speech](https://www.ncvs.org/ncvs/resources/fact-sheets/) publishes a speaking-rate fact sheet reporting roughly 150 words per minute as a typical conversational rate for American English. That 150 figure is why this site's examples, and the worked example below, default to it: 150 words per minute means one word every 0.4 seconds.\n\nFor reading aloud, Marc Brysbaert's 2019 meta-analysis, [How many words do we read per minute?](https://link.springer.com/article/10.3758/s13423-019-01682-2), published in Behavior Research Methods (vol. 61), reports a mean of 183 words per minute for adults reading text aloud. Reading aloud runs faster than conversational speech because the wording is already fixed; conversational speech includes thinking pauses the reader never makes. That gap is exactly why the two sources should not be swapped: a toast read from a full manuscript at 183 and a talk delivered conversationally at 150 differ by more than half a minute per five minutes of material.\n\nTo measure your own rate, read a representative passage for one minute at the pace you expect to use, then count the words you actually reached. That measured number — not a table value — is the rate you enter. How speech time is calculated is only as good as that measured input."
+    },
+    {
+      "id": "pauses-count-once",
+      "title": "Pauses are added once, at conversion",
+      "body": "The most common error in how speech time is calculated is counting the same silence twice. The pause term belongs in the formula exactly once, at the moment speaking time is converted into total duration.\n\nIf your rate already includes the pauses — for example, you timed a full take of 300 words at 2 minutes 30 seconds and computed 120 words per minute across the whole take — those thirty quiet seconds are already inside the 120 figure. Entering 120 words per minute with zero additional pause seconds reproduces 02:30. Adding thirty pause seconds on top of that same rate would stretch the estimate to 03:00 and double-count the silence. The honest alternative is to separate the terms: at 150 words per minute of actual speech with thirty pause seconds, the same 300 words also produce 02:30, and the two parts stay independently adjustable.\n\nSo the rule is simple. Use a measured whole-take rate with zero extra pauses, or use a speech-only rate plus an explicit pause total — never both at once. How speech time is calculated assumes the pause field holds only silence that is not already inside your rate."
+    },
+    {
+      "id": "counting-rules",
+      "title": "What counts as a word",
+      "body": "Because the formula divides a word count, the convention behind that count matters. How speech time is calculated treats words the way most text tools do: groups of characters separated by spaces.\n\nPunctuation is not a word and adds nothing to the count, but it is not free either — a comma often costs a small spoken beat, which belongs in the pause allowance rather than the word count. Hyphenated compounds such as \"well-known\" count as one group, one word.\n\nNumbers count as one word each on the page, but they rarely sound like one word. \"9:45\" spoken as \"nine forty-five\" takes about two beats, and \"204\" might become \"two oh four\" or \"two hundred and four\". Before counting, rewrite figures the way you intend to say them; the spoken version is the one the clock cares about. Acronyms follow the same logic — an acronym spelled out letter by letter can take several beats despite being one short group.\n\nRepeated words count every time they are spoken. If a line is delivered twice — \"please take your seats\" said again after a latecomer enters — the second delivery costs real time and belongs in the count. Remove only what is never spoken: stage directions, slide references, headers and the like. The [5-minute speech word-count guide](/how-many-words-is-a-5-minute-speech/) works through these conventions against fixed slot lengths."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: 675 words at 150 words per minute",
+      "body": "Here is a complete, reproducible arithmetic check of how speech time is calculated, small enough to verify by hand.\n\nInputs: 675 spoken words, a rate of 150 words per minute, and a pause allowance first set to 0 seconds.\n\nStep 1 — speaking seconds: 675 × 60 = 40,500; 40,500 ÷ 150 = 270 seconds.\nStep 2 — add pauses: 270 + 0 = 270 seconds.\nStep 3 — convert to mm:ss: 270 seconds is 4 minutes (240 seconds) plus 30 seconds, displayed as 04:30.\n\nNow change exactly one input: reserve 30 seconds of planned pauses and keep everything else. Speaking time is unchanged at 270 seconds; 270 + 30 = 300 seconds; 300 seconds is 5 minutes, displayed as 05:00. Nothing about the words or the pace moved — only the explicit pause term.\n\nIndependent check, the reverse way: 150 words per minute means 2.5 words per second, so 675 words take 675 ÷ 2.5 = 270 seconds, the same 04:30. Two different divisions agreeing is the whole point of a reproducible example. Note also that 676 words at the same rate take 270.4 seconds, which still displays as 04:30 after rounding — so near the boundary, a one-word difference can be invisible in the rounded readout even though the underlying arithmetic moved.\n\nSelf-check steps you can run on any draft:\n\n1. Fix the spoken copy first — strip silent material and write numbers as they will be said.\n2. Count the words (or paste the text and let the tool count).\n3. Measure a one-minute sample and write down the rate you actually achieved.\n4. Decide the pause total, and confirm your rate does not already include it.\n5. Compute words × 60 ÷ rate + pauses by hand and compare with the calculator's mm:ss.\n6. If the two disagree by more than a second of rounding, one of the inputs is not what you think it is."
+    },
+    {
+      "id": "limits",
+      "title": "What the estimate does not know",
+      "body": "Being precise about how speech time is calculated also means being precise about what it cannot do. The formula models steady delivery at one rate. It does not model applause, interruptions, a stumbling first reading, or the slowdown that dense, unfamiliar material usually causes. A single rate across a whole talk is itself a simplification: openings tend to run slower than middles.\n\nFor section-by-section timecodes with different pauses per gap, use the [script timer](/script-timer/). For slot-length planning — how many words a five-minute talk allows at various paces — the word-count guide has the tables. And for the live estimate, the [calculator on the home page](/#tool) applies this exact formula as you type, entirely in your browser."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How speech time is calculated — what is the formula again?",
+      "answer": "Duration in seconds = words × 60 ÷ words per minute + pause seconds. The 675-word example at 150 words per minute gives 270 seconds, or 04:30, and 30 pause seconds raise it to 05:00."
+    },
+    {
+      "question": "Do I add pauses if my measured rate already includes them?",
+      "answer": "No. Count the silence either inside the rate or as an explicit pause total, never both. A whole-take rate of 120 words per minute already contains the pauses you timed."
+    },
+    {
+      "question": "Which rate should I use, 150 or 183 words per minute?",
+      "answer": "About 150 words per minute fits conversational delivery per the NCVS fact sheet; 183 words per minute is Brysbaert's 2019 mean for reading text aloud. Use the one that matches how the words will actually be produced, ideally replaced by your own one-minute measurement."
+    },
+    {
+      "question": "Why is no result shown when a field is blank?",
+      "answer": "Duration is derived from three required inputs. A missing or invalid word count, a rate of zero or less, or a negative pause total means the result cannot be computed, so the previous answer clears instead of guessing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "How Speech Time Is Calculated",
+    "description": "How speech time is calculated: duration = words ÷ words per minute + pause seconds, with a checked 675-word example and cited speaking rates.",
+    "url": "/how-speech-time-is-calculated/"
+  },
+  "language": "en"
+}
